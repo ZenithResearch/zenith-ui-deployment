@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- Accept Matrix’s full safe-integer power-level range — custom room permissions must not be constrained to the conventional 0/50/100 roles.
 - Show retained uncertain Matrix actions immediately with a reconciliation path — a reload must reveal incomplete remote changes before another action can be attempted.
 - Preserve cached account/room forms while evidence ages and focus each new review — refreshing verification must not send a configured user back through sign-in or hide the action being reviewed.
 - Distinguish Matrix room creators from numeric roles and surface incomplete checks — current room versions and restricted directories must not imply missing permissions or verified encrypted messaging.
