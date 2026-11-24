@@ -7,6 +7,7 @@
 - Distinguish Matrix room creators from numeric roles and surface incomplete checks — current room versions and restricted directories must not imply missing permissions or verified encrypted messaging.
 
 ### Added
+- Reviewed removal of room-space relationships and bounded membership disclosure — users can reorganize spaces without deleting rooms or mistaking a cached list for the entire server state.
 - Generic Matrix setup presentation and review controls — guide server, account, space and room configuration without treating reachability as authentication or storing credentials in UI state beyond submission.
 
 ### Fixed
