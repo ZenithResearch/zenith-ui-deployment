@@ -12,9 +12,11 @@ export function MatrixSetup({instance:i,review,busy,error,notice,onRefresh,onRev
  const v=i.view,authenticated=v?.authentication==="authenticated",rooms=v?.rooms||[],space=rooms.find(r=>r.roomId===i.selected?.spaceId),room=rooms.find(r=>r.roomId===i.selected?.roomId),flows=v?.loginFlows||[];
  const submit=(fn:(data:FormData)=>void)=>(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();fn(new FormData(e.currentTarget));};
  const reviewAction=(action:string,args:Record<string,unknown>)=>{setSecret("");onReview(action,args);};
+ const uncertain=i.operations.find(op=>["unknown","partial","applying"].includes(op.state));
  const [newKind,setNewKind]=useState("room"),[encryptNew,setEncryptNew]=useState(false),[newEncryptionAck,setNewEncryptionAck]=useState(false);
  return <section className="zn-matrix-setup" aria-label="Matrix setup">
   <header><h3>Matrix setup</h3><button disabled={busy||!i.enabled} onClick={onRefresh}>Check server and account</button></header>
+  {uncertain&&<p role="alert">A retained {uncertain.action.replaceAll("-"," ")} action needs reconciliation. Check the current account and rooms, then review its acknowledgement below. It will not be replayed automatically.</p>}
   {error&&<p role="alert" className="zn-matrix-setup__error">{error}</p>}{notice&&<p role="status">{notice}</p>}
   {v?.observedAt&&<p>Last checked: {new Date(v.observedAt).toLocaleString()} · {i.evidence}</p>}
   <ol className="zn-matrix-setup__evidence">
@@ -84,6 +86,6 @@ export function MatrixSetup({instance:i,review,busy,error,notice,onRefresh,onRev
    </section>}
   </>}
   </>}
-  {i.operations.length>0&&<details><summary>Retained action results</summary>{i.operations.map(op=><article key={op.id}><strong>{op.action.replaceAll("-"," ")} · {op.state}</strong>{op.error&&<p>{op.error.replaceAll("_"," ")}</p>}<p>{op.completed.join(" → ")||"No completed step recorded"}</p>{Object.keys(op.result).length>0&&<pre>{JSON.stringify(op.result,null,2)}</pre>}{["unknown","partial","applying"].includes(op.state)&&<><p>Check the current account and rooms before acknowledging this outcome. Nothing will be replayed automatically.</p><button disabled={busy} onClick={()=>reviewAction("acknowledge-outcome",{operationId:op.id,acknowledge:true})}>Review acknowledgement</button></>}</article>)}</details>}
+  {i.operations.length>0&&<details open={!!uncertain}><summary>Retained action results</summary>{i.operations.map(op=><article key={op.id}><strong>{op.action.replaceAll("-"," ")} · {op.state}</strong>{op.error&&<p>{op.error.replaceAll("_"," ")}</p>}<p>{op.completed.join(" → ")||"No completed step recorded"}</p>{Object.keys(op.result).length>0&&<pre>{JSON.stringify(op.result,null,2)}</pre>}{["unknown","partial","applying"].includes(op.state)&&<><p>Check the current account and rooms before acknowledging this outcome. Nothing will be replayed automatically.</p><button disabled={busy} onClick={()=>reviewAction("acknowledge-outcome",{operationId:op.id,acknowledge:true})}>Review acknowledgement</button></>}</article>)}</details>}
  </section>;
 }
