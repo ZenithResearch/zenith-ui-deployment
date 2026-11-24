@@ -53,3 +53,6 @@ export type { ZenithCloudSceneProps } from "./HubSetup/ZenithCloudScene.js";
 
 export {YourHub,ResourceCanvas,ResourceDetail,ResourceDialog,ResourceFlow} from "./YourHub/YourHub.js";
 export type {HubResource} from "./YourHub/YourHub.js";
+
+export {MatrixSetup} from "./MatrixSetup/MatrixSetup.js";
+export type {MatrixSetupProps,MatrixInstance,MatrixRoom,MatrixReview} from "./MatrixSetup/MatrixSetup.js";

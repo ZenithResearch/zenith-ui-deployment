@@ -6,3 +6,5 @@ await copyFile('src/WorkspaceConsole/WorkspaceConsole.css','dist/WorkspaceConsol
 await copyFile('src/HubSetup/HubSetup.css','dist/HubSetup/HubSetup.css');
 
 await copyFile('src/YourHub/YourHub.css','dist/YourHub/YourHub.css');
+
+await copyFile('src/MatrixSetup/MatrixSetup.css','dist/MatrixSetup/MatrixSetup.css');

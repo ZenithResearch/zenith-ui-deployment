@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Generic Matrix setup presentation and review controls — guide server, account, space and room configuration without treating reachability as authentication or storing credentials in UI state beyond submission.
+
 ### Fixed
 - Run cloud-scene bounds and Hermes reply timing checks in CI — the published presentation branch must verify its motion and reading-time contracts as well as its build.
 
