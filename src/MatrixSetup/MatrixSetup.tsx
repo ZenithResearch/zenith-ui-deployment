@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState,type FormEvent} from "react";
+import {useEffect,useRef,useState,type FormEvent} from "react";
 import "./MatrixSetup.css";
 export type MatrixRoom={roomId:string;kind:"room"|"space";name:string;topic:string;membership:string;encrypted:boolean;joinRule:string;children:string[];parents:string[];members:{userId:string;membership:string}[];powerLevels:Record<string,unknown>;permissions:{level:number|"creator";canConfigure:boolean;canSetJoinRule:boolean;canLink:boolean;canSetPermissions:boolean;canInvite:boolean;canKick:boolean;canBan:boolean;canEncrypt:boolean;canSend:boolean}};
 export type MatrixReview={id:string;action:string;args:Record<string,unknown>;endpoint:string;account:string|null;effects:string[];expiresAt:number};
@@ -7,8 +7,9 @@ export type MatrixInstance={instanceId:string;label:string;endpoint:string;mode:
 export type MatrixSetupProps={instance:MatrixInstance;review:MatrixReview|null;busy:boolean;error?:string;notice?:string;onRefresh:()=>void;onReview:(action:string,args:Record<string,unknown>)=>void;onApply:(secret?:string)=>void;onCancel:()=>void;onResume:(id:string)=>void;onControl:(action:string)=>void};
 export function MatrixSetup({instance:i,review,busy,error,notice,onRefresh,onReview,onApply,onCancel,onResume,onControl}:MatrixSetupProps){
  const [method,setMethod]=useState("access-token"),[username,setUsername]=useState(""),[privilege,setPrivilege]=useState(""),[secret,setSecret]=useState(""),[revoke,setRevoke]=useState(false),[encryptionAck,setEncryptionAck]=useState(false),[testAck,setTestAck]=useState(false);
- useEffect(()=>setSecret(""),[review?.id,i.instanceId]);
- const v=i.view,authenticated=v?.authentication==="authenticated"&&i.evidence==="fresh",rooms=v?.rooms||[],space=rooms.find(r=>r.roomId===i.selected?.spaceId),room=rooms.find(r=>r.roomId===i.selected?.roomId),flows=v?.loginFlows||[];
+ const reviewElement=useRef<HTMLElement>(null);
+ useEffect(()=>{setSecret("");if(review)reviewElement.current?.focus();},[review?.id,i.instanceId]);
+ const v=i.view,authenticated=v?.authentication==="authenticated",rooms=v?.rooms||[],space=rooms.find(r=>r.roomId===i.selected?.spaceId),room=rooms.find(r=>r.roomId===i.selected?.roomId),flows=v?.loginFlows||[];
  const submit=(fn:(data:FormData)=>void)=>(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();fn(new FormData(e.currentTarget));};
  const reviewAction=(action:string,args:Record<string,unknown>)=>{setSecret("");onReview(action,args);};
  const [newKind,setNewKind]=useState("room"),[encryptNew,setEncryptNew]=useState(false),[newEncryptionAck,setNewEncryptionAck]=useState(false);
@@ -18,8 +19,8 @@ export function MatrixSetup({instance:i,review,busy,error,notice,onRefresh,onRev
   {v?.observedAt&&<p>Last checked: {new Date(v.observedAt).toLocaleString()} · {i.evidence}</p>}
   <ol className="zn-matrix-setup__evidence">
    <li><strong>Server</strong><span>{!i.enabled?"Connection disabled":v?.apiAvailable?"API available":"API not verified"}</span></li>
-   <li><strong>Account</strong><span>{authenticated?i.account?.userId:v?.authentication==="expired"?"Session expired":i.account?"Needs verification":"Sign in required"}</span></li>
-   <li><strong>Rooms</strong><span>{authenticated?rooms.length+" joined; "+(v?.roomsComplete?"checked":"incomplete"):"Not verified"}</span></li>
+   <li><strong>Account</strong><span>{authenticated?(i.evidence==="fresh"?i.account?.userId:"Account saved · recheck"):v?.authentication==="expired"?"Session expired":i.account?"Needs verification":"Sign in required"}</span></li>
+   <li><strong>Rooms</strong><span>{authenticated?rooms.length+" joined; "+(i.evidence!=="fresh"?"cached":v?.roomsComplete?"checked":"incomplete"):"Not verified"}</span></li>
   </ol>
   {v?.error&&<p role="status">Some checks are incomplete: {v.error.replaceAll("_"," ")}.</p>}
   {i.evidence!=="fresh"&&<p>Saved evidence needs a fresh check. Room and account actions are verified again before applying.</p>}
@@ -30,7 +31,7 @@ export function MatrixSetup({instance:i,review,busy,error,notice,onRefresh,onRev
    <p>Private local servers keep public registration disabled. Publishing a federated server, DNS and TLS are separate deployment work.</p>
   </details>
   {!i.enabled?<p>Reconnect this saved Hub connection to continue. Disabling it does not log out or revoke a Matrix session.</p>:<>
-  {review?<section className="zn-matrix-setup__review" aria-label="Review Matrix action"><h4>Review {review.action.replaceAll("-"," ")}</h4><p>{review.endpoint}{review.account?" · "+review.account:""}</p><ul>{review.effects.map(e=><li key={e}>{e}</li>)}</ul><dl>{Object.entries(review.args).map(([k,val])=><div key={k}><dt>{k}</dt><dd>{String(val)}</dd></div>)}</dl>
+  {review?<section ref={reviewElement} tabIndex={-1} className="zn-matrix-setup__review" aria-label="Review Matrix action"><h4>Review {review.action.replaceAll("-"," ")}</h4><p>{review.endpoint}{review.account?" · "+review.account:""}</p><ul>{review.effects.map(e=><li key={e}>{e}</li>)}</ul><dl>{Object.entries(review.args).map(([k,val])=><div key={k}><dt>{k}</dt><dd>{String(val)}</dd></div>)}</dl>
    <form onSubmit={e=>{e.preventDefault();onApply(secret||undefined);setSecret("");}}>
     {["login","bootstrap"].includes(review.action)&&<label>{review.action==="bootstrap"||review.args.method==="m.login.password"?"Password":review.args.method==="m.login.token"?"One-use login token":"Existing access token"}<input type="password" autoComplete={review.action==="bootstrap"?"new-password":"off"} required value={secret} disabled={busy} onChange={e=>setSecret(e.target.value)} maxLength={8192}/><small>This value is submitted only now, never retained in the review or browser storage.</small></label>}
     <p>Review expires {new Date(review.expiresAt).toLocaleTimeString()}.</p><div className="zn-matrix-setup__actions"><button type="submit" disabled={busy}>{busy?"Applying…":"Apply reviewed action"}</button><button type="button" disabled={busy} onClick={onCancel}>Cancel</button></div>
