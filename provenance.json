@@ -94,11 +94,11 @@
     },
     {
       "path": "src/MatrixChat/MatrixChat.tsx",
-      "sha256": "0aa76aaadc248b9bed9cd173cfc97037650aafbc44a71c59a5a924ed746bc635"
+      "sha256": "ed53d152844f2d9cff6375174bd2adfd48a4679eac9d7058e3869edba2f495ba"
     },
     {
       "path": "src/MatrixChat/MatrixChat.css",
-      "sha256": "a219bd2a5e7a250b0084b1e3270554f55023ead01f237d9d1ed3247522c05f19"
+      "sha256": "37404420803352b20c03701171e22501256459420639af41234699d83971a477"
     },
     {
       "path": "src/index.ts",
