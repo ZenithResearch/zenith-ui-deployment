@@ -61,3 +61,5 @@ export {MainHub} from "./MainHub/MainHub.js";
 export type {MainHubModel,HubConversation,HubConversationConnection,HubWorkSource} from "./MainHub/MainHub.js";
 export {HubNavigationLink} from "./MainHub/HubNavigation.js";
 export type {HubNavigate} from "./MainHub/HubNavigation.js";
+
+export type {HermesChatMessage} from "./HubSetup/chat-history.ts";

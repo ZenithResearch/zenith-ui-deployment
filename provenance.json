@@ -25,12 +25,12 @@
     },
     {
       "path": "src/HubSetup/HubSetup.tsx",
-      "sha256": "9b0fa079bda4956d7ab97b809ad3f3ed2316f01fb05e0ca9bbcc56d037387b74",
+      "sha256": "9216a2399ff518a29cc7fe17a4d60579d7b2fd6780df459018bb6b107022ddc5",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
       "path": "src/HubSetup/HubSetup.css",
-      "sha256": "4ca0b4e7914347349c7ee48745be1abde0bcf0ec41ba4e02b2879bd7c3c631cd",
+      "sha256": "993fd5aafa7a4d6a85a51317563ef350ca6cadd3a5774c97b797fc71f1d8e0d6",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -71,12 +71,12 @@
     {
       "path": "src/MainHub/MainHub.css",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "1ed309dc6d5a67575b41674d55d6cd1748020251fc82d6ddac5e5a323387a429"
+      "sha256": "17c53ca5ffb75c943d3b7f80988dae6ec9f47e96d1049fd62f2c6aed7dadd681"
     },
     {
       "path": "src/MainHub/MainHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "f6106860b467b634144cac37e3594eff28c88ef7d8316184011568aa46f60982"
+      "sha256": "b522fc98797ab8c93d71f85e56d92bb2400bb40c3dded0c77255d48fd4fd852c"
     },
     {
       "path": "src/YourHub/YourHub.css",
@@ -87,6 +87,14 @@
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
       "sha256": "77a281999e8116465321f7cf03301aa46c4761d198af4690da070f3afd616b1c"
+    },
+    {
+      "path": "src/HubSetup/HermesModeDial.tsx",
+      "sha256": "fc93e95435d4587d6d25c7dbb31a8de8906305f6eddb17b136766b987f4f3a17"
+    },
+    {
+      "path": "src/HubSetup/chat-history.ts",
+      "sha256": "df358cac7f3c43e4c92ec90800c6cd8624271994b9bc0b8900ac155366c61cfa"
     }
   ]
 }

@@ -3,6 +3,13 @@
 ## [Unreleased]
 
 ### Added
+- Add a hover/focus dial to the Hermes dot with quick-input and persistent-chat modes — a chat belongs at the existing input rather than in a separate Conversations area.
+
+### Changed
+- Make the main-screen conversation area optional and retain bounded, completed exchanges for chat context — apps can focus on work while the same Hermes control owns both interaction modes.
+
+
+### Added
 - Add the cloud-themed main Hub with Conversations, Work, an accessible settings icon and framework-neutral client navigation — everyday use should have its own screen while configuration stays in Settings and the shared Hermes input retains its state.
 
 
