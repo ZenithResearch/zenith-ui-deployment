@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+- Focus the floating Matrix panel when it opens and allow its body to shrink on short viewports — keyboard users need a visible destination and the HUD dot must remain reachable.
+
+
 ### Changed
 - Keep the HUD dot and its original Hermes quick input, using the hover dial to open a separate floating Matrix room/space panel — chat means the connected Matrix account, not a new Hermes conversation mode.
 
