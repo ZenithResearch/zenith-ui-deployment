@@ -31,7 +31,11 @@ export function HermesModeDial({onPreviewMatrix,matrixHover,quickTargets,activeQ
   const inboxPoint=point(center,orbit,270);
   function cancelLeave(){if(leaveTimer.current!==null){clearTimeout(leaveTimer.current);leaveTimer.current=null;}}
   function cancelPreview(){if(previewTimer.current!==null){clearTimeout(previewTimer.current);previewTimer.current=null;}}
-  useEffect(()=>()=>{cancelLeave();cancelPreview();},[]);
+  useEffect(()=>{
+    // Connection discovery may mount this control underneath a stationary pointer.
+    if(window.matchMedia("(hover: hover)").matches&&root.current?.matches(":hover"))setHovered(true);
+    return()=>{cancelLeave();cancelPreview();};
+  },[]);
   function dismiss(){cancelLeave();cancelPreview();setSuppressed(true);setHovered(false);setKeyboard(false);setTouchOpen(false);}
   function enter(){cancelLeave();setHovered(true);setSuppressed(false);matrixHover?.onEnter();}
   function leave(){

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- Restore radial hover when connection discovery mounts the control beneath the pointer — the menu must not require leaving and re-entering after the receiver becomes known.
 - Return Escape focus after the radial menu state settles — synchronous focus could reopen keyboard interaction while the menu was being dismissed.
 
 ### Changed
