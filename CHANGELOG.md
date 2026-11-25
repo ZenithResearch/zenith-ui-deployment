@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Changed
+- Replace labeled HUD pills with an inbox glyph and small receiver-colored dots on a fine arc — the dial should stay minimal while tooltips and keyboard labels identify each destination.
+
+### Changed
 - Bring the hover options within a few pixels of the HUD circle and support a Matrix preview without taking input focus — users need a short, stable path from the dot into conversations.
 
 

@@ -9,7 +9,7 @@ import React, {
 import "./HubSetup.css";
 import { ZenithCloudScene } from "./ZenithCloudScene.tsx";
 import { REPLY_FADE_MS, replyDisplayMs } from "./reply-timing.ts";
-import {HermesModeDial,type MatrixHoverHandlers} from "./HermesModeDial.tsx";
+import {HermesModeDial,type MatrixHoverHandlers,type HermesQuickOptions} from "./HermesModeDial.tsx";
 export type HermesEntryState =
   | "install"
   | "configure"
@@ -446,9 +446,15 @@ export function HermesChatHud({
   onCloseMatrix,
   onPreviewMatrix,
   matrixHover,
+  quickTargets,
+  activeQuickId,
+  onSelectQuick,
 }: {
   children?: ReactNode;
   connected: boolean;
+  quickTargets?: HermesQuickOptions["quickTargets"];
+  activeQuickId?: string;
+  onSelectQuick?: (id:string)=>void;
   openSignal?: number;
   onSend?: (message: string) => Promise<string>;
   busy?: boolean;
@@ -472,6 +478,7 @@ export function HermesChatHud({
         onCloseMatrix={onCloseMatrix}
         onPreviewMatrix={onPreviewMatrix}
         matrixHover={matrixHover}
+        quickTargets={quickTargets} activeQuickId={activeQuickId} onSelectQuick={onSelectQuick}
       />
     );
   return (
@@ -564,10 +571,16 @@ function HermesMessagePill({
   onCloseMatrix,
   onPreviewMatrix,
   matrixHover,
+  quickTargets,
+  activeQuickId,
+  onSelectQuick,
 }: {
   available: boolean;
   busy: boolean;
   status: string;
+  quickTargets?: HermesQuickOptions["quickTargets"];
+  activeQuickId?: string;
+  onSelectQuick?: (id:string)=>void;
   onSend: (message: string) => Promise<string>;
   openSignal: number;
   matrixOpen: boolean;
@@ -723,7 +736,7 @@ function HermesMessagePill({
       }}
     >
       {collapsed && (
-        <HermesModeDial compact onPreviewMatrix={onPreviewMatrix} matrixHover={matrixHover} available={available} loading={sending} matrixOpen={matrixOpen}
+        <HermesModeDial quickTargets={quickTargets} activeQuickId={activeQuickId} onSelectQuick={onSelectQuick} compact onPreviewMatrix={onPreviewMatrix} matrixHover={matrixHover} available={available} loading={sending} matrixOpen={matrixOpen}
           buttonRef={orb} controls={responseId+"-composer"}
           onActivate={()=>matrixOpen?onCloseMatrix?.():expand()} onInput={expand}
           onMatrix={onOpenMatrix?()=>{collapse();onOpenMatrix();}:undefined}>
@@ -754,7 +767,7 @@ function HermesMessagePill({
         <span id={responseId + "-connection"} className="zn-hermes-hud__sr-only" role="status">
           {sending ? "Hermes is replying." : status}
         </span>
-        <HermesModeDial compact={false} matrixHover={matrixHover} available={available} loading={false} matrixOpen={matrixOpen}
+        <HermesModeDial quickTargets={quickTargets} activeQuickId={activeQuickId} onSelectQuick={onSelectQuick} compact={false} matrixHover={matrixHover} available={available} loading={false} matrixOpen={matrixOpen}
           controls={responseId+"-composer"} onActivate={collapse} onInput={expand}
           onMatrix={onOpenMatrix?()=>{collapse();onOpenMatrix();}:undefined}/>
         <input
