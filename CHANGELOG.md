@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Changed
+- Bring the hover options within a few pixels of the HUD circle and support a Matrix preview without taking input focus — users need a short, stable path from the dot into conversations.
+
+
+### Changed
 - Place Matrix spaces in a horizontal carousel above the selected space’s room list — space selection should guide the floating chat without a separate sidebar.
 
 
