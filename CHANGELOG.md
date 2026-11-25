@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Point Matrix setup guidance to the embedded conversation window while retaining separate setup delivery checks — encrypted chat no longer needs an external-client handoff.
+
 ### Added
 - Add a timeline and controlled message composer inside the floating Matrix window — selecting a room should become a conversation there, with drafts and uncertain-send recovery supplied by the Hub.
 
