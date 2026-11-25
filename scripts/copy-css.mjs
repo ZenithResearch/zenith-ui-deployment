@@ -10,3 +10,5 @@ await copyFile('src/YourHub/YourHub.css','dist/YourHub/YourHub.css');
 await copyFile('src/MatrixSetup/MatrixSetup.css','dist/MatrixSetup/MatrixSetup.css');
 
 await copyFile('src/MainHub/MainHub.css','dist/MainHub/MainHub.css');
+
+await copyFile('src/MatrixChat/MatrixChat.css','dist/MatrixChat/MatrixChat.css');

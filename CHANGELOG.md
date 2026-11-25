@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Changed
+- Keep the HUD dot and its original Hermes quick input, using the hover dial to open a separate floating Matrix room/space panel — chat means the connected Matrix account, not a new Hermes conversation mode.
+
+### Removed
+- Remove the mistakenly introduced Hermes transcript/history helper — the agent input retains its existing response behavior.
+
+
 ### Fixed
 - Keep chat text readable over the glass panel, hide the retired workspace identity and return dial focus to its dot on Escape — inherited paragraph/display styles and hidden controls must not obscure the new interaction.
 

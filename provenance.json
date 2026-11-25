@@ -25,12 +25,12 @@
     },
     {
       "path": "src/HubSetup/HubSetup.tsx",
-      "sha256": "9216a2399ff518a29cc7fe17a4d60579d7b2fd6780df459018bb6b107022ddc5",
+      "sha256": "1b1bacc4d9ca526c57e6b9f4de3bba56ff8d1766a3909aff14647f8211d77d97",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
       "path": "src/HubSetup/HubSetup.css",
-      "sha256": "1d5fa62732b3ca5c201f21e84a7467032a84092ebb1919dbfb64eec5ea1e4ddc",
+      "sha256": "22feccdcb5a9f76de81539d6b780ae6f4ace50d0e43f4fb3ce6ab69740c5a0ed",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -90,11 +90,23 @@
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
-      "sha256": "db3ea5ef99f801a4dcda7335a1b5dbe83c187c597598a580b6ff90f73e8156f7"
+      "sha256": "7b571f6c37c71f847d2ccee86c67392cb72625be28275666a3a0fcc5aa06f636"
     },
     {
-      "path": "src/HubSetup/chat-history.ts",
-      "sha256": "df358cac7f3c43e4c92ec90800c6cd8624271994b9bc0b8900ac155366c61cfa"
+      "path": "src/MatrixChat/MatrixChat.tsx",
+      "sha256": "588f11c5b569930c150e34d1a2ab28e9a3fcb8344920460464a19c0131a4b3f7"
+    },
+    {
+      "path": "src/MatrixChat/MatrixChat.css",
+      "sha256": "e5add529d32197720b31becf0ae49f6833a55ffc656382a20d2865a4faaad01f"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "a7101de1dcd2f73ce7cb9ac7a036e44452871453d8b8fa06a5ca539279131665"
+    },
+    {
+      "path": "src/MatrixChat/matrix-spaces.ts",
+      "sha256": "f032e2f65a3f19463a62ca06965555e85f277c7cf58249dd5a1d6f81ff2970ea"
     }
   ]
 }

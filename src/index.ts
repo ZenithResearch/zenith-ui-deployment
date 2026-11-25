@@ -62,4 +62,7 @@ export type {MainHubModel,HubConversation,HubConversationConnection,HubWorkSourc
 export {HubNavigationLink} from "./MainHub/HubNavigation.js";
 export type {HubNavigate} from "./MainHub/HubNavigation.js";
 
-export type {HermesChatMessage} from "./HubSetup/chat-history.ts";
+
+
+export {MatrixChat,roomsInSpace} from "./MatrixChat/MatrixChat.tsx";
+export type {MatrixChatAccount,MatrixChatModel,MatrixChatRoom,MatrixChatSpace} from "./MatrixChat/MatrixChat.tsx";
