@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- Add the cloud-themed main Hub with Conversations, Work, an accessible settings icon and framework-neutral client navigation — everyday use should have its own screen while configuration stays in Settings and the shared Hermes input retains its state.
+
+
 ### Changed
 - Present the existing gallery as Settings & configuration, with Apps & services as its current section and a compatible YourHub export — configuration needs a clear home while the main Hub workspace is designed, without changing instance ownership or actions.
 

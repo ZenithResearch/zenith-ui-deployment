@@ -25,7 +25,8 @@
     "./workspace.css": "./dist/WorkspaceConsole/WorkspaceConsole.css",
     "./setup.css": "./dist/HubSetup/HubSetup.css",
     "./hub.css": "./dist/YourHub/YourHub.css",
-    "./matrix.css": "./dist/MatrixSetup/MatrixSetup.css"
+    "./matrix.css": "./dist/MatrixSetup/MatrixSetup.css",
+    "./main-hub.css": "./dist/MainHub/MainHub.css"
   },
   "sideEffects": [
     "**/*.css"

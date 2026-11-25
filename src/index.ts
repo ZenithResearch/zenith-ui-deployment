@@ -56,3 +56,8 @@ export type {HubResource} from "./YourHub/YourHub.js";
 
 export {MatrixSetup} from "./MatrixSetup/MatrixSetup.js";
 export type {MatrixSetupProps,MatrixInstance,MatrixRoom,MatrixReview} from "./MatrixSetup/MatrixSetup.js";
+
+export {MainHub} from "./MainHub/MainHub.js";
+export type {MainHubModel,HubConversation,HubConversationConnection,HubWorkSource} from "./MainHub/MainHub.js";
+export {HubNavigationLink} from "./MainHub/HubNavigation.js";
+export type {HubNavigate} from "./MainHub/HubNavigation.js";
