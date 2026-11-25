@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Keep active conversation refresh and errors independent of room-list discovery — a verified in-window chat must not be blocked or mislabeled by a separate background list refresh.
+
 ### Changed
 - Point Matrix setup guidance to the embedded conversation window while retaining separate setup delivery checks — encrypted chat no longer needs an external-client handoff.
 

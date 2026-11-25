@@ -29,9 +29,9 @@ export function MatrixChat({model,busy,selection,onSelect,onClose,onRefresh,onNa
    role="dialog" aria-modal="false" aria-labelledby={titleId} onKeyDown={event=>{if(event.key==="Escape"){event.preventDefault();onClose();}}}>
   <header className="zn-matrix-chat__header">
    <div className="zn-matrix-chat__brand"><MessengerMark/><h2 id={titleId}>{room?.name||"Matrix"}</h2><span aria-hidden="true">{room?"Matrix":"Messenger"}</span></div>
-   <div className="zn-matrix-chat__window-controls"><button type="button" onClick={room&&onRefreshConversation?onRefreshConversation:onRefresh} disabled={busy} aria-label={room?"Refresh conversation":"Refresh Matrix rooms and spaces"} title="Refresh"><ChatGlyph kind="refresh"/></button><button type="button" onClick={onClose} aria-label="Minimize Matrix chat" title="Minimize"><ChatGlyph kind="minimize"/></button></div>
+   <div className="zn-matrix-chat__window-controls"><button type="button" onClick={room&&onRefreshConversation?onRefreshConversation:onRefresh} disabled={!room&&busy} aria-label={room?"Refresh conversation":"Refresh Matrix rooms and spaces"} title="Refresh"><ChatGlyph kind="refresh"/></button><button type="button" onClick={onClose} aria-label="Minimize Matrix chat" title="Minimize"><ChatGlyph kind="minimize"/></button></div>
   </header>
-  {model.error&&<p className="zn-matrix-chat__notice" role="status">{model.error}</p>}
+  {model.error&&!room&&<p className="zn-matrix-chat__notice" role="status">{model.error}</p>}
   {model.loading&&!account?<p role="status" className="zn-matrix-chat__notice">Reading your Matrix connections…</p>:!account?<div className="zn-matrix-chat__notice"><p>Connect a Matrix account to see its rooms and spaces.</p><a href="/settings?component=matrix" onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate("/settings?component=matrix");}}}>Configure Matrix →</a></div>:<>
    {!room&&<div className="zn-matrix-chat__account">
     <div className="zn-matrix-chat__avatar" aria-hidden="true"><MessengerMark/></div>
