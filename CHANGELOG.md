@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Separate direct messages from rooms and add reviewed new-message, create-room, join and invitation controls inside the floating Matrix window — everyday conversations should not require leaving chat for setup screens.
+
 ### Fixed
 - Keep active conversation refresh and errors independent of room-list discovery — a verified in-window chat must not be blocked or mislabeled by a separate background list refresh.
 

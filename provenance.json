@@ -94,15 +94,15 @@
     },
     {
       "path": "src/MatrixChat/MatrixChat.tsx",
-      "sha256": "40fe3261d9cc8e0dbcbbd0e95fab523007c940460e288e1326c5fa117fc27dd1"
+      "sha256": "b6fafbdaedb2fca7b88eba6e016f14a3f2d90c1c7f324eee8292ae7702fe5918"
     },
     {
       "path": "src/MatrixChat/MatrixChat.css",
-      "sha256": "7216d3ccf02f0320adc130a02679d0dca5f7f397b4b0dda37a6543bdb89ddf22"
+      "sha256": "e937494bf3a872f00c22cb306404f9d9fc920bb982820c31308d81c141991a3f"
     },
     {
       "path": "src/index.ts",
-      "sha256": "ee1254506be7b09896a496e1b6fb62733017a1ab0e75638f8e3884fd84dca5d2"
+      "sha256": "84119721d0cddf950a01f7b18bb9677d4940ed5b59041837fbb6307f95cb6360"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -112,6 +112,11 @@
       "path": "src/MatrixChat/MatrixConversation.tsx",
       "origin": "Floating Matrix timeline and user-controlled composer",
       "sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0"
+    },
+    {
+      "path": "src/MatrixChat/MatrixStart.tsx",
+      "sha256": "7b2f4d38019478b1c89496582d1f58e5c9eee657a62395d200e622686f88200a",
+      "origin": "reviewed room and direct-message controls in the floating Matrix window"
     }
   ]
 }

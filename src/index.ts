@@ -66,3 +66,5 @@ export type {HubNavigate} from "./MainHub/HubNavigation.js";
 
 export {MatrixChat,roomsInSpace} from "./MatrixChat/MatrixChat.tsx";
 export type {MatrixChatAccount,MatrixChatModel,MatrixChatRoom,MatrixChatSpace,MatrixConversationModel,MatrixConversationMessage} from "./MatrixChat/MatrixChat.tsx";
+
+export type { MatrixStartModel, MatrixStartKind, MatrixStartDraft } from "./MatrixChat/MatrixStart.tsx";
