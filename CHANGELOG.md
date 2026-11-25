@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+- Keep chat text readable over the glass panel, hide the retired workspace identity and return dial focus to its dot on Escape — inherited paragraph/display styles and hidden controls must not obscure the new interaction.
+
+
 ### Added
 - Add a hover/focus dial to the Hermes dot with quick-input and persistent-chat modes — a chat belongs at the existing input rather than in a separate Conversations area.
 

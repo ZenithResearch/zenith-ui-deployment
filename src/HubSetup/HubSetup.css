@@ -736,3 +736,5 @@ body:has(:is(.zn-hermes-landing, .zn-your-hub)) > [data-zenith-hermes-portal] .z
 .zn-hermes-hud__chat-empty{opacity:.75}
 .zn-hermes-hud__chat-status{font-size:12px;margin:12px 0 0}
 @media(prefers-reduced-motion:reduce){.zn-hermes-dial__choices{transition:none}}
+
+.zn-hermes-hud--composer .zn-hermes-hud__chat p{color:var(--hermes-glass-ink)}

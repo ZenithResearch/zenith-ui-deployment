@@ -30,7 +30,7 @@
     },
     {
       "path": "src/HubSetup/HubSetup.css",
-      "sha256": "993fd5aafa7a4d6a85a51317563ef350ca6cadd3a5774c97b797fc71f1d8e0d6",
+      "sha256": "1d5fa62732b3ca5c201f21e84a7467032a84092ebb1919dbfb64eec5ea1e4ddc",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -71,7 +71,7 @@
     {
       "path": "src/MainHub/MainHub.css",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "17c53ca5ffb75c943d3b7f80988dae6ec9f47e96d1049fd62f2c6aed7dadd681"
+      "sha256": "fd337c3ee0ac853a5be138c99e07ab29e0c18c9165035a8a1774eba78f37260f"
     },
     {
       "path": "src/MainHub/MainHub.tsx",
@@ -90,7 +90,7 @@
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
-      "sha256": "fc93e95435d4587d6d25c7dbb31a8de8906305f6eddb17b136766b987f4f3a17"
+      "sha256": "db3ea5ef99f801a4dcda7335a1b5dbe83c187c597598a580b6ff90f73e8156f7"
     },
     {
       "path": "src/HubSetup/chat-history.ts",

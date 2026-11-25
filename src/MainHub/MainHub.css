@@ -35,3 +35,5 @@
 .zn-main-hub--work-only .zn-main-hub__toolbar{justify-content:flex-end}
 .zn-main-hub--work-only .zn-main-hub__columns{grid-template-columns:minmax(0,1fr)}
 .zn-your-hub .zn-main-hub__icon:disabled{background:#00359fce;color:#fff;opacity:.5}
+
+.zn-main-hub__identity[hidden]{display:none}
