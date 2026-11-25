@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Fixed
+- Keep New conversation available during background discovery while the account proof is valid — read-only refreshes must not prevent opening the room or DM composer.
+
+### Fixed
 - Keep unavailable direct-message discovery distinct from a verified empty list in the floating footer — a failed m.direct check must not imply that an account has no DMs.
 
 ### Added
