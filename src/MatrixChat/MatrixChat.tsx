@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useId,useRef} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import "./MatrixChat.css";
 export type MatrixChatRoom={id:string;name:string;topic:string;encrypted:boolean;openHref:string};
 export type MatrixChatSpace={id:string;name:string;children:string[]};
@@ -23,8 +23,8 @@ export function MatrixChat({model,busy,selection,onSelect,onClose,onRefresh,onNa
    <div className="zn-matrix-chat__account">{model.accounts.length>1?<label>Account<select value={account.key} onChange={event=>onSelect({accountKey:event.target.value,spaceId:null,roomId:null})}>{model.accounts.map(a=><option key={a.key} value={a.key}>{a.userId||a.label}</option>)}</select></label>:<span title={account.userId||account.label}>{account.userId||account.label}</span>}<a href={account.settingsHref} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate(account.settingsHref);}}}>Settings</a></div>
    {account.message&&<p className="zn-matrix-chat__notice" role="status">{account.message}</p>}
    {valid?<div className="zn-matrix-chat__body">
-    <nav className="zn-matrix-chat__spaces" aria-label="Matrix spaces"><h3>Spaces</h3><button type="button" aria-pressed={!selectedSpace} onClick={()=>onSelect({accountKey:account.key,spaceId:null,roomId:null})}>All rooms</button>{account.spaces.map(space=><button type="button" key={space.id} aria-pressed={space.id===selectedSpace?.id} onClick={()=>onSelect({accountKey:account.key,spaceId:space.id,roomId:null})}>{space.name}</button>)}{!account.spaces.length&&<p>{account.complete?"No joined spaces.":"No verified spaces yet."}</p>}</nav>
-    <div className="zn-matrix-chat__rooms"><h3>{selectedSpace?selectedSpace.name:"Rooms"}</h3>
+    <MatrixSpacesCarousel spaces={account.spaces} selectedId={selectedSpace?.id||null} complete={account.complete} onSelect={id=>onSelect({accountKey:account.key,spaceId:id,roomId:null})}/>
+    <div className="zn-matrix-chat__rooms"><h3>Rooms{selectedSpace&&<span className="zn-matrix-chat__selected-space"> · {selectedSpace.name}</span>}</h3>
      {rooms.length?<ul>{rooms.map(item=><li key={item.id}><button type="button" aria-pressed={room?.id===item.id} onClick={()=>onSelect({accountKey:account.key,spaceId:selectedSpace?.id||null,roomId:item.id})}><span>{item.name}</span>{item.encrypted&&<small>Encrypted</small>}</button></li>)}</ul>:<p className="zn-matrix-chat__empty">{account.complete?(selectedSpace?"No joined rooms in this space.":"No joined rooms yet."):"The room list is incomplete."}</p>}
      {room&&<section className="zn-matrix-chat__room" aria-label={room.name+" room"}><h4>{room.name}</h4>{room.topic&&<p>{room.topic}</p>}<p>{room.encrypted?"Encrypted messages require an encryption-capable Matrix client.":"In-Hub message reading and sending are not connected yet."}</p><a href={room.openHref} target="_blank" rel="noreferrer">Open room in Matrix client ↗</a></section>}
      {account.invitations!==null&&account.invitations>0&&<a className="zn-matrix-chat__invites" href={account.settingsHref} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate(account.settingsHref);}}}>{account.invitations} invitations · review in Settings</a>}
@@ -32,4 +32,30 @@ export function MatrixChat({model,busy,selection,onSelect,onClose,onRefresh,onNa
    </div>:<div className="zn-matrix-chat__notice"><a href={account.settingsHref} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate(account.settingsHref);}}}>Open Matrix settings →</a></div>}
   </>}
  </section>;
+}
+
+
+function MatrixSpacesCarousel({spaces,selectedId,complete,onSelect}:{spaces:MatrixChatSpace[];selectedId:string|null;complete:boolean;onSelect:(id:string|null)=>void}){
+ const rail=useRef<HTMLDivElement>(null),[ends,setEnds]=useState({left:false,right:false});
+ const items=[{id:null,name:"All rooms"},...spaces];
+ const signature=spaces.map(s=>s.id+s.name).join("|");
+ function update(){const node=rail.current;if(node)setEnds({left:node.scrollLeft>2,right:node.scrollLeft+node.clientWidth<node.scrollWidth-2});}
+ useEffect(()=>{
+  const node=rail.current;if(!node)return;
+  const observer=new ResizeObserver(update);observer.observe(node);update();
+  return()=>observer.disconnect();
+ },[signature]);
+ function scroll(direction:number){const node=rail.current;if(node)node.scrollBy({left:direction*node.clientWidth*.75,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+ return <div className="zn-matrix-chat__spaces-carousel" role="region" aria-label="Matrix spaces" aria-roledescription="carousel">
+  <div className="zn-matrix-chat__spaces-heading"><h3>Spaces</h3>{!spaces.length&&<span>{complete?"No joined spaces.":"No verified spaces yet."}</span>}
+   {(ends.left||ends.right)&&<div><button type="button" aria-label="Previous spaces" disabled={!ends.left} onClick={()=>scroll(-1)}>‹</button><button type="button" aria-label="Next spaces" disabled={!ends.right} onClick={()=>scroll(1)}>›</button></div>}
+  </div>
+  <div ref={rail} className="zn-matrix-chat__space-rail" onScroll={update} onKeyDown={event=>{
+   if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+   const buttons=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
+   const index=buttons.indexOf(document.activeElement as HTMLButtonElement);
+   const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(index+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
+   event.preventDefault();buttons[next]?.focus();buttons[next]?.scrollIntoView({block:"nearest",inline:"nearest"});
+  }}>{items.map(item=><button type="button" key={item.id||"all"} aria-pressed={item.id===selectedId} title={item.name} onClick={()=>onSelect(item.id)}>{item.name}</button>)}</div>
+ </div>;
 }

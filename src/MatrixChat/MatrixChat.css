@@ -14,13 +14,18 @@
 .zn-matrix-chat__account>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zn-matrix-chat__account label{display:flex;align-items:center;gap:8px;min-width:0}
 .zn-matrix-chat__account select{max-width:280px;background:#102e61;border:1px solid #ffffff40;padding:4px}
-.zn-matrix-chat__body{display:grid;grid-template-columns:minmax(104px,1fr) minmax(0,3fr);min-height:80px;height:min(390px,calc(100dvh - 250px));overflow:hidden}
-.zn-matrix-chat__spaces{border-right:1px solid #ffffff20;padding:14px 8px;overflow-y:auto}
-.zn-matrix-chat h3{font-size:12px;font-weight:600;margin:0 0 10px}
-.zn-matrix-chat__spaces h3{padding:0 8px}
-.zn-matrix-chat__spaces button{display:block;text-align:left;width:100%;padding:8px;margin-bottom:5px;overflow-wrap:anywhere;font-size:12px;border-color:transparent}
-.zn-matrix-chat__spaces p{font-size:11px;opacity:.7;padding:0 8px}
-.zn-matrix-chat__rooms{padding:14px;overflow-y:auto;overscroll-behavior:contain}
+.zn-matrix-chat__body{display:flex;flex-direction:column;min-height:80px;height:min(390px,calc(100dvh - 250px));overflow:hidden}
+.zn-matrix-chat__spaces-carousel{flex:none;padding:12px 14px;border-bottom:1px solid #ffffff20}
+.zn-matrix-chat__spaces-heading{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.zn-matrix-chat__spaces-heading h3{margin:0}
+.zn-matrix-chat__spaces-heading>span{font-size:11px;opacity:.7}
+.zn-matrix-chat__spaces-heading>div{display:flex;gap:5px;margin-left:auto}
+.zn-matrix-chat__spaces-heading button{width:28px;min-height:26px;font-size:18px}
+.zn-matrix-chat__space-rail{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:3px;padding:4px 3px;scrollbar-width:thin;scrollbar-color:#b2d9ff60 transparent}
+.zn-matrix-chat__space-rail button{flex:none;min-width:74px;max-width:180px;min-height:38px;padding:8px 14px;border-radius:20px;scroll-snap-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.zn-matrix-chat__space-rail button[aria-pressed=true]{border-color:#8edabb;background:#ffffff20}
+.zn-matrix-chat__selected-space{font-weight:400;opacity:.75}
+.zn-matrix-chat__rooms{flex:1;min-height:0;padding:14px;overflow-y:auto;overscroll-behavior:contain}
 .zn-matrix-chat__rooms ul{list-style:none;padding:0;margin:0}
 .zn-matrix-chat__rooms li+li{margin-top:7px}
 .zn-matrix-chat__rooms li button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px;text-align:left;font-size:13px}

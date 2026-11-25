@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+- Place Matrix spaces in a horizontal carousel above the selected space’s room list — space selection should guide the floating chat without a separate sidebar.
+
+
 ### Fixed
 - Focus the floating Matrix panel when it opens and allow its body to shrink on short viewports — keyboard users need a visible destination and the HUD dot must remain reachable.
 
