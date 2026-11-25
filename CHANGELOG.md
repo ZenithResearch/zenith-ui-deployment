@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Add a timeline and controlled message composer inside the floating Matrix window — selecting a room should become a conversation there, with drafts and uncertain-send recovery supplied by the Hub.
+
 ### Changed
 - Restyle floating Matrix as a compact Messenger-inspired window with blue glass chrome, an account avatar and a light room list — the broad dark panel lacked the familiar contact-window character and compact hierarchy.
 

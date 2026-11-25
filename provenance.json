@@ -94,19 +94,24 @@
     },
     {
       "path": "src/MatrixChat/MatrixChat.tsx",
-      "sha256": "ed53d152844f2d9cff6375174bd2adfd48a4679eac9d7058e3869edba2f495ba"
+      "sha256": "cfdd72439ed75251772788aafcdf3ff381b7a3ad71913eaaa941ca810e18adf8"
     },
     {
       "path": "src/MatrixChat/MatrixChat.css",
-      "sha256": "37404420803352b20c03701171e22501256459420639af41234699d83971a477"
+      "sha256": "7216d3ccf02f0320adc130a02679d0dca5f7f397b4b0dda37a6543bdb89ddf22"
     },
     {
       "path": "src/index.ts",
-      "sha256": "a7101de1dcd2f73ce7cb9ac7a036e44452871453d8b8fa06a5ca539279131665"
+      "sha256": "ee1254506be7b09896a496e1b6fb62733017a1ab0e75638f8e3884fd84dca5d2"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
       "sha256": "f032e2f65a3f19463a62ca06965555e85f277c7cf58249dd5a1d6f81ff2970ea"
+    },
+    {
+      "path": "src/MatrixChat/MatrixConversation.tsx",
+      "origin": "Floating Matrix timeline and user-controlled composer",
+      "sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0"
     }
   ]
 }
