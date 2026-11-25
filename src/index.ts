@@ -51,7 +51,7 @@ export type { WelcomeConnectionMode } from "./HubSetup/HermesWelcome.js";
 export { ZenithCloudScene } from "./HubSetup/ZenithCloudScene.js";
 export type { ZenithCloudSceneProps } from "./HubSetup/ZenithCloudScene.js";
 
-export {YourHub,ResourceCanvas,ResourceDetail,ResourceDialog,ResourceFlow} from "./YourHub/YourHub.js";
+export {HubSettings,YourHub,ResourceCanvas,ResourceDetail,ResourceDialog,ResourceFlow} from "./YourHub/YourHub.js";
 export type {HubResource} from "./YourHub/YourHub.js";
 
 export {MatrixSetup} from "./MatrixSetup/MatrixSetup.js";

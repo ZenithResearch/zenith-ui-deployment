@@ -59,3 +59,10 @@ While a reply is pending, an animated border travels around the glass input (or 
 ## Matrix setup
 
 MatrixSetup is a generic, transport-free presentation component for the Hub's on-page setup. It distinguishes API availability from authenticated accounts, server management from external connections, and joined-room/permission evidence from message verification. Reviewed actions are callbacks; credentials exist only in a transient apply input. The host owns persistence, private credentials, Matrix protocol calls and process lifecycle. Import the optional matrix.css export with the component. Encrypted messaging explicitly requires an external client.
+
+## Hub settings presentation
+
+HubSettings presents Settings & configuration using the existing cloud scene,
+compact app cards and refresh control. Apps & services remains its current
+section. YourHub is a compatibility export with the same props and callbacks;
+no setup, credential or service ownership changes are introduced.

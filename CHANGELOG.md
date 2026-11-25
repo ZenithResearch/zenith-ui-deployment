@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Present the existing gallery as Settings & configuration, with Apps & services as its current section and a compatible YourHub export — configuration needs a clear home while the main Hub workspace is designed, without changing instance ownership or actions.
+
 ### Fixed
 - Accept Matrix’s full safe-integer power-level range — custom room permissions must not be constrained to the conventional 0/50/100 roles.
 - Show retained uncertain Matrix actions immediately with a reconciliation path — a reload must reveal incomplete remote changes before another action can be attempted.
