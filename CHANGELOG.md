@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Changed
+- Rebuild the HUD menu as a connected radial collar with an inbox segment, profile dots and explicit hover/focus state — the earlier floating controls did not read as one minimal dial and left fragile gaps between targets.
+
+### Changed
 - Replace labeled HUD pills with an inbox glyph and small receiver-colored dots on a fine arc — the dial should stay minimal while tooltips and keyboard labels identify each destination.
 
 ### Changed
