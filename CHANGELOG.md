@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Keep unavailable direct-message discovery distinct from a verified empty list in the floating footer — a failed m.direct check must not imply that an account has no DMs.
+
 ### Added
 - Separate direct messages from rooms and add reviewed new-message, create-room, join and invitation controls inside the floating Matrix window — everyday conversations should not require leaving chat for setup screens.
 

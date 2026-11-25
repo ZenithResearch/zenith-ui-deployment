@@ -58,7 +58,7 @@ export function MatrixChat({model,busy,selection,onSelect,onClose,onRefresh,onNa
     </div>
    </div>:<div className="zn-matrix-chat__notice"><a href={account.settingsHref} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate(account.settingsHref);}}}>Open Matrix settings →</a></div>}
   </>}
-  <footer className="zn-matrix-chat__footer"><span>{room?handle:"Matrix"}</span><span>{room?(room.encrypted?"Encrypted":"Conversation"):busy?"Refreshing…":valid?(account.complete?`${direct.length} direct · ${groupRooms.length} rooms`:`${rooms.length} rooms shown`):"Rooms & spaces"}</span></footer>
+  <footer className="zn-matrix-chat__footer"><span>{room?handle:"Matrix"}</span><span>{room?(room.encrypted?"Encrypted":"Conversation"):busy?"Refreshing…":valid?(account.complete?account.directState==="verified"?`${direct.length} direct · ${groupRooms.length} rooms`:`${rooms.length} rooms · direct list unverified`:`${rooms.length} rooms shown`):"Rooms & spaces"}</span></footer>
  </section>;
 }
 
