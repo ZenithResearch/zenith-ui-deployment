@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Return Escape focus after the radial menu state settles — synchronous focus could reopen keyboard interaction while the menu was being dismissed.
+
 ### Changed
 - Rebuild the HUD menu as a connected radial collar with an inbox segment, profile dots and explicit hover/focus state — the earlier floating controls did not read as one minimal dial and left fragile gaps between targets.
 

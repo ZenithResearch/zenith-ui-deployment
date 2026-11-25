@@ -54,7 +54,7 @@ export function HermesModeDial({onPreviewMatrix,matrixHover,quickTargets,activeQ
     onFocusCapture={event=>{if(event.target.matches(":focus-visible")&&!suppressed)setKeyboard(true);}}
     onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null)){setKeyboard(false);matrixHover?.onLeave();}}}
     onKeyDown={event=>{
-      if(event.key==="Escape"){event.preventDefault();event.stopPropagation();dismiss();matrixHover?.onLeave();anchor.current?.focus();}
+      if(event.key==="Escape"){event.preventDefault();event.stopPropagation();dismiss();matrixHover?.onLeave();requestAnimationFrame(()=>anchor.current?.focus());}
       else if(onMatrix&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End"].includes(event.key)){event.preventDefault();moveFocus(event.key);}
     }}>
     {onMatrix&&<div ref={menu} className="zn-hermes-dial__menu" aria-hidden={!open} role="group" aria-label="Chat controls">
