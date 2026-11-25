@@ -52,6 +52,8 @@ export { ZenithCloudScene } from "./HubSetup/ZenithCloudScene.js";
 export type { ZenithCloudSceneProps } from "./HubSetup/ZenithCloudScene.js";
 
 export {HubSettings,YourHub,ResourceCanvas,ResourceDetail,ResourceDialog,ResourceFlow} from "./YourHub/YourHub.js";
+export {MonitoringHistory} from './YourHub/MonitoringHistory.js';
+export type {CheckEvent,CheckHistory} from './YourHub/MonitoringHistory.js';
 export type {HubResource} from "./YourHub/YourHub.js";
 
 export {MatrixSetup} from "./MatrixSetup/MatrixSetup.js";

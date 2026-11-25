@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Add filterable service check history and host measurements to Hub settings — operators can inspect the conditions around a failed check.
+
 ### Fixed
 - Keep New conversation available during background discovery while the account proof is valid — read-only refreshes must not prevent opening the room or DM composer.
 

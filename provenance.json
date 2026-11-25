@@ -81,12 +81,12 @@
     {
       "path": "src/YourHub/YourHub.css",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "191d8eb7dbc3d167f0b0e930f82e40a06d6360225243918c12005c0be7d2020f"
+      "sha256": "a8635c1dd0d8926e5d9c02bc8fabd2003cbfc3b4199d91a5ddeb9d8c59567a0b"
     },
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "77a281999e8116465321f7cf03301aa46c4761d198af4690da070f3afd616b1c"
+      "sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888"
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
@@ -102,7 +102,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "84119721d0cddf950a01f7b18bb9677d4940ed5b59041837fbb6307f95cb6360"
+      "sha256": "e33722138e33e7d39339e8f63649a55f10934d67fa92b06c0deca9fa7dab5208"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -117,6 +117,11 @@
       "path": "src/MatrixChat/MatrixStart.tsx",
       "sha256": "7b2f4d38019478b1c89496582d1f58e5c9eee657a62395d200e622686f88200a",
       "origin": "reviewed room and direct-message controls in the floating Matrix window"
+    },
+    {
+      "path": "src/YourHub/MonitoringHistory.tsx",
+      "origin": "Service check history and host measurements",
+      "sha256": "c3b019911d7794051739deaa0bf1ce36a432a19504da2f3b4e55bf944d001fe0"
     }
   ]
 }
