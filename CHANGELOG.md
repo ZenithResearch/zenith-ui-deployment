@@ -4,6 +4,11 @@
 
 ### Added
 
+- Add a private Matrix administration and reviewed account-recovery surface with scoped Keychain sign-in and retained operation results — homeserver recovery should be available in Hub Settings while preserving existing Matrix sessions and keeping secrets out of agent context.
+
+
+### Added
+
 - Show saved Hermes provider/model configuration separately from its connection status — opening Settings should explain that setup is complete without prompting another configuration or returning to onboarding.
 
 

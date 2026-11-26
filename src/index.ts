@@ -72,3 +72,6 @@ export type {MatrixChatAccount,MatrixChatModel,MatrixChatRoom,MatrixChatSpace,Ma
 export type { MatrixStartModel, MatrixStartKind, MatrixStartDraft } from "./MatrixChat/MatrixStart.tsx";
 
 export {ProcessExample} from "./ProcessExample/ProcessExample.tsx";
+
+export {MatrixAdministration} from "./MatrixAdmin/MatrixAdministration.tsx";
+export type {AdministrationSnapshot,AdminPlan,AdminOperation} from "./MatrixAdmin/MatrixAdministration.tsx";
