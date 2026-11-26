@@ -3,6 +3,11 @@
 ## [Unreleased]
 
 ### Added
+
+- Added the local request workflow with verified installation reuse and explicit Case closure review — existing software can be used without another installation, and successful execution stays separate from accepting the result.
+
+
+### Added
 - Add filterable service check history and host measurements to Hub settings — operators can inspect the conditions around a failed check.
 
 ### Fixed
