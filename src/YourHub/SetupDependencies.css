@@ -11,3 +11,6 @@
 .zn-setup-dependencies__edges .is-satisfied small { color: #92f0d5; }
 .zn-setup-dependencies__edges button { margin: 4px 0 0; padding: 6px 10px; font-size: .8rem; }
 .zn-setup-dependencies .zn-setup-dependencies__note { margin-bottom: 0; font-size: .85rem; }
+
+.zn-setup-dependencies__independent { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-size: .9rem; }
+.zn-setup-dependencies__independent button { padding: 6px 10px; font-size: .8rem; }

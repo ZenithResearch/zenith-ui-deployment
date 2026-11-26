@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Include independent connections in the setup graph and place Hermes before Matrix in the foundation row — apps with no cross-service requirements stay visible without introducing false dependencies.
+
 ### Added
 
 - Show the foundation setup order and typed dependency links in Settings — users can see which requirements concern bundled packages, provider/account configuration or a ready execution service before acting.
