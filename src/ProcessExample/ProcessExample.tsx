@@ -5,9 +5,10 @@ export type Action = {id:string; caseId:string; stage:string; runId?:string; err
   timeline:{stage:string; at:number}[]; closure?:{caseState:string;resolution:string}; closeReview?:{receiptId:string;resolution:string;expires:number};
   result?:{output:{text:string}; receiptId:string; actorId:string; handoffId:string; projection:string}};
 export type Workspace = {installed:boolean; actions:Action[]; software?:{root:string;fingerprint:string;components:Record<string,{version:string;sha256:string}>}; installationError?:string};
-export type Review = {id:string; source:string; destination:string; bytes:number; offline:boolean; bundleSha256:string; reuse?:boolean; software?:Workspace["software"];
-  components:Record<string,{version:string;source_commit:string}>};
-
+export type Review = {id:string;destination:string;bytes:number} & (
+  {reuse:true;software:NonNullable<Workspace["software"]>} |
+  {reuse?:false;source:string;offline:boolean;bundleSha256:string;components:Record<string,{version:string;source_commit:string}>}
+);
 
 export function ProcessExample({state,plan,busy,verified,error,act,onCancel}:{state?:Workspace;plan?:Review;busy:boolean;verified:string;error:string;act:(op:string,key?:string)=>void;onCancel:()=>void}) {
   const current = state?.actions[0];

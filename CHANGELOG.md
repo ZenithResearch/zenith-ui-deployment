@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Distinguish reuse reviews from download reviews in the component contract — a reuse plan carries exact installed software evidence rather than fields for an archive that is never downloaded.
+
+
 - Give local request evidence a glass panel with readable text and wrapping identifiers — the cloud background otherwise obscures the result and closure controls.
 
 ### Added
