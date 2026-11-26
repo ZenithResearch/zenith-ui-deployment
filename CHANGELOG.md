@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Keep a shared Matrix message bar and recipient selector visible in the floating messenger — users should be able to choose a room and compose without first opening a conversation, and refreshes should retain the familiar window.
+
+
 ### Fixed
 
 - Bring Matrix action failures and confirmations into view and explain full Matrix usernames — rejected logins could look like a button doing nothing when their result was above the viewport.
