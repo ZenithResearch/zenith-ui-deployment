@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep restored conversations in a checking state and protect an unfinished new-conversation review — restoring the floating window should not suggest reinstalling chat or switch its recipient underneath a review.
+
 ### Changed
 
 - Keep a shared Matrix message bar and recipient selector visible in the floating messenger — users should be able to choose a room and compose without first opening a conversation, and refreshes should retain the familiar window.
