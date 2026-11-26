@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Bring Matrix action failures and confirmations into view and explain full Matrix usernames — rejected logins could look like a button doing nothing when their result was above the viewport.
+
+
 ### Added
 
 - Add a private Matrix administration and reviewed account-recovery surface with scoped Keychain sign-in and retained operation results — homeserver recovery should be available in Hub Settings while preserving existing Matrix sessions and keeping secrets out of agent context.
