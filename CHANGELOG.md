@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Separate the message recipient from the open conversation — choosing a room beside Send must address the message without navigating away from the directory.
+
+
 ### Changed
 
 - Move the unselected-room dropdown beside Send and hide it once a chat is open — choosing a recipient should be a small part of composing, rather than a separate To row.
