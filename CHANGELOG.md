@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Add one-click Hermes sign-in regeneration and hide expired device codes — expired authorization can recover without a manual cancel/start sequence.
+- Prefer password login when a Matrix server advertises it and explain token import — normal Hub sign-in should create its own device session rather than encourage copying a bearer token.
+
+
 ### Changed
 
 - Include independent connections in the setup graph and place Hermes before Matrix in the foundation row — apps with no cross-service requirements stay visible without introducing false dependencies.
