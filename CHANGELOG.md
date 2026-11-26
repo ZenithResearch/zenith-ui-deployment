@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Show saved Hermes provider/model configuration separately from its connection status — opening Settings should explain that setup is complete without prompting another configuration or returning to onboarding.
+
+
 ### Fixed
 
 - Add one-click Hermes sign-in regeneration and hide expired device codes — expired authorization can recover without a manual cancel/start sequence.
