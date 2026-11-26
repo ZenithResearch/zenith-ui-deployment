@@ -1,4 +1,5 @@
 "use client";
+import "./ProcessExample.css";
 import {ResourceCanvas} from "../YourHub/YourHub.tsx";
 export type Action = {id:string; caseId:string; stage:string; runId?:string; error?:string;
   timeline:{stage:string; at:number}[]; closure?:{caseState:string;resolution:string}; closeReview?:{receiptId:string;resolution:string;expires:number};
@@ -10,7 +11,7 @@ export type Review = {id:string; source:string; destination:string; bytes:number
 
 export function ProcessExample({state,plan,busy,verified,error,act,onCancel}:{state?:Workspace;plan?:Review;busy:boolean;verified:string;error:string;act:(op:string,key?:string)=>void;onCancel:()=>void}) {
   const current = state?.actions[0];
-  return <ResourceCanvas paused><main id="hub-main">
+  return <ResourceCanvas paused><main id="hub-main" className="zn-process-example">
     <a href="/settings">← Settings</a>
     <h1>Local requests</h1>
     <p>Service Management creates a Case, Process Runtime starts its run, and Frank uppercases “hello hub”. The example uses private databases and development authority on this Mac.</p>

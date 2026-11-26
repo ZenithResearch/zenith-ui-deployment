@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Give local request evidence a glass panel with readable text and wrapping identifiers — the cloud background otherwise obscures the result and closure controls.
+
 ### Added
 
 - Added the local request workflow with verified installation reuse and explicit Case closure review — existing software can be used without another installation, and successful execution stays separate from accepting the result.
