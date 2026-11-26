@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add a scoped clear-history action for unavailable encrypted entries — users can remove irrelevant old placeholders while retaining real messages and future decryption feedback.
+
+
 ### Fixed
 
 - Separate the message recipient from the open conversation — choosing a room beside Send must address the message without navigating away from the directory.
