@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Move the unselected-room dropdown beside Send and hide it once a chat is open — choosing a recipient should be a small part of composing, rather than a separate To row.
+
+
 ### Fixed
 
 - Keep restored conversations in a checking state and protect an unfinished new-conversation review — restoring the floating window should not suggest reinstalling chat or switch its recipient underneath a review.
