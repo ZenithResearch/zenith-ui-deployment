@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Show the foundation setup order and typed dependency links in Settings — users can see which requirements concern bundled packages, provider/account configuration or a ready execution service before acting.
+
+
 ### Fixed
 
 - Distinguish reuse reviews from download reviews in the component contract — a reuse plan carries exact installed software evidence rather than fields for an archive that is never downloaded.
