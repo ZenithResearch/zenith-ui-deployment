@@ -41,12 +41,16 @@
     {
       "path": "src/HubSetup/HermesModelPicker.tsx",
       "origin": "Native Hermes provider, guided local-model and existing-server setup presentation",
-      "sha256": "c8ef88329b77d47de81de08aeccd3939fff42a714d931b8cc5121295aff18112"
+      "sha256": "0e746ab41d8d4c431a9960828ebeb8850750b137ad8bd3da4563cdf71b4e6cc3",
+      "previous_sha256": "c8ef88329b77d47de81de08aeccd3939fff42a714d931b8cc5121295aff18112",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/HubSetup/HermesWelcome.tsx",
       "origin": "Welcome-screen Hermes installation and model onboarding",
-      "sha256": "de138b9440d84fcfff75589f091cb1358a37b8c0242f28dc2621ba02b26ec3ca"
+      "sha256": "1b920f5607128a80b39930ac4a6e98aa5e01129668d81eaab58458f4241239cd",
+      "previous_sha256": "de138b9440d84fcfff75589f091cb1358a37b8c0242f28dc2621ba02b26ec3ca",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/HubSetup/ZenithCloudScene.tsx",
@@ -76,7 +80,9 @@
     {
       "path": "src/MainHub/MainHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "b522fc98797ab8c93d71f85e56d92bb2400bb40c3dded0c77255d48fd4fd852c"
+      "sha256": "c867c409c0b634cc3788114f4b777b35d1b12792b3acce88ce52b14d963629ca",
+      "previous_sha256": "b522fc98797ab8c93d71f85e56d92bb2400bb40c3dded0c77255d48fd4fd852c",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/YourHub/YourHub.css",
@@ -86,7 +92,9 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888"
+      "sha256": "c2214d15a215642fdc0a140bbe4ab31a7bb7fcbc54f4d1b87f0b65a75bb16d4a",
+      "previous_sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
@@ -94,15 +102,15 @@
     },
     {
       "path": "src/MatrixChat/MatrixChat.tsx",
-      "sha256": "cb28552d2d31b6fded586eef641d7bd2870f71064e040092f656e2de589a880a"
+      "sha256": "99ef8745f64fbff020920b96cbdf577d5a281e7fbb62965cab1dbb31da06a22b"
     },
     {
       "path": "src/MatrixChat/MatrixChat.css",
-      "sha256": "e937494bf3a872f00c22cb306404f9d9fc920bb982820c31308d81c141991a3f"
+      "sha256": "fd37c04a58c8f989e735041d2299db023032ec486c61d519494c2f65d0723c49"
     },
     {
       "path": "src/index.ts",
-      "sha256": "e33722138e33e7d39339e8f63649a55f10934d67fa92b06c0deca9fa7dab5208"
+      "sha256": "06554b95e7ab9629e17cd78d1b4ae10216d271d880c42b0c54a38fa494dc542c"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -111,7 +119,9 @@
     {
       "path": "src/MatrixChat/MatrixConversation.tsx",
       "origin": "Floating Matrix timeline and user-controlled composer",
-      "sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0"
+      "sha256": "f7eb7781d5e733365bd478f3cba08f190af3ea799469c5fbce30e356fbb072c9",
+      "previous_sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/MatrixChat/MatrixStart.tsx",
@@ -122,6 +132,11 @@
       "path": "src/YourHub/MonitoringHistory.tsx",
       "origin": "Service check history and host measurements",
       "sha256": "c3b019911d7794051739deaa0bf1ce36a432a19504da2f3b4e55bf944d001fe0"
+    },
+    {
+      "path": "src/MatrixChat/MatrixDevices.tsx",
+      "origin": "Own-device SAS comparison and explicit targeted room-key approvals",
+      "sha256": "03f2103630c991f8a92874817bca449cb7ed8c23f9e50e0f259ce8a8992c81de"
     }
   ]
 }

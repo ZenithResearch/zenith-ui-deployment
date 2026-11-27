@@ -75,3 +75,6 @@ export {ProcessExample} from "./ProcessExample/ProcessExample.tsx";
 
 export {MatrixAdministration} from "./MatrixAdmin/MatrixAdministration.tsx";
 export type {AdministrationSnapshot,AdminPlan,AdminOperation} from "./MatrixAdmin/MatrixAdministration.tsx";
+
+export {MatrixDevices} from "./MatrixChat/MatrixDevices.js";
+export type {MatrixDevicesModel,MatrixDevice,MatrixDeviceAction} from "./MatrixChat/MatrixDevices.js";

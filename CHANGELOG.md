@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Reconcile five stale source hashes against their already committed Git contents — source verification must check the current authored components without changing their behavior.
+
+### Added
+
+- Add an account-bound Matrix device and room-key approval panel to the floating messenger — users must see the exact requesting device and complete comparison before approving targeted key sharing.
+
 ### Added
 
 - Add a scoped clear-history action for unavailable encrypted entries — users can remove irrelevant old placeholders while retaining real messages and future decryption feedback.
