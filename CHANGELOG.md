@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Keep verification cancellation, expiry and interruption visible after comparison closes — terminal outcomes must not silently look like a successful dismissal or leave stale SAS values on screen.
+
 - Reconcile five stale source hashes against their already committed Git contents — source verification must check the current authored components without changing their behavior.
 
 ### Added

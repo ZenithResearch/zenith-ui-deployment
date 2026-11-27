@@ -7,15 +7,17 @@ export type MatrixDeviceAction={operation:string;device:MatrixDevice;flowId?:str
 export type MatrixDevicesModel={supported:boolean;deviceId:string;devices:MatrixDevice[];flows:MatrixDeviceFlow[];requests:MatrixDeviceRequest[];pending?:{actionId:string;device:MatrixDevice;roomId?:string|null}[];error?:string;busy?:boolean};
 export function MatrixDevices({model,onAction}:{model:MatrixDevicesModel;onAction:(action:MatrixDeviceAction)=>void}){
  const [expanded,setExpanded]=useState(false);
- const active=model.flows.filter(f=>!["verified","cancelled","expired"].includes(f.state));
+ const active=model.flows.filter(f=>["requested","accepted","comparing","awaiting-peer"].includes(f.state));
+ const latest=model.flows.at(-1),outcome=latest&&!active.some(f=>f.flowId===latest.flowId)?latest:null;
  const requests=model.requests.filter(r=>r.state==="requested"),attention=active.length+requests.length;
  const visible=expanded||attention>0||!!model.error;
  return <section className="zn-matrix-devices" data-hermes-context="exclude" aria-label="Matrix devices and room keys">
   <button className="zn-matrix-devices__toggle" type="button" aria-expanded={visible} onClick={()=>setExpanded(v=>!v)}>Devices{attention>0&&<span> · {attention} pending</span>}</button>
+  {outcome&&!attention&&<p role="status">{outcome.state==="verified"?"Device verified.":outcome.state==="cancelled"?"Verification cancelled.":outcome.state==="expired"?"Verification expired.":"Verification interrupted or trust changed. Start again from the other client."}</p>}
   {visible&&<div className="zn-matrix-devices__body">
    {model.error&&<p role="status">{model.error}</p>}
    {!model.supported?<p>Device verification requires the qualified native messaging runtime. Your existing chat and keys are retained.</p>:<>
-    {model.flows.map(f=><div className="zn-matrix-devices__flow" key={f.flowId}>
+    {(expanded?model.flows:active).map(f=><div className="zn-matrix-devices__flow" key={f.flowId}>
      <strong>{f.device.name||f.device.deviceId}</strong><small>{f.device.userId} · {f.device.deviceId}</small>
      <details><summary>Device fingerprints</summary><code>Ed25519 {f.device.ed25519}</code><code>Curve25519 {f.device.curve25519}</code></details>
      {f.state==="requested"&&!f.weStarted?<><p>This device wants to verify with your Hub.</p><div><button type="button" disabled={model.busy} onClick={()=>onAction({operation:"accept",device:f.device,flowId:f.flowId})}>Accept</button><button type="button" disabled={model.busy} onClick={()=>onAction({operation:"cancel",device:f.device,flowId:f.flowId})}>Decline</button></div></>:f.state==="comparing"?<>
