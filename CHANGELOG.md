@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Explain the one-minute inactive SAS comparison window — the ten-minute request timeout does not cover the emoji comparison, and users need to confirm on both clients promptly.
+
 - Show pending verification and restart expiry beside the exact Matrix device — repeated Verify attempts must not cancel an in-progress comparison or hide why retry is unavailable.
 
 - Keep verification cancellation, expiry and interruption visible after comparison closes — terminal outcomes must not silently look like a successful dismissal or leave stale SAS values on screen.
