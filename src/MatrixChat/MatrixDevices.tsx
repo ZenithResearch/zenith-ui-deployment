@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 export type MatrixDevice={userId:string;deviceId:string;name?:string|null;ed25519:string;curve25519:string;verified:boolean;crossSigned:boolean;deleted:boolean};
-export type MatrixDeviceFlow={flowId:string;device:MatrixDevice;state:string;weStarted:boolean;emoji?:{symbol:string;description:string}[]|null;decimals?:number[]|null};
+export type MatrixDeviceFlow={flowId:string;device:MatrixDevice;state:string;weStarted:boolean;retryAt?:number|null;emoji?:{symbol:string;description:string}[]|null;decimals?:number[]|null};
 export type MatrixDeviceRequest={id:string;device:MatrixDevice;roomId:string;state:string;expires:number;canShare:boolean};
 export type MatrixDeviceAction={operation:string;device:MatrixDevice;flowId?:string;requestId?:string;actionId?:string};
 export type MatrixDevicesModel={supported:boolean;deviceId:string;devices:MatrixDevice[];flows:MatrixDeviceFlow[];requests:MatrixDeviceRequest[];pending?:{actionId:string;device:MatrixDevice;roomId?:string|null}[];error?:string;busy?:boolean};
@@ -13,7 +13,7 @@ export function MatrixDevices({model,onAction}:{model:MatrixDevicesModel;onActio
  const visible=expanded||attention>0||!!model.error;
  return <section className="zn-matrix-devices" data-hermes-context="exclude" aria-label="Matrix devices and room keys">
   <button className="zn-matrix-devices__toggle" type="button" aria-expanded={visible} onClick={()=>setExpanded(v=>!v)}>Devices{attention>0&&<span> · {attention} pending</span>}</button>
-  {outcome&&!attention&&<p role="status">{outcome.state==="verified"?"Device verified.":outcome.state==="cancelled"?"Verification cancelled.":outcome.state==="expired"?"Verification expired.":"Verification interrupted or trust changed. Start again from the other client."}</p>}
+  {outcome&&!attention&&<p role="status">{outcome.state==="verified"?"Device verified.":outcome.state==="cancelled"?"Verification cancelled.":outcome.state==="expired"?"Verification expired.":outcome.state==="interrupted"&&outcome.retryAt?"This verification was interrupted by a Hub restart. Wait for the previous request to expire before trying again.":"Verification interrupted or trust changed. Start again from the other client."}</p>}
   {visible&&<div className="zn-matrix-devices__body">
    {model.error&&<p role="status">{model.error}</p>}
    {!model.supported?<p>Device verification requires the qualified native messaging runtime. Your existing chat and keys are retained.</p>:<>
@@ -29,7 +29,7 @@ export function MatrixDevices({model,onAction}:{model:MatrixDevicesModel;onActio
     </div>)}
     {requests.map(r=><div className="zn-matrix-devices__flow" key={r.id}><strong>{r.device.name||r.device.deviceId} requests room keys</strong><small>{r.device.userId} · {r.device.deviceId}</small><p>{r.roomId}</p><p>Share only this requested room session with this device.</p>{!r.canShare&&<p>Verify this device before sharing.</p>}<div><button type="button" disabled={model.busy||!r.canShare} onClick={()=>onAction({operation:"share",device:r.device,requestId:r.id})}>Share room keys</button><button type="button" disabled={model.busy} onClick={()=>onAction({operation:"deny",device:r.device,requestId:r.id})}>Decline</button></div></div>)}
     {model.pending?.map(p=><button type="button" key={p.actionId} disabled={model.busy} onClick={()=>onAction({operation:"retry",device:p.device,actionId:p.actionId})}>Retry the same delivery to {p.device.name||p.device.deviceId}</button>)}
-    {expanded&&<ul>{model.devices.map(d=><li key={d.deviceId}><span>{d.name||d.deviceId}{d.deviceId===model.deviceId?" (this Hub)":""}</span><small>{d.verified?"Verified for this device":"Unverified"}{d.crossSigned?" · cross-signed":""}</small>{d.deviceId!==model.deviceId&&!d.deleted&&<button type="button" disabled={model.busy} onClick={()=>onAction({operation:"request",device:d})}>Verify</button>}</li>)}</ul>}
+    {expanded&&<ul>{model.devices.map(d=>{const verifying=active.some(f=>f.device.deviceId===d.deviceId),blocked=model.flows.some(f=>f.state==="interrupted"&&f.device.deviceId===d.deviceId&&!!f.retryAt);return <li key={d.deviceId}><span>{d.name||d.deviceId}{d.deviceId===model.deviceId?" (this Hub)":""}</span><small>{d.verified?"Verified for this device":"Unverified"}{d.crossSigned?" · cross-signed":""}</small>{d.deviceId!==model.deviceId&&!d.deleted&&(verifying?<small role="status">Verification pending</small>:blocked?<small role="status">Waiting for expiry</small>:<button type="button" disabled={model.busy} onClick={()=>onAction({operation:"request",device:d})}>Verify</button>)}</li>})}</ul>}
    </>}
   </div>}
  </section>;

@@ -136,7 +136,7 @@
     {
       "path": "src/MatrixChat/MatrixDevices.tsx",
       "origin": "Own-device SAS comparison and explicit targeted room-key approvals",
-      "sha256": "7cbe234bc3b6d6216810a4d50b5f524b85e47ebe864b23afac377489b81cf62e"
+      "sha256": "d3a6dd066faf10146f636da1d7ed587cd4af21a955225129e33c2c66694ef404"
     }
   ]
 }
