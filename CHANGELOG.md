@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Identify each room-key request and its accessible action explicitly — multiple requests for the same room must remain distinguishable when approving a single session transfer.
+
 - Explain the one-minute inactive SAS comparison window — the ten-minute request timeout does not cover the emoji comparison, and users need to confirm on both clients promptly.
 
 - Show pending verification and restart expiry beside the exact Matrix device — repeated Verify attempts must not cancel an in-progress comparison or hide why retry is unavailable.
