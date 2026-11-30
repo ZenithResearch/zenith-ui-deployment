@@ -12,6 +12,8 @@
 
 ### Fixed
 
+- Show bounded rejected-message metadata without retaining its text — operators can inspect unsupported intake while later valid messages keep arriving.
+
 - Reject stale or incomplete Requests models before accessing inboxes or rendering actions — hot updates and malformed responses must show recovery instead of crashing or presenting an invalid review.
 
 - Keep room reuse available for an imported operating account and status refresh available during reconciliation — registering a paused inbox and reading a saved operation do not require encrypted receiving authority.

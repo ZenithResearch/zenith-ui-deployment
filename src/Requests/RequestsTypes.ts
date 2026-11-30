@@ -65,7 +65,10 @@ export type InboxOperation = {
   label: string;
 };
 
+export type RejectedIntake = {inboxId: string; roomId: string; eventId: string; reason: string; observedAt: string};
+
 export type RequestsModel = {
+  rejections?: RejectedIntake[];
   accounts: OperatingAccount[];
   inboxes: RoomInbox[];
   records: RequestRow[];
@@ -110,7 +113,8 @@ const list = (value: unknown, check: (row: Record<string, unknown>) => boolean) 
 /** A saved v1 model or partial response cannot become an actionable v2 view. */
 export function isRequestsModel(value: unknown): value is RequestsModel {
   if (!object(value)) return false;
-  return list(value.accounts, a => texts(a, ["instanceId", "userId", "deviceId", "label", "endpoint"]) && typeof a.canReceiveEncrypted === "boolean")
+  return (value.rejections === undefined || list(value.rejections, r => texts(r, ["inboxId", "roomId", "eventId", "reason", "observedAt"])))
+    && list(value.accounts, a => texts(a, ["instanceId", "userId", "deviceId", "label", "endpoint"]) && typeof a.canReceiveEncrypted === "boolean")
     && list(value.inboxes, i => texts(i, ["id", "label", "roomId", "roomName", "serverLabel", "instanceId", "userId", "deviceId", "state"]) && typeof i.enabled === "boolean" && typeof i.hasPending === "boolean" && (i.error === null || typeof i.error === "string"))
     && list(value.records, r => texts(r, ["id", "inboxId", "inboxLabel", "state", "receivedAt"]) && object(r.source) && texts(r.source, ["sender", "roomId", "uri"]) && typeof r.source.at === "number" && object(r.command) && object(r.command.payload) && texts(r.command.payload, ["summary", "details"]) && requestStatus(r.status))
     && list(value.operations, o => texts(o, ["id", "kind", "state", "instanceId", "label"]))

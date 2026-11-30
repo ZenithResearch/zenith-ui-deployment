@@ -72,6 +72,7 @@ function ReceivedRequests(p: Props & {model: RequestsModel}) {
 export function RequestsWorkbench(p: Props) {
   const model = isRequestsModel(p.model) ? p.model : null;
   const incompatible = p.model != null && !model;
+  const rejected = model?.rejections?.filter(r => p.setup || !p.filter || r.inboxId === p.filter) || [];
   return <ResourceCanvas paused><main id="hub-main" className="zn-requests">
     <header><h1>{p.setup ? "Request intake" : "Requests"}</h1><HubNavigationLink href="/hub" onNavigate={p.onNavigate}>← Work</HubNavigationLink></header>
     <nav aria-label="Requests"><HubNavigationLink href={p.setup ? "/hub/requests" : "/settings/requests"} onNavigate={p.onNavigate}>
@@ -79,6 +80,11 @@ export function RequestsWorkbench(p: Props) {
     {p.error && <div className="zn-requests__error" role="alert">{p.error} <button type="button" onClick={p.onReload}>Refresh status</button></div>}
     {p.notice && <p className="zn-requests__status" role="status">{p.notice}</p>}
     {incompatible && <div role="alert" className="zn-requests__error">Requests data changed format. Refresh the saved state before continuing. <button type="button" onClick={p.onReload}>Refresh status</button></div>}
+    {rejected.length > 0 && <details className="zn-requests__panel"><summary>Messages not admitted ({rejected.length})</summary>
+      <p>These messages could not become requests. Hub retains no message text for them. Other valid messages can still arrive.</p>
+      <ul>{rejected.map(row => <li key={row.roomId + row.eventId}>{model?.inboxes.find(i => i.id === row.inboxId)?.label || row.roomId}: {row.reason === "intake_message_too_large" ? "Over the text limit" : "Invalid text"} · <a href={"https://matrix.to/#/" + encodeURIComponent(row.roomId) + "/" + encodeURIComponent(row.eventId)} target="_blank" rel="noreferrer">View in Matrix</a></li>)}</ul>
+      <p>Showing up to the latest 100 rejected messages across all inboxes.</p>
+    </details>}
     {model ? (p.setup ? <RequestsSetup {...p} model={model}/> : <ReceivedRequests {...p} model={model}/>) :
       !p.error && !incompatible && <p role="status">Reading requests…</p>}
   </main></ResourceCanvas>;
