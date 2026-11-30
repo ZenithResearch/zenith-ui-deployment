@@ -12,6 +12,10 @@
 
 ### Fixed
 
+- Reject stale or incomplete Requests models before accessing inboxes or rendering actions — hot updates and malformed responses must show recovery instead of crashing or presenting an invalid review.
+
+- Keep room reuse available for an imported operating account and status refresh available during reconciliation — registering a paused inbox and reading a saved operation do not require encrypted receiving authority.
+
 - Keep the reviewed intake scope fixed until explicitly cancelled and show current Service state separately from its original receipt — edits and refreshes cannot misrepresent what is being enabled or received.
 
 - Identify each room-key request and its accessible action explicitly — multiple requests for the same room must remain distinguishable when approving a single session transfer.

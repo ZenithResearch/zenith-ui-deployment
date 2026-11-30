@@ -70,7 +70,7 @@ function RoomForm(p: Props) {
   const create = draft.mode === "create";
   const unsupported = account?.canReceiveEncrypted === false && (create || room?.encrypted);
   const validRecovery = !isRecovery || (recovery && recovery.instanceId === account?.instanceId && !create);
-  const canReview = account && draft.name.trim() && validRecovery && (!unresolved || isRecovery) && !unsupported && (create || room);
+  const canReview = account && draft.name.trim() && validRecovery && (!unresolved || isRecovery) && !(create && unsupported) && (create || room);
   function reviewRoom() {
     if (!canReview || !account) return;
     p.onAction({operation: "review-room", instanceId: account.instanceId, mode: draft.mode, name: draft.name.trim(),
@@ -93,7 +93,7 @@ function RoomForm(p: Props) {
         <><label>Joined room<select value={room?.roomId || ""} disabled={!account || !options}
           onChange={event => {
             const chosen = joined.find(item => item.roomId === event.target.value);
-            onDraft({...draft, roomId: chosen?.roomId || "", name: recovery?.label || (chosen?.name || chosen?.roomId || "Requests").slice(0, 120)});
+            onDraft({...draft, instanceId: account?.instanceId || "", roomId: chosen?.roomId || "", name: recovery?.label || (chosen?.name || chosen?.roomId || "Requests").slice(0, 120)});
           }}>
           <option value="">Choose a joined room</option>
           {joined.map(r => <option key={r.roomId} value={r.roomId}>{r.name} · {r.roomId}{r.encrypted ? " · encrypted" : ""}</option>)}

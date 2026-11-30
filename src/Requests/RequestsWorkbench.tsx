@@ -3,6 +3,7 @@ import type {ComponentProps} from "react";
 import {ResourceCanvas} from "../YourHub/YourHub.tsx";
 import {HubNavigationLink} from "../MainHub/HubNavigation.tsx";
 import {RequestsSetup} from "./RequestsSetup.tsx";
+import {isRequestsModel} from "./RequestsTypes.ts";
 import type {RequestRow, RequestsModel} from "./RequestsTypes.ts";
 import "./RequestsWorkbench.css";
 
@@ -69,13 +70,16 @@ function ReceivedRequests(p: Props & {model: RequestsModel}) {
 }
 
 export function RequestsWorkbench(p: Props) {
+  const model = isRequestsModel(p.model) ? p.model : null;
+  const incompatible = p.model != null && !model;
   return <ResourceCanvas paused><main id="hub-main" className="zn-requests">
     <header><h1>{p.setup ? "Request intake" : "Requests"}</h1><HubNavigationLink href="/hub" onNavigate={p.onNavigate}>← Work</HubNavigationLink></header>
     <nav aria-label="Requests"><HubNavigationLink href={p.setup ? "/hub/requests" : "/settings/requests"} onNavigate={p.onNavigate}>
       {p.setup ? "Open Requests" : "Configure intake"}</HubNavigationLink></nav>
-    {p.error && <div className="zn-requests__error" role="alert">{p.error} <button type="button" disabled={p.busy} onClick={p.onReload}>Refresh status</button></div>}
+    {p.error && <div className="zn-requests__error" role="alert">{p.error} <button type="button" onClick={p.onReload}>Refresh status</button></div>}
     {p.notice && <p className="zn-requests__status" role="status">{p.notice}</p>}
-    {p.model ? (p.setup ? <RequestsSetup {...p} model={p.model}/> : <ReceivedRequests {...p} model={p.model}/>) :
-      !p.error && <p role="status">Reading requests…</p>}
+    {incompatible && <div role="alert" className="zn-requests__error">Requests data changed format. Refresh the saved state before continuing. <button type="button" onClick={p.onReload}>Refresh status</button></div>}
+    {model ? (p.setup ? <RequestsSetup {...p} model={model}/> : <ReceivedRequests {...p} model={model}/>) :
+      !p.error && !incompatible && <p role="status">Reading requests…</p>}
   </main></ResourceCanvas>;
 }

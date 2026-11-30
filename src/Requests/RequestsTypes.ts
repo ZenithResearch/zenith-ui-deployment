@@ -101,11 +101,30 @@ export type InboxAction =
 
 export type RoomOptions = {instanceId: string; rooms: JoinedRoom[]; complete: boolean};
 
+
+const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
+const texts = (row: Record<string, unknown>, fields: string[]) => fields.every(field => typeof row[field] === "string");
+const reviewSoftware = (value: unknown) => value === undefined || object(value) && texts(value, ["source", "destination"]) && typeof value.reuse === "boolean" && typeof value.downloadBytes === "number" && Number.isFinite(value.downloadBytes) && value.downloadBytes >= 0 && typeof value.requiredFreeBytes === "number" && Number.isFinite(value.requiredFreeBytes) && value.requiredFreeBytes >= 0;
+const requestStatus = (value: unknown) => value === undefined || object(value) && texts(value, ["request_state", "checkedAt"]) && Number.isSafeInteger(value.request_version) && (value.case_id === null || typeof value.case_id === "string");
+const list = (value: unknown, check: (row: Record<string, unknown>) => boolean) => Array.isArray(value) && value.every(row => object(row) && check(row));
+/** A saved v1 model or partial response cannot become an actionable v2 view. */
+export function isRequestsModel(value: unknown): value is RequestsModel {
+  if (!object(value)) return false;
+  return list(value.accounts, a => texts(a, ["instanceId", "userId", "deviceId", "label", "endpoint"]) && typeof a.canReceiveEncrypted === "boolean")
+    && list(value.inboxes, i => texts(i, ["id", "label", "roomId", "roomName", "serverLabel", "instanceId", "userId", "deviceId", "state"]) && typeof i.enabled === "boolean" && typeof i.hasPending === "boolean" && (i.error === null || typeof i.error === "string"))
+    && list(value.records, r => texts(r, ["id", "inboxId", "inboxLabel", "state", "receivedAt"]) && object(r.source) && texts(r.source, ["sender", "roomId", "uri"]) && typeof r.source.at === "number" && object(r.command) && object(r.command.payload) && texts(r.command.payload, ["summary", "details"]) && requestStatus(r.status))
+    && list(value.operations, o => texts(o, ["id", "kind", "state", "instanceId", "label"]))
+    && (value.legacy === null || object(value.legacy) && typeof value.legacy.required === "boolean" && typeof value.legacy.enabled === "boolean" && typeof value.legacy.recordCount === "number" && typeof value.legacy.roomName === "string")
+    && (value.review === null || object(value.review) && texts(value.review, ["id", "kind", "title", "roomName", "endpoint", "userId", "deviceId", "authority", "applyLabel"]) && ["room", "enable", "migration"].includes(String(value.review.kind)) && typeof value.review.expiresAt === "number" && Number.isFinite(value.review.expiresAt) && Array.isArray(value.review.permissions) && value.review.permissions.every(v => typeof v === "string") && Array.isArray(value.review.excluded) && value.review.excluded.every(v => typeof v === "string") && reviewSoftware(value.review.software))
+    && typeof value.hasMore === "boolean";
+}
+
 export function uncertainRoom(operation: InboxOperation) {
   return operation.kind === "room" && (operation.state === "unknown" || operation.state === "applying");
 }
 
 export function operatingAccount(model: RequestsModel, draft: InboxDraft) {
+  if (!isRequestsModel(model)) return undefined;
   const inbox = model.inboxes.find(item => item.id === draft.inboxId);
   const id = draft.instanceId || inbox?.instanceId;
   return id ? model.accounts.find(account => account.instanceId === id) : model.accounts[0];
