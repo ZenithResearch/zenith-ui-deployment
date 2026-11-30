@@ -78,3 +78,6 @@ export type {AdministrationSnapshot,AdminPlan,AdminOperation} from "./MatrixAdmi
 
 export {MatrixDevices} from "./MatrixChat/MatrixDevices.js";
 export type {MatrixDevicesModel,MatrixDevice,MatrixDeviceAction} from "./MatrixChat/MatrixDevices.js";
+
+export {RequestsWorkbench} from "./Requests/RequestsWorkbench.tsx";
+export type {RequestRow,IntakeReview,RequestsModel} from "./Requests/RequestsWorkbench.tsx";

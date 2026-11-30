@@ -12,3 +12,5 @@ await copyFile('src/MatrixSetup/MatrixSetup.css','dist/MatrixSetup/MatrixSetup.c
 await copyFile('src/MainHub/MainHub.css','dist/MainHub/MainHub.css');
 
 await copyFile('src/MatrixChat/MatrixChat.css','dist/MatrixChat/MatrixChat.css');
+
+await copyFile('src/Requests/RequestsWorkbench.css','dist/Requests/RequestsWorkbench.css');

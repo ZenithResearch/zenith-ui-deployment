@@ -27,7 +27,8 @@
     "./hub.css": "./dist/YourHub/YourHub.css",
     "./matrix.css": "./dist/MatrixSetup/MatrixSetup.css",
     "./main-hub.css": "./dist/MainHub/MainHub.css",
-    "./matrix-chat.css": "./dist/MatrixChat/MatrixChat.css"
+    "./matrix-chat.css": "./dist/MatrixChat/MatrixChat.css",
+    "./requests.css": "./dist/Requests/RequestsWorkbench.css"
   },
   "sideEffects": [
     "**/*.css"

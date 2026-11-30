@@ -4,6 +4,8 @@
 
 ### Added
 
+- Export the Requests component, types and CSS in the library build — downstream applications receive the same reviewed presentation and styling.
+
 - Add Requests inbox and Matrix intake review presentation, with Work and Settings entry points — companies can receive requests independently of execution services.
 
 ### Fixed
