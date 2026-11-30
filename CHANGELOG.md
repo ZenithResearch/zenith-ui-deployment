@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add room creation, explicit reuse and per-inbox receiving reviews to Requests — each room can receive independently while Work shows one filterable list with the original receipt context.
+
 - Export the Requests component, types and CSS in the library build — downstream applications receive the same reviewed presentation and styling.
 
 - Add Requests inbox and Matrix intake review presentation, with Work and Settings entry points — companies can receive requests independently of execution services.
