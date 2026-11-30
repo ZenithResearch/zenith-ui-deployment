@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Keep the reviewed intake scope fixed until explicitly cancelled and show current Service state separately from its original receipt — edits and refreshes cannot misrepresent what is being enabled or received.
+
 - Identify each room-key request and its accessible action explicitly — multiple requests for the same room must remain distinguishable when approving a single session transfer.
 
 - Explain the one-minute inactive SAS comparison window — the ten-minute request timeout does not cover the emoji comparison, and users need to confirm on both clients promptly.
