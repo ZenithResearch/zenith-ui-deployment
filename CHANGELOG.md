@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add Requests inbox and Matrix intake review presentation, with Work and Settings entry points — companies can receive requests independently of execution services.
+
 ### Fixed
 
 - Identify each room-key request and its accessible action explicitly — multiple requests for the same room must remain distinguishable when approving a single session transfer.
