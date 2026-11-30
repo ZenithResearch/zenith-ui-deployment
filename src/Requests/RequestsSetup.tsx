@@ -137,6 +137,7 @@ export function RequestsSetup(p: Props) {
           <p><strong>{item.enabled ? item.state === "attention" ? "Needs attention" : "Receiving" : item.userId ? "Paused" : "Receiving off"}</strong>
             {item.userId && <> · {item.userId} · Device {item.deviceId}</>}</p>
           {item.hasPending && <p>Service admission pending</p>}
+          {!!item.encryptedPendingCount && <p>{item.encryptedPendingCount} waiting for encryption keys</p>}
           {item.error && <p>{requestMessage(item.error)}</p>}</div>
         <button type="button" disabled={p.busy || reviewActive} onClick={() => item.enabled ? onAction({operation: "pause", inboxId: item.id}) :
           onDraft({...newInboxDraft, panel: "configure", inboxId: item.id, instanceId: item.instanceId})}>

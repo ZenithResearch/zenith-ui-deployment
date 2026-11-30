@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Show encrypted intake waiting on its original device separately from admitted requests, and explain stale-review and competing-update recovery — missing keys must stay visible without blocking later messages or granting device trust.
+
+
 ### Added
 
 - Add room creation, explicit reuse and per-inbox receiving reviews to Requests — each room can receive independently while Work shows one filterable list with the original receipt context.
