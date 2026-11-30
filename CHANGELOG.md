@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Explain Matrix account-check timeouts without implying that saved sign-in was lost — a slow homeserver should not send users into unnecessary account recovery.
+
+
+### Fixed
+
 - Show encrypted intake waiting on its original device separately from admitted requests, and explain stale-review and competing-update recovery — missing keys must stay visible without blocking later messages or granting device trust.
 
 

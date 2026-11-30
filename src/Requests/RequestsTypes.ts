@@ -140,6 +140,7 @@ export function operatingAccount(model: RequestsModel, draft: InboxDraft) {
 }
 
 const messages: Record<string, string> = {
+  matrix_account_timed_out: "The homeserver did not answer the account check in time. Your saved sign-in is retained. Try the review again once the server is responding.",
   intake_busy: "Another intake update is finishing. Refresh status before trying again.",
   intake_review_implementation_changed: "The Hub was updated after this review. Review your choices again.",
   intake_enable_incomplete: "Receiving setup was interrupted. Pause this inbox and review receiving again.",
