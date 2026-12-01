@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Keep completed foundational setup compact and label service links as review — inspecting a connection does not provision live execution authority.
+
 - Distinguish inspected installed software from configured instances in Settings — existing apps must be reused without implying that their execution services are ready.
 
 - Explain Matrix account-check timeouts without implying that saved sign-in was lost — a slow homeserver should not send users into unnecessary account recovery.
