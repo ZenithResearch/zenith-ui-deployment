@@ -55,3 +55,14 @@ so both the source-consuming Next application and compiled ESM resolve the scene
 The glass reply surface displays only the latest assistant response, with no visual heading, role labels or user transcript. It remains visible for its word count at 80 words per minute, then fades over 400ms. Hidden tabs and a minimized input pause reading time. The caret reopens the latest reply with a fresh reading interval; a new request replaces the old reply.
 
 While a reply is pending, an animated border travels around the glass input (or minimized dot control), and the response panel stays hidden. The busy state remains available to assistive technology. Reduced motion replaces the traveling border with a static outline.
+
+## Matrix setup
+
+MatrixSetup is a generic, transport-free presentation component for the Hub's on-page setup. It distinguishes API availability from authenticated accounts, server management from external connections, and joined-room/permission evidence from message verification. Reviewed actions are callbacks; credentials exist only in a transient apply input. The host owns persistence, private credentials, Matrix protocol calls and process lifecycle. Import the optional matrix.css export with the component. Encrypted messaging explicitly requires an external client.
+
+## Hub settings presentation
+
+HubSettings presents Settings & configuration using the existing cloud scene,
+compact app cards and refresh control. Apps & services remains its current
+section. YourHub is a compatibility export with the same props and callbacks;
+no setup, credential or service ownership changes are introduced.

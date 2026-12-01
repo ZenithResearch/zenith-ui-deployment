@@ -25,12 +25,12 @@
     },
     {
       "path": "src/HubSetup/HubSetup.tsx",
-      "sha256": "9b0fa079bda4956d7ab97b809ad3f3ed2316f01fb05e0ca9bbcc56d037387b74",
+      "sha256": "1923de3a7119be18d8b42ec280878ae0d4da179c41c378f278510f205df751a5",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
       "path": "src/HubSetup/HubSetup.css",
-      "sha256": "4ca0b4e7914347349c7ee48745be1abde0bcf0ec41ba4e02b2879bd7c3c631cd",
+      "sha256": "6a9ee7358079454db7e0b9ab0c1dce200d43afd8ce76e15f11e3176b6a69673b",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -41,12 +41,16 @@
     {
       "path": "src/HubSetup/HermesModelPicker.tsx",
       "origin": "Native Hermes provider, guided local-model and existing-server setup presentation",
-      "sha256": "c8ef88329b77d47de81de08aeccd3939fff42a714d931b8cc5121295aff18112"
+      "sha256": "0e746ab41d8d4c431a9960828ebeb8850750b137ad8bd3da4563cdf71b4e6cc3",
+      "previous_sha256": "c8ef88329b77d47de81de08aeccd3939fff42a714d931b8cc5121295aff18112",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/HubSetup/HermesWelcome.tsx",
       "origin": "Welcome-screen Hermes installation and model onboarding",
-      "sha256": "de138b9440d84fcfff75589f091cb1358a37b8c0242f28dc2621ba02b26ec3ca"
+      "sha256": "1b920f5607128a80b39930ac4a6e98aa5e01129668d81eaab58458f4241239cd",
+      "previous_sha256": "de138b9440d84fcfff75589f091cb1358a37b8c0242f28dc2621ba02b26ec3ca",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/HubSetup/ZenithCloudScene.tsx",
@@ -64,14 +68,119 @@
       "sha256": "590dbea99966dc22ff05187d09578793999482abfc208973643cd1318811123b"
     },
     {
-      "path": "src/YourHub/YourHub.tsx",
-      "origin": "Compact apps and services gallery with separate configured-instance and available-app sections",
-      "sha256": "1e1562b634465b5f06a0db78ddd96ba8730df2060d60b35c7109257d8b03850c"
+      "path": "src/MainHub/HubNavigation.tsx",
+      "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
+      "sha256": "0bf2d12a7d78c587cfaf6c791aed832d4ac85944ce6d0aa3de2638e7385ae343"
+    },
+    {
+      "path": "src/MainHub/MainHub.css",
+      "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
+      "sha256": "af81ca5e9e41f3a90b04aef049834a946642fb9249a6508801eacb616e56d482"
+    },
+    {
+      "path": "src/MainHub/MainHub.tsx",
+      "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
+      "sha256": "b0d6c8e28b5edf82e7b4cdfcf871163380ff0554f78830ba9ec324f40c96901c",
+      "previous_sha256": "b522fc98797ab8c93d71f85e56d92bb2400bb40c3dded0c77255d48fd4fd852c",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
     {
       "path": "src/YourHub/YourHub.css",
-      "origin": "Compact apps and services gallery with separate configured-instance and available-app sections",
-      "sha256": "ccc9cb2e46dbe25d126be66a2840e5c0094856d7cb43b61b17d4cfef7f2832c8"
+      "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
+      "sha256": "6f8b72f7d0afac2927c09841a3a58df4e47a922b062173ce1a49507852efc15a"
+    },
+    {
+      "path": "src/YourHub/YourHub.tsx",
+      "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
+      "sha256": "cb660ecb32f3db321bed3971266c26b8052ba7749bdef3f4498019f56fd7d9d9",
+      "previous_sha256": "23d89cd083f89aa830b4490d91824cd636d30d87484b63eae41422f2db759ee8",
+      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af"
+    },
+    {
+      "path": "src/HubSetup/HermesModeDial.tsx",
+      "sha256": "2a370c1a40aaa44ea2bafe96658fede3bb2d2f85b0b87f91979f2b4df06e1286",
+      "previous_sha256": "e727c33bf6c99f166953085ad8a243fd449f054eb3db178fe7f439330090e9db",
+      "reviewed_from_commit": "ef8cb0d3ed2850f044c4e243d3fc79846f48f168"
+    },
+    {
+      "path": "src/MatrixChat/MatrixChat.tsx",
+      "sha256": "510dc6a9c6b0b78ceedb8ca3e2ea2f31f829cd39bdf10f43a751e49f9765ab51"
+    },
+    {
+      "path": "src/MatrixChat/MatrixChat.css",
+      "sha256": "0cc3f0e4472a5a6a4f7daa4fe69d7c5af4d850469fa9342755b6a1d765c99ba9"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "92ca9e3f06c2ad99ac4147b36869c481a6fd9e47efb1f57bd00ec81d3df61c62"
+    },
+    {
+      "path": "src/MatrixChat/matrix-spaces.ts",
+      "sha256": "f032e2f65a3f19463a62ca06965555e85f277c7cf58249dd5a1d6f81ff2970ea"
+    },
+    {
+      "path": "src/MatrixChat/MatrixConversation.tsx",
+      "origin": "Floating Matrix timeline and user-controlled composer",
+      "sha256": "291b5e0d498813a8dba3e2a67e54b2af49bfd0aa7ca0edb22eaf6779bbf62f92",
+      "previous_sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0",
+      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
+    },
+    {
+      "path": "src/MatrixChat/MatrixStart.tsx",
+      "sha256": "7b2f4d38019478b1c89496582d1f58e5c9eee657a62395d200e622686f88200a",
+      "origin": "reviewed room and direct-message controls in the floating Matrix window"
+    },
+    {
+      "path": "src/YourHub/MonitoringHistory.tsx",
+      "origin": "Service check history and host measurements",
+      "sha256": "c3b019911d7794051739deaa0bf1ce36a432a19504da2f3b4e55bf944d001fe0"
+    },
+    {
+      "path": "src/MatrixChat/MatrixDevices.tsx",
+      "origin": "Own-device SAS comparison and explicit targeted room-key approvals",
+      "sha256": "778bea3d77c3beeb066b50038d55dbb47c90f7d677b8262d7d0467fc90e50092"
+    },
+    {
+      "path": "src/YourHub/ConfigurationOverview.tsx",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "6246d1a50624e3cc279dfb62116b8420ec86c31fc78c260d3945168e69cf0afa",
+      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
+      "previous_sha256": "b8677a28b33bfdd3cbf4fe80e231a2939858364209c822ff3045c6a13ec7bc12"
+    },
+    {
+      "path": "src/YourHub/ConfigurationOverview.css",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "d55358a3737b81babccfbca7ddbb29449cf1c81fb45136ebd5992583e163705e",
+      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
+      "previous_sha256": "bc0e341531405b33e8a254f30c3d61a2b89ae4be821f58b1b7ba30bf9963f044"
+    },
+    {
+      "path": "src/MainHub/HubSidebar.tsx",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "0cca5a734e806bcefb9e949d76a64627b16436cf86ffe880787ca3e616a328b9",
+      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
+      "previous_sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86"
+    },
+    {
+      "path": "src/MainHub/HubSidebar.css",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "4018403b2845e5c71541b4b9939ae4910ad4fbce725a298adeef9f0012ff0b07",
+      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
+      "previous_sha256": "fd88c3258c3815ed9c8888782b5508fb251b70366b124f6e1e56e759cbc02997"
+    },
+    {
+      "path": "src/Requests/RequestsWorkbench.tsx",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "d248718ba8bcab12f02b4bf9e14d95a5400a3f48c9fd81d034ae55e2ecce7c2b",
+      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
+      "previous_sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8"
+    },
+    {
+      "path": "src/Help/hub-manual.ts",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "67a31b08cc0116d094b01503c54e03981508eddc5619f796739505d4d699d0ca",
+      "reviewed_from_commit": "c0ebd7c9e935f98a60f8d7bcff264c4814008d30",
+      "previous_sha256": "fd5957c2d6116d34ef8da02a8257cec0a089183bd7a2f0a012c8d089539b4fc3"
     }
   ]
 }

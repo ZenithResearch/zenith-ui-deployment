@@ -51,5 +51,42 @@ export type { WelcomeConnectionMode } from "./HubSetup/HermesWelcome.js";
 export { ZenithCloudScene } from "./HubSetup/ZenithCloudScene.js";
 export type { ZenithCloudSceneProps } from "./HubSetup/ZenithCloudScene.js";
 
-export {YourHub,ResourceCanvas,ResourceDetail,ResourceDialog,ResourceFlow} from "./YourHub/YourHub.js";
+export {HubSettings,YourHub,ResourceCanvas,ResourceDetail,ResourceDialog,ResourceFlow} from "./YourHub/YourHub.js";
+export {MonitoringHistory} from './YourHub/MonitoringHistory.js';
+export type {CheckEvent,CheckHistory} from './YourHub/MonitoringHistory.js';
 export type {HubResource} from "./YourHub/YourHub.js";
+
+export {MatrixSetup} from "./MatrixSetup/MatrixSetup.js";
+export type {MatrixSetupProps,MatrixInstance,MatrixRoom,MatrixReview} from "./MatrixSetup/MatrixSetup.js";
+
+export {MainHub} from "./MainHub/MainHub.js";
+export type {MainHubModel,HubConversation,HubConversationConnection,HubWorkSource} from "./MainHub/MainHub.js";
+export {HubNavigationLink} from "./MainHub/HubNavigation.js";
+export type {HubNavigate} from "./MainHub/HubNavigation.js";
+
+
+
+export {MatrixChat,roomsInSpace} from "./MatrixChat/MatrixChat.tsx";
+export type {MatrixChatAccount,MatrixChatModel,MatrixChatRoom,MatrixChatSpace,MatrixConversationModel,MatrixConversationMessage} from "./MatrixChat/MatrixChat.tsx";
+
+export type { MatrixStartModel, MatrixStartKind, MatrixStartDraft } from "./MatrixChat/MatrixStart.tsx";
+
+export {ProcessExample} from "./ProcessExample/ProcessExample.tsx";
+
+export {MatrixAdministration} from "./MatrixAdmin/MatrixAdministration.tsx";
+export type {AdministrationSnapshot,AdminPlan,AdminOperation} from "./MatrixAdmin/MatrixAdministration.tsx";
+
+export {MatrixDevices} from "./MatrixChat/MatrixDevices.js";
+export type {MatrixDevicesModel,MatrixDevice,MatrixDeviceAction} from "./MatrixChat/MatrixDevices.js";
+
+export {RequestsWorkbench} from "./Requests/RequestsWorkbench.tsx";
+export * from "./Requests/RequestsTypes.ts";
+
+export {HubSidebar} from "./MainHub/HubSidebar.tsx";
+export {RequestCard} from "./Requests/RequestCard.tsx";
+export type {RequestCardModel} from "./Requests/RequestCard.tsx";
+
+export {RequestSections,RequestDataSection,SubmittedMessage} from "./Requests/RequestSections.tsx";
+export {requestPresentation} from "./Requests/request-presentation.ts";
+
+export {HubUserManual} from "./Help/HubUserManual.tsx";
