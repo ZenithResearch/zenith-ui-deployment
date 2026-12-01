@@ -62,3 +62,5 @@
 @media(max-width:760px) { .zn-configuration__sections { display:flex; flex-wrap:wrap; gap:8px 16px; padding-bottom:12px; color:#fff; }.zn-configuration__sections a { color:inherit; font-size:11px; text-underline-offset:3px; } }
 @media(max-width:480px) { .zn-your-hub main.zn-configuration { padding:16px 12px 130px; }.zn-configuration__head { flex-wrap:wrap; padding:16px 12px 12px; }.zn-configuration__breadcrumb,.zn-configuration footer { padding-inline:12px; }.zn-configuration__summary { padding-inline:12px; }.zn-configuration__inventory { padding-inline:8px; }.zn-configuration th:first-child { width:33%; }.zn-configuration td,.zn-configuration th { padding-inline:3px; }.zn-configuration__inspector { padding:16px 12px; } }
 @media(pointer:coarse) { .zn-configuration td button,.zn-configuration__checks>button { min-height:44px; }.zn-configuration select { font-size:16px; } }
+
+.zn-configuration__evidence dl.zn-configuration__facts { display:block; }.zn-configuration__facts>div { padding:8px 0; border-top:1px solid var(--color-base-border,#d7dfdc); }.zn-configuration__facts dt { font-weight:500; }.zn-configuration__facts dd p { margin:3px 0 0; line-height:1.5; }

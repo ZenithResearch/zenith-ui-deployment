@@ -3,9 +3,11 @@
 ## [Unreleased]
 
 ### Changed
+- Keep grouped configuration checks compact while retaining detailed observations in evidence — model, account and room facts must stay inspectable without expanding the primary panel.
 - Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
 
 ### Fixed
+- Leave a removed configuration identity unselected instead of falling back to another app — stale selection must not retarget the inspector or its next action.
 
 - Keep intake and monitoring navigation visible on mobile and remove a duplicated inbox settings link — collapsing the sidebar must not hide configuration sections or add redundant navigation.
 

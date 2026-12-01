@@ -11,7 +11,7 @@ export type ConfigurationCheck={
 };
 export type ConfigurationEntry={
  key:string;label:string;kind:string;identity:string;software:string;saved:string;health:string;
- role?:string;use?:string;openHref?:string;addBlocked?:boolean;checks:ConfigurationCheck[];
+ role?:string;use?:string;openHref?:string;addBlocked?:boolean;checks:ConfigurationCheck[];inspectorChecks?:ConfigurationCheck[];
 };
 export type ConfigurationApp={id:string;label:string;description:string;entries:ConfigurationEntry[]};
 export function ConfigurationOverview({
@@ -23,13 +23,14 @@ export function ConfigurationOverview({
  flowContent?:ReactNode;children?:ReactNode;task?:ConfigurationTask;onTaskChange?:(task:ConfigurationTask)=>void;
  taskSummary?:ConfigurationTaskSummary;onCheckAction?:(entryKey:string,checkId:string)=>void;
 }){
- const app=apps.find(a=>a.entries.some(e=>e.key===selectedKey))||apps[0];
+ const app=selectedKey?apps.find(a=>a.entries.some(e=>e.key===selectedKey)):apps.find(a=>a.entries.length>0);
  const entry=app?.entries.find(e=>e.key===selectedKey)||app?.entries[0];
  const [inspection,setInspection]=useState<{entryKey:string;checkId:string}>();
  const panelId=useId();
  const checkId=(c:ConfigurationCheck)=>c.id||c.label;
- const check=entry?.checks.find(c=>inspection?.entryKey===entry.key&&inspection.checkId===checkId(c))
-  ||entry?.checks.find(c=>c.tone==='warn')||entry?.checks[0];
+ const checks=entry?.inspectorChecks||entry?.checks||[];
+ const check=checks.find(c=>inspection?.entryKey===entry.key&&inspection.checkId===checkId(c))
+  ||checks.find(c=>c.tone==='warn')||checks[0];
  const summary=taskSummary||{state:'unknown',message:task==='receive-requests'
   ?'Receiving is reviewed per room inbox.':'Execution needs qualified services and worker admission.'};
  const selectingDisabled=Boolean(flowContent)||refreshing;
@@ -61,6 +62,7 @@ export function ConfigurationOverview({
      <table><thead><tr><th>App</th><th>Software</th><th>Setup</th><th>Health</th><th>Use</th></tr></thead>
       <tbody>{apps.map(a=>{
        const e=a.entries.find(e=>e.key===selectedKey)||a.entries[0];
+       if(!e)return null;
        const instances=a.entries.filter(e=>e.kind==='instance').length,copies=a.entries.filter(e=>e.kind==='copy').length;
        return <tr key={a.id} className={app?.id===a.id?'is-selected':''}>
         <td><button type="button" disabled={selectingDisabled} onClick={()=>onSelect(e.key)} aria-pressed={app?.id===a.id}>
@@ -83,7 +85,7 @@ export function ConfigurationOverview({
        {app.entries.map(e=><option key={e.key} value={e.key}>{e.label} · {e.kind} · {e.identity}</option>)}
       </select>
      </label>}
-     <div className="zn-configuration__checks" aria-label="Setup checks">{entry.checks.map(c=>
+     <div className="zn-configuration__checks" aria-label="Setup checks">{checks.map(c=>
       <button type="button" key={checkId(c)} data-tone={c.tone} disabled={selectingDisabled}
        aria-pressed={check===c} aria-controls={panelId}
        onClick={()=>setInspection({entryKey:entry.key,checkId:checkId(c)})}>
@@ -108,6 +110,7 @@ export function ConfigurationOverview({
       <dl><dt>{entry.kind==='copy'?'Copy':entry.kind==='instance'?'Instance':'Catalog'}</dt><dd>{entry.identity}</dd>
        <dt>Software</dt><dd>{entry.software}</dd><dt>Saved setup</dt><dd>{entry.saved}</dd><dt>Health</dt><dd>{entry.health}</dd>
       </dl>
+      <dl className="zn-configuration__facts">{entry.checks.map(c=><div key={checkId(c)}><dt>{c.label}</dt><dd>{c.value}<p>{c.detail}</p></dd></div>)}</dl>
       {entry.kind==='copy'&&<p>Inspected software does not imply a configured instance or verified worker.</p>}
       {entry.openHref&&<HubNavigationLink href={entry.openHref} target="_blank" rel="noreferrer">Open existing service ↗</HubNavigationLink>}
       {entry.key===selectedKey&&children}

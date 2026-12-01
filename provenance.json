@@ -143,16 +143,16 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "391c08fee6ea55a3b05ad60a7afda6e7366962e8dc64a13c8831e2ab87895549",
+      "sha256": "81fe1722bf2368708cbb0e5e0eb06ffe2acd838ab6154aec0d10b02017ba5ff6",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "6246d1a50624e3cc279dfb62116b8420ec86c31fc78c260d3945168e69cf0afa"
+      "previous_sha256": "391c08fee6ea55a3b05ad60a7afda6e7366962e8dc64a13c8831e2ab87895549"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "f5b3814a6eba465f55f3d5bac8f18af2fe17bfd71d14ab24e63bcaeb80d17f11",
+      "sha256": "7d0f053905bead959498c8c62697f24c70b6e4d65ec7e98065798ac7fc09fb77",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "d55358a3737b81babccfbca7ddbb29449cf1c81fb45136ebd5992583e163705e"
+      "previous_sha256": "f5b3814a6eba465f55f3d5bac8f18af2fe17bfd71d14ab24e63bcaeb80d17f11"
     },
     {
       "path": "src/MainHub/HubSidebar.tsx",

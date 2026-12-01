@@ -77,3 +77,6 @@ configures software, changes authority or infers readiness from installation.
 that identity against their current snapshot before opening its controls.
 Active forms lock identity and check selection. Existing controls and evidence
 remain accessible in the expandable inspector section.
+
+Consumers can provide four grouped `inspectorChecks` while retaining every detailed
+observation in `checks`; the latter always remain visible under evidence.
