@@ -85,3 +85,6 @@ export * from "./Requests/RequestsTypes.ts";
 export {HubSidebar} from "./MainHub/HubSidebar.tsx";
 export {RequestCard} from "./Requests/RequestCard.tsx";
 export type {RequestCardModel} from "./Requests/RequestCard.tsx";
+
+export {RequestSections,RequestDataSection} from "./Requests/RequestSections.tsx";
+export {requestPresentation} from "./Requests/request-presentation.ts";

@@ -75,7 +75,7 @@
     {
       "path": "src/MainHub/MainHub.css",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "fd337c3ee0ac853a5be138c99e07ab29e0c18c9165035a8a1774eba78f37260f"
+      "sha256": "af81ca5e9e41f3a90b04aef049834a946642fb9249a6508801eacb616e56d482"
     },
     {
       "path": "src/MainHub/MainHub.tsx",
@@ -87,7 +87,7 @@
     {
       "path": "src/YourHub/YourHub.css",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "a8635c1dd0d8926e5d9c02bc8fabd2003cbfc3b4199d91a5ddeb9d8c59567a0b"
+      "sha256": "90de4d62d0add553e50ba8441ef72773006d78e1ce53c2aa484ec4f35c63e00c"
     },
     {
       "path": "src/YourHub/YourHub.tsx",
@@ -106,11 +106,11 @@
     },
     {
       "path": "src/MatrixChat/MatrixChat.css",
-      "sha256": "fd37c04a58c8f989e735041d2299db023032ec486c61d519494c2f65d0723c49"
+      "sha256": "0cc3f0e4472a5a6a4f7daa4fe69d7c5af4d850469fa9342755b6a1d765c99ba9"
     },
     {
       "path": "src/index.ts",
-      "sha256": "06554b95e7ab9629e17cd78d1b4ae10216d271d880c42b0c54a38fa494dc542c"
+      "sha256": "e132a22d4241ff1dbfbc537d55195525bdf7411bca5182c1d1e1f5cf6dc55024"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -119,7 +119,7 @@
     {
       "path": "src/MatrixChat/MatrixConversation.tsx",
       "origin": "Floating Matrix timeline and user-controlled composer",
-      "sha256": "f7eb7781d5e733365bd478f3cba08f190af3ea799469c5fbce30e356fbb072c9",
+      "sha256": "66db0bc524c2165f33829745e923bdc03c6ad163dcc4c2231a9cb40928f92fb1",
       "previous_sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },

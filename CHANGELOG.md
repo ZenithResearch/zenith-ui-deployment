@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Render submitted JSON and retained website messages as labelled Request sections and dense expandable summaries — four requests should fit where the previous oversized card occupied the chat.
+- Use Zenith typography, spacing and surface tokens across Work, Settings and Requests — lighter borders, smaller controls and flatter surfaces reduce visual bulk without shrinking the chat text.
+
+
 ### Added
 
 - Add a responsive Hub sidebar and a shared received Request card for Work and Matrix — navigation stays predictable and verified intake is readable without treating message metadata as authority.
