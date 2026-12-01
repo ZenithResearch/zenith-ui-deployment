@@ -80,7 +80,7 @@
     {
       "path": "src/MainHub/MainHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "c867c409c0b634cc3788114f4b777b35d1b12792b3acce88ce52b14d963629ca",
+      "sha256": "b0d6c8e28b5edf82e7b4cdfcf871163380ff0554f78830ba9ec324f40c96901c",
       "previous_sha256": "b522fc98797ab8c93d71f85e56d92bb2400bb40c3dded0c77255d48fd4fd852c",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
@@ -92,7 +92,7 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "c2214d15a215642fdc0a140bbe4ab31a7bb7fcbc54f4d1b87f0b65a75bb16d4a",
+      "sha256": "316579d5885a9a40bffee1c1f4961b77d42030f6c7f37429412e1c3f7912b20b",
       "previous_sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
@@ -102,7 +102,7 @@
     },
     {
       "path": "src/MatrixChat/MatrixChat.tsx",
-      "sha256": "99ef8745f64fbff020920b96cbdf577d5a281e7fbb62965cab1dbb31da06a22b"
+      "sha256": "510dc6a9c6b0b78ceedb8ca3e2ea2f31f829cd39bdf10f43a751e49f9765ab51"
     },
     {
       "path": "src/MatrixChat/MatrixChat.css",
@@ -110,7 +110,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "e132a22d4241ff1dbfbc537d55195525bdf7411bca5182c1d1e1f5cf6dc55024"
+      "sha256": "82c279b0ac8694e6489d37fc3ac7982b34aea9d1165092da2a712559bc37d5ca"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -119,7 +119,7 @@
     {
       "path": "src/MatrixChat/MatrixConversation.tsx",
       "origin": "Floating Matrix timeline and user-controlled composer",
-      "sha256": "66db0bc524c2165f33829745e923bdc03c6ad163dcc4c2231a9cb40928f92fb1",
+      "sha256": "291b5e0d498813a8dba3e2a67e54b2af49bfd0aa7ca0edb22eaf6779bbf62f92",
       "previous_sha256": "8faf5ecb72d70a68bd31f10f47489c1c1deadb266b62842fe6aec51cbf8a17c0",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
