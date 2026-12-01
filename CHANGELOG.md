@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Replace the service gallery with a compact app list and exact-instance inspector, consolidate Configuration & settings navigation and update the manual — configuration and health checks must be clear without pretending every app uses the same readiness steps.
+
+
 ### Fixed
 
 - Guard non-element pointer destinations in the Hermes dial — leaving the window must not throw while navigating or opening Matrix.

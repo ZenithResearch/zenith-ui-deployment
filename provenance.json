@@ -92,9 +92,9 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "05f7084581736175458e7c4be1a014f1e25260b21cdfe4f80b79c0a91d3841c9",
-      "previous_sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888",
-      "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
+      "sha256": "23d89cd083f89aa830b4490d91824cd636d30d87484b63eae41422f2db759ee8",
+      "previous_sha256": "05f7084581736175458e7c4be1a014f1e25260b21cdfe4f80b79c0a91d3841c9",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
@@ -139,6 +139,42 @@
       "path": "src/MatrixChat/MatrixDevices.tsx",
       "origin": "Own-device SAS comparison and explicit targeted room-key approvals",
       "sha256": "778bea3d77c3beeb066b50038d55dbb47c90f7d677b8262d7d0467fc90e50092"
+    },
+    {
+      "path": "src/YourHub/ConfigurationOverview.tsx",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "ff5ecace67deecfe58fa6a6841f6fa0a92090eea7b38d09fbcef040cad014359",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+    },
+    {
+      "path": "src/YourHub/ConfigurationOverview.css",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "f93b4bbbf3025e11a06929e5a041bf34f8c25c70a9d6f4b1ea3e03f5b19f8447",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+    },
+    {
+      "path": "src/MainHub/HubSidebar.tsx",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+    },
+    {
+      "path": "src/MainHub/HubSidebar.css",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "fd88c3258c3815ed9c8888782b5508fb251b70366b124f6e1e56e759cbc02997",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+    },
+    {
+      "path": "src/Requests/RequestsWorkbench.tsx",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+    },
+    {
+      "path": "src/Help/hub-manual.ts",
+      "origin": "Compact evidence-specific app configuration overview and inspector",
+      "sha256": "52fb9012a23c8d20b6c1532ec495a1b4590988a77a703f91adfefc6498252fea",
+      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
     }
   ]
 }
