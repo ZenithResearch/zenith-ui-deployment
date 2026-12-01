@@ -1,7 +1,7 @@
 /** Presentation only. Submitted JSON never establishes local status, identity or authority. */
 export type RequestValue = string | number | boolean | null | RequestValue[] | {[key:string]:RequestValue};
 export type RequestSectionModel = {title:string; value:RequestValue; wide?:boolean};
-export type RequestPresentation = {format:"json"|"website-text"|"text"; sections:RequestSectionModel[]; organization?:string};
+export type RequestPresentation = {format:"json"|"website-text"|"text"; sections:RequestSectionModel[]; organization?:string;title?:string};
 const groupNames=["Request","Organization","Contact","Scheduling","Submission","Additional information"];
 function group(key:string) {
   const k=key.replace(/[_\s-]/g,"").toLowerCase();
@@ -28,7 +28,8 @@ function jsonPresentation(value:RequestValue):RequestPresentation {
   const groups=groupNames.map(()=>Object.create(null) as Record<string,RequestValue>);
   for(const [key,v]of Object.entries(value))groups[group(key)][key]=v;
   const org=value.organization??value.company;
-  return {format:"json",sections:groups.every(g=>!Object.keys(g).length)?[{title:"Submitted data",value,wide:true}]:groups.flatMap((fields,i)=>Object.keys(fields).length?[{title:groupNames[i],value:fields,wide:i===0||i>=4}]:[]),...(typeof org==="string"?{organization:org}:{})};
+  const title=typeof value.title==="string"&&value.title.trim()&&value.title.length<=200?value.title:undefined;
+  return {format:"json",sections:groups.every(g=>!Object.keys(g).length)?[{title:"Submitted data",value,wide:true}]:groups.flatMap((fields,i)=>Object.keys(fields).length?[{title:groupNames[i],value:fields,wide:i===0||i>=4}]:[]),...(typeof org==="string"?{organization:org}:{}),...(title?{title}:{})};
 }
 /** Exact compatibility reader for the existing website formatter; no stored message is rewritten. */
 function websiteText(body:string):RequestPresentation|null {
@@ -61,3 +62,9 @@ export function requestPresentation(body:string):RequestPresentation {
   return {format:"text",sections:[{title:"Request",value:body,wide:true}]};
 }
 export const requestFieldLabel=(key:string)=>key.replace(/([a-z0-9])([A-Z])/g,"$1 $2").replace(/[_-]/g," ").replace(/^./,c=>c.toUpperCase());
+
+/** A raw JSON first line is source data, not a useful visual heading. The stored summary is unchanged. */
+export function requestHeadline(title:string,body:string):string {
+  if(!/^[\s]*[\[{]/.test(title))return title;
+  const parsed=requestPresentation(body);return parsed.format==="json"?parsed.title||"Submitted request":title;
+}

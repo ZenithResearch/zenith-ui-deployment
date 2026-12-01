@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {requestPresentation} from '../dist/Requests/request-presentation.js';
+import {requestPresentation,requestHeadline} from '../dist/Requests/request-presentation.js';
 const legacy='Zenith website deployment-map request\n\nSubmission: 8614371c-0187-4744-8563-d4f9f1f04de9\nSource: https://zenith-research.ca · deployment map\nOrganization: "Example Studio"\nSubmitted email: "requests@example.com"\nIndustry: "technology"\nStart preference: "next-available"\nPreferred times: 2030-02-05T09:00, 2030-02-05T10:30 ("America/Vancouver")\n\nSubmitted request\nA quote, please.\nKeep the second line.';
 test('every JSON field is routed to a labelled section without creating local status or losing false/null/zero',()=>{
  const value={request:'Quote',organization:'Studio',contact:{email:'example@example.com'},schedule:{times:['2030-02-05T09:00']},submissionId:'external',status:'approved',extra:{zero:0,agreed:false,missing:null}};
@@ -19,3 +19,5 @@ test('unsafe JSON complexity has a readable fallback; keys cannot mutate parser 
 test('JSON arrays, primitives and empty objects have explicit content sections',()=>{
  for(const value of [[],{},null,false,0,'plain JSON string']){const view=requestPresentation(JSON.stringify(value));assert.equal(view.format,'json');assert.equal(view.sections.length,1);assert.deepEqual(view.sections[0].value,value);}
 });
+
+test('JSON payloads use a display headline without changing the persisted summary',()=>{const body=JSON.stringify({title:'Quote for a studio',status:'approved'});assert.equal(requestHeadline(body,body),'Quote for a studio');assert.equal(requestHeadline('{"other":1}','{"other":1}'),'Submitted request');assert.equal(requestHeadline('Original human summary',body),'Original human summary');});

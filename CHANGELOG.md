@@ -18,6 +18,8 @@
 
 ### Fixed
 
+- Keep JSON request headings readable and explain saved-instance readiness beside the gallery — submitted payload text must not obscure the list or imply that a retained connection is operational.
+
 - Refresh authored-source hashes for the committed Hub and Matrix UI — the source integrity gate must describe the reviewed components rather than their earlier revisions.
 
 - Scope Request controls and card typography against shared canvas styles — refreshing and navigating between pages must not change inbox readability or expand every sender address into multiple lines.

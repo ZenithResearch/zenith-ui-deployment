@@ -92,7 +92,7 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "1fb55ea0b4eaf753d861a596a64fe20487a30a6bfeca2e69951629b463b17e41",
+      "sha256": "05f7084581736175458e7c4be1a014f1e25260b21cdfe4f80b79c0a91d3841c9",
       "previous_sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
