@@ -7,6 +7,7 @@
 - Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
 
 ### Fixed
+- Guard empty inspector identity and explain unavailable selections — a removed entry must leave a usable app picker without retargeting controls or failing type validation.
 - Leave a removed configuration identity unselected instead of falling back to another app — stale selection must not retarget the inspector or its next action.
 
 - Keep intake and monitoring navigation visible on mobile and remove a duplicated inbox settings link — collapsing the sidebar must not hide configuration sections or add redundant navigation.

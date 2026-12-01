@@ -29,7 +29,7 @@ export function ConfigurationOverview({
  const panelId=useId();
  const checkId=(c:ConfigurationCheck)=>c.id||c.label;
  const checks=entry?.inspectorChecks||entry?.checks||[];
- const check=checks.find(c=>inspection?.entryKey===entry.key&&inspection.checkId===checkId(c))
+ const check=checks.find(c=>inspection?.entryKey===entry?.key&&inspection?.checkId===checkId(c))
   ||checks.find(c=>c.tone==='warn')||checks[0];
  const summary=taskSummary||{state:'unknown',message:task==='receive-requests'
   ?'Receiving is reviewed per room inbox.':'Execution needs qualified services and worker admission.'};
@@ -78,6 +78,7 @@ export function ConfigurationOverview({
      </table>
      <p>{task==='receive-requests'?'Runtime and Frank are optional for receiving Requests.':'Installation and a live API do not establish execution authority.'}</p>
     </section>
+    {!entry&&selectedKey&&<aside className="zn-configuration__inspector" aria-label="Selection unavailable"><h2>Choose an app</h2><p>This identity is not in the current view. Choose an app to inspect its saved instances or software copies.</p></aside>}
     {app&&entry&&<aside className="zn-configuration__inspector" aria-label="Selected app checks">
      <header><h2>{app.label}</h2><p>{entry.role||app.description}</p></header>
      {app.entries.length>1&&<label className="zn-configuration__identity">Instance or software copy

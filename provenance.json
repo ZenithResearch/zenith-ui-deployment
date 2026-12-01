@@ -143,9 +143,9 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "81fe1722bf2368708cbb0e5e0eb06ffe2acd838ab6154aec0d10b02017ba5ff6",
+      "sha256": "7b82f9ce95842988ce397a0467fa0dc4ac86e8872e5696cf90c915db0ce631c4",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "391c08fee6ea55a3b05ad60a7afda6e7366962e8dc64a13c8831e2ab87895549"
+      "previous_sha256": "81fe1722bf2368708cbb0e5e0eb06ffe2acd838ab6154aec0d10b02017ba5ff6"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
