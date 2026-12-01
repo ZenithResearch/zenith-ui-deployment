@@ -6,15 +6,17 @@ import {ZenithCloudScene} from '../HubSetup/ZenithCloudScene.tsx';
 import './YourHub.css';
 import {HubNavigationLink,type HubNavigate} from '../MainHub/HubNavigation.tsx';
 export type HubResource = {key:string;label:string;purpose:string;componentId:string;status:string;managed:boolean;mode:string;observedAt?:string|null;endpoint?:string|null;actions:string[];enabled:boolean;stale?:boolean};
-export function HubSettings({resources,onSelect,onRefresh,busy=false,refreshing=false,selectedKey,children,notices,catalog=[],onChoose,flowContent,onNavigate,historyHref,intakeHref,dependencies,onConfigureDependency}: {
+export type HubInstalledSoftware = {key:string;componentId:string;label:string;purpose:string;version:string;settingsHref:string};
+export function HubSettings({installedSoftware=[],resources,onSelect,onRefresh,busy=false,refreshing=false,selectedKey,children,notices,catalog=[],onChoose,flowContent,onNavigate,historyHref,intakeHref,dependencies,onConfigureDependency}: {
+ installedSoftware?:HubInstalledSoftware[];
  dependencies?:SetupDependencyGraph;onConfigureDependency?:(id:string)=>void;
  resources:HubResource[];onSelect:(key:string)=>void;onRefresh:()=>void;busy?:boolean;refreshing?:boolean;
  catalog?:{id:string;label:string;description:string}[];onChoose?:(id:string)=>void;flowContent?:ReactNode;
  selectedKey?:string;children?:ReactNode;notices?:ReactNode;onNavigate?:HubNavigate;historyHref?:string;intakeHref?:string;
 }) {
  const entries=resources;
- const available=catalog.filter(c=>!resources.some(r=>r.componentId===c.id));
- const configuredId=useId(),availableId=useId();
+ const available=catalog.filter(c=>!resources.some(r=>r.componentId===c.id)&&!installedSoftware.some(r=>r.componentId===c.id));
+ const configuredId=useId(),availableId=useId(),installedId=useId();
  return <ResourceCanvas paused={Boolean(flowContent)||Boolean(selectedKey)}>
   <main id="hub-main">
    {notices}{flowContent}
@@ -27,6 +29,11 @@ export function HubSettings({resources,onSelect,onRefresh,busy=false,refreshing=
       <h2 className="zn-your-hub__section-title" id={configuredId}>Configured instances <span>{entries.length}</span></h2>
       {entries.length?<div className="zn-your-hub__cards">{entries.map(r=><ResourceCard key={r.key} resource={r} selected={r.key===selectedKey} onSelect={()=>onSelect(r.key)}/>)}</div>:<p className="zn-your-hub__section-empty">No configured instances yet. Choose an available app below to get started.</p>}
      </section>
+     {installedSoftware.length>0&&<section aria-labelledby={installedId}>
+      <h2 className="zn-your-hub__section-title" id={installedId}>Installed software <span>{installedSoftware.length}</span></h2>
+      <p className="zn-your-hub__section-empty">Existing software is reused. Installation alone does not establish execution readiness.</p>
+      <div className="zn-your-hub__cards">{installedSoftware.map(r=><HubNavigationLink key={r.key} className="zn-your-hub__card" href={r.settingsHref} onNavigate={onNavigate}><h3>{r.label}</h3><p>{r.purpose}</p><span className="zn-your-hub__card-foot"><span className="zn-your-hub__card-status">Installed · reused · {r.version}</span><span className="zn-your-hub__card-action">Details →</span></span></HubNavigationLink>)}</div>
+     </section>}
      <section aria-labelledby={availableId}>
       <h2 className="zn-your-hub__section-title" id={availableId}>Available apps <span>{available.length}</span></h2>
       {available.length?<div className="zn-your-hub__cards">{available.map(c=><button key={'catalog:'+c.id} className="zn-your-hub__card is-available" disabled={busy} onClick={()=>onChoose?.(c.id)}><h3>{c.label}</h3><p>{c.description}</p><span className="zn-your-hub__card-foot"><span className="zn-your-hub__card-action">Add <span aria-hidden="true">+</span></span></span></button>)}</div>:<p className="zn-your-hub__section-empty">No additional apps in the current catalog. Select a configured instance to add another.</p>}
