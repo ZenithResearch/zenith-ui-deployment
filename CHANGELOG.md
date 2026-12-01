@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add a responsive Hub sidebar and a shared received Request card for Work and Matrix — navigation stays predictable and verified intake is readable without treating message metadata as authority.
+
 ### Fixed
 
 - Distinguish inspected installed software from configured instances in Settings — existing apps must be reused without implying that their execution services are ready.

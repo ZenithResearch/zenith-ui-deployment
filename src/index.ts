@@ -81,3 +81,7 @@ export type {MatrixDevicesModel,MatrixDevice,MatrixDeviceAction} from "./MatrixC
 
 export {RequestsWorkbench} from "./Requests/RequestsWorkbench.tsx";
 export * from "./Requests/RequestsTypes.ts";
+
+export {HubSidebar} from "./MainHub/HubSidebar.tsx";
+export {RequestCard} from "./Requests/RequestCard.tsx";
+export type {RequestCardModel} from "./Requests/RequestCard.tsx";
