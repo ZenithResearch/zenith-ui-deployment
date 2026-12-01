@@ -90,3 +90,6 @@ export {RequestSections,RequestDataSection,SubmittedMessage} from "./Requests/Re
 export {requestPresentation} from "./Requests/request-presentation.ts";
 
 export {HubUserManual} from "./Help/HubUserManual.tsx";
+
+export {ConfigurationOverview} from "./YourHub/ConfigurationOverview.js";
+export type {ConfigurationApp,ConfigurationEntry,ConfigurationCheck,ConfigurationTask,ConfigurationTaskSummary} from "./YourHub/ConfigurationOverview.js";

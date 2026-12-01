@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
+
 ### Fixed
 
 - Keep intake and monitoring navigation visible on mobile and remove a duplicated inbox settings link — collapsing the sidebar must not hide configuration sections or add redundant navigation.

@@ -66,3 +66,14 @@ HubSettings presents Settings & configuration using the existing cloud scene,
 compact app cards and refresh control. Apps & services remains its current
 section. YourHub is a compatibility export with the same props and callbacks;
 no setup, credential or service ownership changes are introduced.
+
+### Configuration check inspector
+
+The optional task selector distinguishes receiving Requests from executing work.
+Consumers supply each entry’s use label, check badges, next action and any task
+summary from their own validated observations. Selecting a task or check never
+configures software, changes authority or infers readiness from installation.
+`onCheckAction` receives the exact entry key and check ID; consumers must resolve
+that identity against their current snapshot before opening its controls.
+Active forms lock identity and check selection. Existing controls and evidence
+remain accessible in the expandable inspector section.
