@@ -55,8 +55,8 @@ function ResourceCard({resource:r,selected,onSelect}:{resource:HubResource;selec
  const ready=['Ready','Ready to read','Guide available','API reachable','Installed'].includes(r.status);
  return <button className={'zn-your-hub__card'+(selected?' is-selected':'')} onClick={onSelect} aria-pressed={selected}><h3>{r.label}</h3><p>{r.purpose}</p><span className="zn-your-hub__card-foot"><span className="zn-your-hub__card-status"><span className={'zn-your-hub__dot'+(ready?' is-ready':'')}/>{r.status}</span><span className="zn-your-hub__card-action">Details <span aria-hidden="true">→</span></span></span></button>;
 }
-export function ResourceDetail({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}) {
- return <aside className="zn-your-hub__detail" aria-label={title+' details'}><div className="zn-your-hub__detail-heading"><h2>{title}</h2><button onClick={onClose} aria-label="Close instance details">×</button></div>{children}</aside>;
+export function ResourceDetail({title,onClose,children}:{title:string;onClose?:()=>void;children:ReactNode}) {
+ return <aside className="zn-your-hub__detail" aria-label={title+' details'}><div className="zn-your-hub__detail-heading"><h2>{title}</h2>{onClose&&<button onClick={onClose} aria-label="Close instance details">×</button>}</div>{children}</aside>;
 }
 export function ResourceDialog({title,eyebrow,onClose,onGuideHost,children}:{title:string;eyebrow?:string;onClose:()=>void;onGuideHost?:(host:HTMLDivElement|null)=>void;children:ReactNode}) {
  const dialog=useRef<HTMLDialogElement>(null),host=useRef<HTMLDivElement>(null),close=useRef<HTMLButtonElement>(null),titleId=useId(),guide=useRef(onGuideHost);guide.current=onGuideHost;

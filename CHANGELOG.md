@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep configuration subsections within their parent navigation and support persistent inspector controls — page navigation and instance controls should retain their actual hierarchy.
+
+
 ### Changed
 
 - Replace the service gallery with a compact app list and exact-instance inspector, consolidate Configuration & settings navigation and update the manual — configuration and health checks must be clear without pretending every app uses the same readiness steps.

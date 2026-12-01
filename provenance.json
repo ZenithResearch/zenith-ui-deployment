@@ -92,9 +92,9 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "23d89cd083f89aa830b4490d91824cd636d30d87484b63eae41422f2db759ee8",
-      "previous_sha256": "05f7084581736175458e7c4be1a014f1e25260b21cdfe4f80b79c0a91d3841c9",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "cb660ecb32f3db321bed3971266c26b8052ba7749bdef3f4498019f56fd7d9d9",
+      "previous_sha256": "23d89cd083f89aa830b4490d91824cd636d30d87484b63eae41422f2db759ee8",
+      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af"
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
@@ -155,14 +155,16 @@
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "0cca5a734e806bcefb9e949d76a64627b16436cf86ffe880787ca3e616a328b9",
+      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
+      "previous_sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "fd88c3258c3815ed9c8888782b5508fb251b70366b124f6e1e56e759cbc02997",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "4018403b2845e5c71541b4b9939ae4910ad4fbce725a298adeef9f0012ff0b07",
+      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
+      "previous_sha256": "fd88c3258c3815ed9c8888782b5508fb251b70366b124f6e1e56e759cbc02997"
     },
     {
       "path": "src/Requests/RequestsWorkbench.tsx",

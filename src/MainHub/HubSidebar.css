@@ -27,3 +27,5 @@
 @media(min-width:761px) { .zn-hub-shell { --hub-sidebar-width:176px; } }
 @media(max-width:760px) { .zn-hub-sidebar__sections { display:none; } }
 @media(max-width:480px) { .zn-hub-sidebar nav a[href="/settings"] { max-width:150px; }.zn-hub-sidebar nav a { line-height:1.2; } }
+
+.zn-hub-sidebar__group { display:contents; }
