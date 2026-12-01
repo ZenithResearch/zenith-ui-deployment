@@ -64,3 +64,11 @@
 @media(pointer:coarse) { .zn-configuration td button,.zn-configuration__checks>button { min-height:44px; }.zn-configuration select { font-size:16px; } }
 
 .zn-configuration__evidence dl.zn-configuration__facts { display:block; }.zn-configuration__facts>div { padding:8px 0; border-top:1px solid var(--color-base-border,#d7dfdc); }.zn-configuration__facts dt { font-weight:500; }.zn-configuration__facts dd p { margin:3px 0 0; line-height:1.5; }
+
+
+/* Keep the compact inspector independent of the gallery's cloud-heading and pressed-button rules. */
+.zn-configuration__frame { --color-primary:var(--hub-blue,#092f93); --color-primary-content:#fff; --color-focus-ring:var(--hub-blue,#092f93); }
+.zn-configuration .zn-configuration__head h1 { color:var(--color-base-content,#273e39); font:500 var(--text-body-lg,18px)/1.4 var(--font-corporate,system-ui,sans-serif); }
+.zn-configuration .zn-configuration__inventory td button[aria-pressed] { border:0; padding:0; background:none; color:inherit; box-shadow:none; }
+.zn-configuration .zn-configuration__checks>button[aria-pressed] { border:0; border-bottom:1px solid var(--color-base-border,#d7dfdc); border-radius:0; padding:11px 0; background:none; color:inherit; box-shadow:none; }
+.zn-configuration th { white-space:nowrap; }

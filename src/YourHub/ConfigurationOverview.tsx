@@ -63,16 +63,17 @@ export function ConfigurationOverview({
       <tbody>{apps.map(a=>{
        const e=a.entries.find(e=>e.key===selectedKey)||a.entries[0];
        if(!e)return null;
+       const ambiguous=a.entries.length>1&&e.key!==selectedKey;
        const instances=a.entries.filter(e=>e.kind==='instance').length,copies=a.entries.filter(e=>e.kind==='copy').length;
        return <tr key={a.id} className={app?.id===a.id?'is-selected':''}>
         <td><button type="button" disabled={selectingDisabled} onClick={()=>onSelect(e.key)} aria-pressed={app?.id===a.id}>
          <strong>{a.label}</strong><small>{e.role||(e.kind==='available'?'Available app':a.description)}</small>
          {a.entries.length>1&&<small>{instances} saved · {copies} inspected {copies===1?'copy':'copies'}</small>}
         </button></td>
-        <td>{a.entries.length>1?'Per identity':e.software}</td>
-        <td>{instances>1?instances+' instances':e.saved}</td>
-        <td>{a.entries.length>1?'Per identity':e.health}</td>
-        <td>{a.entries.length>1?'Select identity':e.use||'Check separately'}</td>
+        <td>{ambiguous?'Per identity':e.software}</td>
+        <td>{ambiguous?instances+' saved':e.saved}</td>
+        <td>{ambiguous?'Per identity':e.health}</td>
+        <td>{ambiguous?'Select identity':e.use||'Check separately'}</td>
        </tr>;
       })}</tbody>
      </table>
