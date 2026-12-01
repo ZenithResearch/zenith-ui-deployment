@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Keep the reviewed setup bound to its selected identity while its form is open and clarify unknown readiness in Help — changing apps during a review must not retarget its controls or suggest unreported admission policy.
+
+
+### Fixed
+
 - Fit the overview beside its inspector on smaller desktops and retain the existing verified service link — operators need compact checks and access to actual service functionality without another Work page.
 
 
