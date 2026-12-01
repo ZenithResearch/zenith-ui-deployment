@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Guard non-element pointer destinations in the Hermes dial — leaving the window must not throw while navigating or opening Matrix.
+
+
 ### Changed
 
 - Render unmatched JSON messages and pending Requests as submitted information — structured content stays readable without claiming a local receipt or approval.

@@ -98,7 +98,9 @@
     },
     {
       "path": "src/HubSetup/HermesModeDial.tsx",
-      "sha256": "e727c33bf6c99f166953085ad8a243fd449f054eb3db178fe7f439330090e9db"
+      "sha256": "2a370c1a40aaa44ea2bafe96658fede3bb2d2f85b0b87f91979f2b4df06e1286",
+      "previous_sha256": "e727c33bf6c99f166953085ad8a243fd449f054eb3db178fe7f439330090e9db",
+      "reviewed_from_commit": "ef8cb0d3ed2850f044c4e243d3fc79846f48f168"
     },
     {
       "path": "src/MatrixChat/MatrixChat.tsx",
