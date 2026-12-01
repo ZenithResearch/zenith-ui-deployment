@@ -87,12 +87,12 @@
     {
       "path": "src/YourHub/YourHub.css",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "90de4d62d0add553e50ba8441ef72773006d78e1ce53c2aa484ec4f35c63e00c"
+      "sha256": "6f8b72f7d0afac2927c09841a3a58df4e47a922b062173ce1a49507852efc15a"
     },
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "316579d5885a9a40bffee1c1f4961b77d42030f6c7f37429412e1c3f7912b20b",
+      "sha256": "1fb55ea0b4eaf753d861a596a64fe20487a30a6bfeca2e69951629b463b17e41",
       "previous_sha256": "aab8fcace5d04c96cbb7234725e9c650217b3fad459398534bf27aa4ff596888",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
@@ -110,7 +110,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "82c279b0ac8694e6489d37fc3ac7982b34aea9d1165092da2a712559bc37d5ca"
+      "sha256": "92ca9e3f06c2ad99ac4147b36869c481a6fd9e47efb1f57bd00ec81d3df61c62"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",

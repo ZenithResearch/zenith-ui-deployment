@@ -12,6 +12,8 @@
 
 ### Added
 
+- Add a searchable Hub user manual in the sidebar and clarify Saved instances — operators need to distinguish inspected software, retained connections, readiness, device trust and real execution configuration.
+
 - Add a responsive Hub sidebar and a shared received Request card for Work and Matrix — navigation stays predictable and verified intake is readable without treating message metadata as authority.
 
 ### Fixed

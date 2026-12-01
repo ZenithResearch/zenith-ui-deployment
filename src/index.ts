@@ -88,3 +88,5 @@ export type {RequestCardModel} from "./Requests/RequestCard.tsx";
 
 export {RequestSections,RequestDataSection,SubmittedMessage} from "./Requests/RequestSections.tsx";
 export {requestPresentation} from "./Requests/request-presentation.ts";
+
+export {HubUserManual} from "./Help/HubUserManual.tsx";

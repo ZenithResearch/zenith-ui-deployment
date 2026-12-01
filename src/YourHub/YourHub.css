@@ -160,3 +160,6 @@
 .zn-your-hub__detail-heading h2,.zn-resource-dialog h2 { font:500 var(--text-body-lg,18px)/1.4 var(--font-corporate,system-ui,sans-serif); letter-spacing:0; }
 .zn-resource-flow { padding:var(--space-4,16px); margin-bottom:var(--space-4,16px); }
 .zn-your-hub__footer { margin-top:var(--space-6,24px); }
+
+.zn-your-hub .zn-your-hub__card { text-decoration:none; }
+.zn-your-hub__section-context { font-family:var(--font-corporate,system-ui,sans-serif); font-weight:400; font-size:var(--text-label,12px); margin-bottom:var(--space-2,8px); }
