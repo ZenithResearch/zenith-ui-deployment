@@ -91,9 +91,9 @@
     },
     {
       "path": "src/YourHub/YourHub.tsx",
-      "origin": "Main Hub Conversations and Work with configuration navigation and retained cloud theme",
-      "sha256": "cb660ecb32f3db321bed3971266c26b8052ba7749bdef3f4498019f56fd7d9d9",
-      "previous_sha256": "23d89cd083f89aa830b4490d91824cd636d30d87484b63eae41422f2db759ee8",
+      "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
+      "sha256": "c6e646cd419fc705b1e9ab6fc545362285db709d6918db431835e274714a6546",
+      "previous_sha256": "cb660ecb32f3db321bed3971266c26b8052ba7749bdef3f4498019f56fd7d9d9",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af"
     },
     {
@@ -112,7 +112,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "92ca9e3f06c2ad99ac4147b36869c481a6fd9e47efb1f57bd00ec81d3df61c62"
+      "sha256": "6140bfc94ac448f28579059f26dd0ccff47ccda6d5be9382259a80e43de20919"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -142,17 +142,17 @@
     },
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
-      "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "6246d1a50624e3cc279dfb62116b8420ec86c31fc78c260d3945168e69cf0afa",
+      "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
+      "sha256": "1f8e2c2ce8503e1be106fc8411e1ad23857868fd136830b582a392f861b2e9b8",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "b8677a28b33bfdd3cbf4fe80e231a2939858364209c822ff3045c6a13ec7bc12"
+      "previous_sha256": "7b82f9ce95842988ce397a0467fa0dc4ac86e8872e5696cf90c915db0ce631c4"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
-      "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "d55358a3737b81babccfbca7ddbb29449cf1c81fb45136ebd5992583e163705e",
+      "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
+      "sha256": "651a6bacbeb5301cce8a734db4703ec01756c781ce68555452696a87932df0a5",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "bc0e341531405b33e8a254f30c3d61a2b89ae4be821f58b1b7ba30bf9963f044"
+      "previous_sha256": "7d0f053905bead959498c8c62697f24c70b6e4d65ec7e98065798ac7fc09fb77"
     },
     {
       "path": "src/MainHub/HubSidebar.tsx",

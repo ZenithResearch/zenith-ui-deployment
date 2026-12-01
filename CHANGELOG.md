@@ -2,7 +2,15 @@
 
 ## [Unreleased]
 
+### Changed
+- Keep grouped configuration checks compact while retaining detailed observations in evidence — model, account and room facts must stay inspectable without expanding the primary panel.
+- Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
+
 ### Fixed
+- Show setup, health and use for the exact selected identity in multi-entry app rows — an inspected copy must not inherit a saved connection’s configuration or readiness.
+- Scope inspector heading, selection and accent styles away from the gallery defaults — light panels need visible headings, readable selections and thin check separators while the Hub keeps its existing theme.
+- Guard empty inspector identity and explain unavailable selections — a removed entry must leave a usable app picker without retargeting controls or failing type validation.
+- Leave a removed configuration identity unselected instead of falling back to another app — stale selection must not retarget the inspector or its next action.
 
 - Keep intake and monitoring navigation visible on mobile and remove a duplicated inbox settings link — collapsing the sidebar must not hide configuration sections or add redundant navigation.
 
