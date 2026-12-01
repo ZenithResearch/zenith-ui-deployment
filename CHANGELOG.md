@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Render unmatched JSON messages and pending Requests as submitted information — structured content stays readable without claiming a local receipt or approval.
+
 - Render submitted JSON and retained website messages as labelled Request sections and dense expandable summaries — four requests should fit where the previous oversized card occupied the chat.
 - Use Zenith typography, spacing and surface tokens across Work, Settings and Requests — lighter borders, smaller controls and flatter surfaces reduce visual bulk without shrinking the chat text.
 

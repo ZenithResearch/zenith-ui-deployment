@@ -1,4 +1,5 @@
 "use client";
+import {SubmittedMessage} from "./RequestSections.tsx";
 import {RequestCard} from "./RequestCard.tsx";
 import type {ComponentProps} from "react";
 import {ResourceCanvas} from "../YourHub/YourHub.tsx";
@@ -25,7 +26,7 @@ type Props = Omit<ComponentProps<typeof RequestsSetup>, "model"> & {
 function RequestDetails({row, busy, onCheck}: {row: RequestRow; busy: boolean; onCheck: () => void}) {
   const status = row.status;
   return <article className="zn-requests__panel" aria-label="Request details">
-    {row.state === "received" && row.objectVersion ? <RequestCard request={{id:row.id,title:row.command.payload.summary,body:row.command.payload.details,inboxLabel:row.inboxLabel,receivedAt:row.receivedAt,objectVersion:row.objectVersion,sourceChanged:row.sourceChanged}}/> : <><h2>{row.command.payload.summary}</h2><pre>{row.command.payload.details}</pre></>}
+    {row.state === "received" && row.objectVersion ? <RequestCard request={{id:row.id,title:row.command.payload.summary,body:row.command.payload.details,inboxLabel:row.inboxLabel,receivedAt:row.receivedAt,objectVersion:row.objectVersion,sourceChanged:row.sourceChanged}}/> : <><h2>{row.command.payload.summary}</h2><SubmittedMessage body={row.command.payload.details}/></>}
     <p>From {row.source.sender}</p>
     {row.sourceChanged && <p>The source message was edited or removed after receipt.</p>}
     <HubNavigationLink href={row.source.uri} target="_blank" rel="noreferrer">View source in Matrix ↗</HubNavigationLink>

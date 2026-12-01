@@ -1,5 +1,5 @@
 "use client";
-import {requestFieldLabel,type RequestValue,type RequestSectionModel} from "./request-presentation.ts";
+import {requestPresentation,requestFieldLabel,type RequestValue,type RequestSectionModel} from "./request-presentation.ts";
 function Value({value,field=""}:{value:RequestValue;field?:string}) {
   if(value===null)return <span className="zn-request-value__empty">Not provided</span>;
   if(typeof value==="boolean")return <span>{value?"Yes":"No"}</span>;
@@ -18,4 +18,12 @@ export function RequestDataSection({section}:{section:RequestSectionModel}) {
 }
 export function RequestSections({sections}:{sections:RequestSectionModel[]}) {
   return <div className="zn-request-sections">{sections.map(s=><RequestDataSection key={s.title} section={s}/>)}</div>;
+}
+
+/** Unadmitted source content has no local receipt/status controls. */
+export function SubmittedMessage({body,compact=false}:{body:string;compact?:boolean}) {
+  const presentation=requestPresentation(body);
+  if(presentation.format==="text")return <p>{body}</p>;
+  const sections=<><RequestSections sections={presentation.sections}/><p className="zn-request-card__provenance">Submitted information</p></>;
+  return <div className={"zn-request-card "+(compact?"is-compact":"is-detail")}>{compact?<details className="zn-request-card__disclosure"><summary><span className="zn-request-card__title">Submitted data</span><span aria-hidden="true">⌄</span></summary>{sections}</details>:sections}</div>;
 }
