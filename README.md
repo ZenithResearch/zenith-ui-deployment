@@ -80,3 +80,9 @@ remain accessible in the expandable inspector section.
 
 Consumers can provide four grouped `inspectorChecks` while retaining every detailed
 observation in `checks`; the latter always remain visible under evidence.
+
+The Hub sidebar uses the existing Zenith symbol geometry from
+[`LogoSVG.tsx` at `469db6218ab9868a7b7a39dbfdfce961df448f0c`](https://github.com/ZenithResearch/zenith-landing/blob/469db6218ab9868a7b7a39dbfdfce961df448f0c/src/components/landing/LogoSVG.tsx),
+rendered without the website animation and with inherited sidebar color. Its
+welcome link retains its accessible name at compact widths. The Settings refresh
+control uses an SVG centered independently of font metrics and gallery padding.

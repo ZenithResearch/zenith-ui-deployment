@@ -7,6 +7,7 @@
 - Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
 
 ### Fixed
+- Center the Settings refresh SVG inside its button and use the established Zenith symbol in the sidebar — font metrics and inherited gallery padding must not offset controls or substitute a text initial for the brand.
 - Show setup, health and use for the exact selected identity in multi-entry app rows — an inspected copy must not inherit a saved connection’s configuration or readiness.
 - Scope inspector heading, selection and accent styles away from the gallery defaults — light panels need visible headings, readable selections and thin check separators while the Hub keeps its existing theme.
 - Guard empty inspector identity and explain unavailable selections — a removed entry must leave a usable app picker without retargeting controls or failing type validation.
