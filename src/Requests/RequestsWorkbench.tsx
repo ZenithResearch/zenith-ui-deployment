@@ -60,7 +60,7 @@ function ReceivedRequests(p: Props & {model: RequestsModel}) {
         {!model.inboxes.length && <HubNavigationLink href="/settings/requests" onNavigate={p.onNavigate}>Set up intake →</HubNavigationLink>}</> :
         <ul className="zn-requests__list">{rows.map(row => <li key={row.id}><button type="button"
           aria-pressed={selected?.id === row.id} onClick={() => p.onSelect(row.id)}>
-          <strong>{row.command.payload.summary}</strong><span>{row.inboxLabel} · {row.source.sender}</span>
+          <strong>{row.command.payload.summary}</strong><span title={row.source.sender}>{row.inboxLabel} · {row.source.sender.split(":")[0].replace(/^@/,"")}</span>
           <span>{row.state === "received" ? row.status?.request_state || "Received" : "Admission pending"} · <time dateTime={row.receivedAt}>{new Date(row.receivedAt).toLocaleString()}</time></span>
         </button></li>)}</ul>}
       {model.hasMore && <p>The list covers the latest 500 requests across all inboxes. Earlier receipts are retained.</p>}

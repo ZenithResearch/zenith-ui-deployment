@@ -23,7 +23,7 @@
 .zn-requests h2 { font-size: 21px; margin: 0 0 12px; }
 .zn-requests__heading h2, .zn-requests__rooms h3 { margin: 0; }
 .zn-requests a { color: inherit; text-underline-offset: 4px; }
-.zn-requests button, .zn-requests select, .zn-requests input[type=text] {
+.zn-your-hub .zn-requests button, .zn-requests select, .zn-requests input[type=text] {
   box-sizing: border-box;
   max-width: 100%;
   padding: 10px 14px;
@@ -33,9 +33,9 @@
   color: #103387;
   font: inherit;
 }
-.zn-requests button, .zn-requests select, .zn-requests summary { cursor: pointer; }
+.zn-your-hub .zn-requests button, .zn-requests select, .zn-requests summary { cursor: pointer; }
 .zn-requests select, .zn-requests input[type=text] { width: 100%; display: block; margin-top: 8px; }
-.zn-requests button:disabled, .zn-requests select:disabled { opacity: .6; cursor: default; }
+.zn-your-hub .zn-requests button:disabled, .zn-requests select:disabled { opacity: .6; cursor: default; }
 .zn-requests :focus-visible { outline: 3px solid #2480c8; outline-offset: 3px; }
 .zn-requests .zn-requests__primary { background: #103387; color: white; }
 .zn-requests__inbox, .zn-requests__setup { display: grid; gap: 22px; align-items: start; }
@@ -63,8 +63,8 @@
 .zn-requests__rooms li { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 0; }
 .zn-requests__rooms p { margin: 3px 0; }
 .zn-requests__list li + li, .zn-requests__rooms li + li { border-top: 1px solid #bfd0ee; }
-.zn-requests__list button { display: grid; gap: 6px; width: 100%; text-align: left; border: 0; background: transparent; padding: 16px 10px; overflow-wrap: anywhere; }
-.zn-requests__list button[aria-pressed=true] { background: #deebff; }
+.zn-your-hub .zn-requests__list button { display: grid; gap: 6px; width: 100%; text-align: left; border: 0; background: transparent; padding: 16px 10px; overflow-wrap: anywhere; }
+.zn-your-hub .zn-requests__list button[aria-pressed=true] { background: #deebff; }
 .zn-requests__list span, .zn-requests__meta { font-size: .875rem; color: #405a83; }
 .zn-requests pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; max-height: 55vh; overflow: auto; }
 .zn-requests dl { display: grid; grid-template-columns: fit-content(40%) minmax(0,1fr); gap: 8px 16px; }

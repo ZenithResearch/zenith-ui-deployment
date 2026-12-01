@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Scope Request controls and card typography against shared canvas styles — refreshing and navigating between pages must not change inbox readability or expand every sender address into multiple lines.
+
 - Keep completed foundational setup compact and label service links as review — inspecting a connection does not provision live execution authority.
 
 - Distinguish inspected installed software from configured instances in Settings — existing apps must be reused without implying that their execution services are ready.
