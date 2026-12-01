@@ -143,14 +143,16 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "ff5ecace67deecfe58fa6a6841f6fa0a92090eea7b38d09fbcef040cad014359",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "2013fd3ac92db7d52508a10e4db5e33b54b94796eb70261e2ed9a1b7e47e9c4c",
+      "reviewed_from_commit": "4cf79c301d78905a0df5d58568b085a3a595a9b6",
+      "previous_sha256": "ff5ecace67deecfe58fa6a6841f6fa0a92090eea7b38d09fbcef040cad014359"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "f93b4bbbf3025e11a06929e5a041bf34f8c25c70a9d6f4b1ea3e03f5b19f8447",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "bc0e341531405b33e8a254f30c3d61a2b89ae4be821f58b1b7ba30bf9963f044",
+      "reviewed_from_commit": "4cf79c301d78905a0df5d58568b085a3a595a9b6",
+      "previous_sha256": "f93b4bbbf3025e11a06929e5a041bf34f8c25c70a9d6f4b1ea3e03f5b19f8447"
     },
     {
       "path": "src/MainHub/HubSidebar.tsx",
@@ -175,8 +177,9 @@
     {
       "path": "src/Help/hub-manual.ts",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "52fb9012a23c8d20b6c1532ec495a1b4590988a77a703f91adfefc6498252fea",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "fd5957c2d6116d34ef8da02a8257cec0a089183bd7a2f0a012c8d089539b4fc3",
+      "reviewed_from_commit": "4cf79c301d78905a0df5d58568b085a3a595a9b6",
+      "previous_sha256": "52fb9012a23c8d20b6c1532ec495a1b4590988a77a703f91adfefc6498252fea"
     }
   ]
 }

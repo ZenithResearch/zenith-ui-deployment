@@ -2,7 +2,7 @@
 import type {ReactNode} from 'react';
 import {HubNavigationLink,type HubNavigate} from '../MainHub/HubNavigation.tsx';
 import './ConfigurationOverview.css';
-export type ConfigurationEntry={key:string;label:string;kind:string;identity:string;software:string;saved:string;health:string;addBlocked?:boolean;checks:{label:string;value:string;detail:string;tone:string}[]};
+export type ConfigurationEntry={key:string;label:string;kind:string;identity:string;software:string;saved:string;health:string;openHref?:string;addBlocked?:boolean;checks:{label:string;value:string;detail:string;tone:string}[]};
 export type ConfigurationApp={id:string;label:string;description:string;entries:ConfigurationEntry[]};
 export function ConfigurationOverview({apps,selectedKey,onSelect,onChoose,onRefresh,refreshing,busy,onNavigate,notices,flowContent,children}:{apps:ConfigurationApp[];selectedKey?:string;onSelect:(key:string)=>void;onChoose?:(id:string)=>void;onRefresh:()=>void;refreshing?:boolean;busy?:boolean;onNavigate?:HubNavigate;notices?:ReactNode;flowContent?:ReactNode;children?:ReactNode}){
  const app=apps.find(a=>a.entries.some(e=>e.key===selectedKey))||apps[0],entry=app?.entries.find(e=>e.key===selectedKey)||app?.entries[0];
@@ -16,7 +16,7 @@ export function ConfigurationOverview({apps,selectedKey,onSelect,onChoose,onRefr
     <dl className="zn-configuration__checks">{entry.checks.map(c=><div key={c.label} data-tone={c.tone}><dt>{c.label}</dt><dd><strong>{c.value}</strong><p>{c.detail}</p></dd></div>)}</dl>
     {entry.kind==='available'&&<><button type="button" disabled={busy||entry.addBlocked} onClick={()=>onChoose?.(app.id)}>Set up {app.label}</button>{entry.addBlocked&&<p>Existing software inspection is unavailable. Refresh or inspect the current installation before adding a copy.</p>}</>}
     {entry.kind==='copy'&&<><p>This is inspected software, not a configured instance or verified worker.</p>{app.id!=='frank'&&<button type="button" disabled={busy} onClick={()=>onChoose?.(app.id)}>Connect an existing service</button>}<HubNavigationLink href="/help#manual-execution" onNavigate={onNavigate}>Owner configuration and limits →</HubNavigationLink></>}
-    {entry.key===selectedKey&&children}
+    {entry.openHref&&<HubNavigationLink href={entry.openHref} target="_blank" rel="noreferrer">Open existing service ↗</HubNavigationLink>}{entry.key===selectedKey&&children}
     {app.id==='service-management'&&<HubNavigationLink href="/settings/requests" onNavigate={onNavigate}>Review room inboxes and receiver state →</HubNavigationLink>}
     {app.id==='devgraph'&&<p>Use the existing service. Write authorization is a separate scoped decision.</p>}
    </aside>}

@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Fit the overview beside its inspector on smaller desktops and retain the existing verified service link — operators need compact checks and access to actual service functionality without another Work page.
+
+
+### Fixed
+
 - Keep configuration subsections within their parent navigation and support persistent inspector controls — page navigation and instance controls should retain their actual hierarchy.
 
 
