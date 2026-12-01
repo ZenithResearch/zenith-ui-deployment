@@ -41,3 +41,6 @@
 @media(max-width:840px) { .zn-configuration__split { grid-template-columns:minmax(0,1fr); }.zn-configuration__inspector { border-left:0; border-top:1px solid var(--color-base-border,#ccd8dc); } }
 @media(max-width:480px) { .zn-your-hub main.zn-configuration { padding:16px 12px 130px; }.zn-configuration th:nth-child(2),.zn-configuration td:nth-child(2) { display:none; }.zn-configuration th:first-child { width:42%; }.zn-configuration__inspector { padding:12px; } }
 @media(pointer:coarse) { .zn-configuration td button { min-height:44px; }.zn-configuration__identity select { font-size:16px; } }
+
+.zn-configuration__sections { display:none; }
+@media(max-width:760px) { .zn-configuration__sections { display:flex; flex-wrap:wrap; gap:8px 16px; padding-bottom:12px; color:#fff; }.zn-configuration__sections a { color:inherit; font-size:11px; text-underline-offset:3px; } }

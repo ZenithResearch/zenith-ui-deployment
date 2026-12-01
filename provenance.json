@@ -143,16 +143,16 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "b8677a28b33bfdd3cbf4fe80e231a2939858364209c822ff3045c6a13ec7bc12",
-      "reviewed_from_commit": "c0ebd7c9e935f98a60f8d7bcff264c4814008d30",
-      "previous_sha256": "2013fd3ac92db7d52508a10e4db5e33b54b94796eb70261e2ed9a1b7e47e9c4c"
+      "sha256": "6246d1a50624e3cc279dfb62116b8420ec86c31fc78c260d3945168e69cf0afa",
+      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
+      "previous_sha256": "b8677a28b33bfdd3cbf4fe80e231a2939858364209c822ff3045c6a13ec7bc12"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "bc0e341531405b33e8a254f30c3d61a2b89ae4be821f58b1b7ba30bf9963f044",
-      "reviewed_from_commit": "4cf79c301d78905a0df5d58568b085a3a595a9b6",
-      "previous_sha256": "f93b4bbbf3025e11a06929e5a041bf34f8c25c70a9d6f4b1ea3e03f5b19f8447"
+      "sha256": "d55358a3737b81babccfbca7ddbb29449cf1c81fb45136ebd5992583e163705e",
+      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
+      "previous_sha256": "bc0e341531405b33e8a254f30c3d61a2b89ae4be821f58b1b7ba30bf9963f044"
     },
     {
       "path": "src/MainHub/HubSidebar.tsx",
@@ -171,8 +171,9 @@
     {
       "path": "src/Requests/RequestsWorkbench.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8",
-      "reviewed_from_commit": "92fdbcdc1cb7a4bfc5b168e83f33a4984f68983d"
+      "sha256": "d248718ba8bcab12f02b4bf9e14d95a5400a3f48c9fd81d034ae55e2ecce7c2b",
+      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
+      "previous_sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8"
     },
     {
       "path": "src/Help/hub-manual.ts",

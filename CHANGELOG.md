@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Keep intake and monitoring navigation visible on mobile and remove a duplicated inbox settings link — collapsing the sidebar must not hide configuration sections or add redundant navigation.
+
+
+### Fixed
+
 - Keep the reviewed setup bound to its selected identity while its form is open and clarify unknown readiness in Help — changing apps during a review must not retarget its controls or suggest unreported admission policy.
 
 
