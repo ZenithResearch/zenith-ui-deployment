@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Fixed
+- Keep Case reviews in an optional field with separate apply and cancel actions — cached receipt-only clients must continue to render the existing intake-review contract.
+
+### Fixed
 - Show uncertain Case conversion in the request list — an older intake-state observation must not conceal a later interrupted lifecycle decision.
 
 ### Fixed

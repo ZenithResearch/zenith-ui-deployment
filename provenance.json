@@ -171,9 +171,9 @@
     {
       "path": "src/Requests/RequestsWorkbench.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "173626165c5f142e0de5ef53acdc7b6b0814fe5f23873404102431febe6e5449",
-      "reviewed_from_commit": "3da99b716b36685b25b1a06b01ec4b03b510f3e1",
-      "previous_sha256": "3e5ab07c07feace1df19b79533811484bc76968b415ee20622e3e735fdcb4c63"
+      "sha256": "25baedeada38950eb24aaa691f922990fffe98acc5e71a40f3821d4f4067155e",
+      "reviewed_from_commit": "e175e16d9e6796bcf90fcd930fad82b94b905ea4",
+      "previous_sha256": "173626165c5f142e0de5ef53acdc7b6b0814fe5f23873404102431febe6e5449"
     },
     {
       "path": "src/Help/hub-manual.ts",
@@ -190,14 +190,16 @@
     {
       "path": "src/Requests/RequestsTypes.ts",
       "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
-      "sha256": "709ca3050808dc6d8b6e5a60d2d1f4375c97ab1f31faacb4a9e499c06ba1237c",
-      "previous_sha256": "8f0c642835483ce657a3a6008fe5e491d51c943eaa01d021acb15144cfc02e40",
-      "reviewed_from_commit": "0ea3feaea11218a4466759424f418ca37212d19f"
+      "sha256": "1f1fa1ff2635b0bcaa428068b1d48d710dc61e612d5dbdb4461fb2b3b8eb51b7",
+      "previous_sha256": "709ca3050808dc6d8b6e5a60d2d1f4375c97ab1f31faacb4a9e499c06ba1237c",
+      "reviewed_from_commit": "e175e16d9e6796bcf90fcd930fad82b94b905ea4"
     },
     {
       "path": "src/Requests/RequestsSetup.tsx",
       "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
-      "sha256": "b3b605d76e477832503fb614b4fdbcb4ea99f92381644a0fccc0c739a7b980ff"
+      "sha256": "5d455d70e8b697535217b03a6c0d0585911840a630dfdd2bdd975acfda9dd5fa",
+      "previous_sha256": "b3b605d76e477832503fb614b4fdbcb4ea99f92381644a0fccc0c739a7b980ff",
+      "reviewed_from_commit": "e175e16d9e6796bcf90fcd930fad82b94b905ea4"
     },
     {
       "path": "src/Requests/RequestCaseAction.tsx",

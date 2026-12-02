@@ -11,6 +11,7 @@ test('old receipt-only snapshots remain readable; Case actions need valid option
 });
 test('Case reviews are explicit and readable without software provisioning or execution prerequisites',()=>{
  const review={id:'review',kind:'case',title:'Review Case creation',roomName:'Requests',endpoint:'https://matrix.example.test',userId:'@operator:example.test',deviceId:'DEVICE',expiresAt:Date.now()+10000,permissions:['Accept exact Request'],excluded:['Execution'],authority:'Explicit operator decision',applyLabel:'Create Case'};
- assert.equal(isRequestsModel({...base,review}),true);
- assert.equal(isRequestsModel({...base,review:{...review,permissions:['accept',{}]}}),false);
+ assert.equal(isRequestsModel({...base,caseReview:review}),true);
+ assert.equal(isRequestsModel({...base,review}),false);
+ assert.equal(isRequestsModel({...base,caseReview:{...review,permissions:['accept',{}]}}),false);
 });
