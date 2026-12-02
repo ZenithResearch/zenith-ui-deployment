@@ -171,9 +171,9 @@
     {
       "path": "src/Requests/RequestsWorkbench.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "3e5ab07c07feace1df19b79533811484bc76968b415ee20622e3e735fdcb4c63",
-      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8"
+      "sha256": "173626165c5f142e0de5ef53acdc7b6b0814fe5f23873404102431febe6e5449",
+      "reviewed_from_commit": "3da99b716b36685b25b1a06b01ec4b03b510f3e1",
+      "previous_sha256": "3e5ab07c07feace1df19b79533811484bc76968b415ee20622e3e735fdcb4c63"
     },
     {
       "path": "src/Help/hub-manual.ts",

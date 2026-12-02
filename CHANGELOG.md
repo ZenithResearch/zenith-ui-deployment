@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Fixed
+- Show uncertain Case conversion in the request list — an older intake-state observation must not conceal a later interrupted lifecycle decision.
+
+### Fixed
 - Hide conversion on unbound legacy receipts and reject incomplete Case metadata — old saved views must not imply a usable Case action or a stored Case revision.
 
 ### Added
