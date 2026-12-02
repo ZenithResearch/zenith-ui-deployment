@@ -171,7 +171,7 @@
     {
       "path": "src/Requests/RequestsWorkbench.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "d248718ba8bcab12f02b4bf9e14d95a5400a3f48c9fd81d034ae55e2ecce7c2b",
+      "sha256": "3e5ab07c07feace1df19b79533811484bc76968b415ee20622e3e735fdcb4c63",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
       "previous_sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8"
     },
@@ -181,6 +181,26 @@
       "sha256": "67a31b08cc0116d094b01503c54e03981508eddc5619f796739505d4d699d0ca",
       "reviewed_from_commit": "c0ebd7c9e935f98a60f8d7bcff264c4814008d30",
       "previous_sha256": "fd5957c2d6116d34ef8da02a8257cec0a089183bd7a2f0a012c8d089539b4fc3"
+    },
+    {
+      "path": "src/Requests/RequestsWorkbench.css",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "832a5ca9a39f48b44467a41c306fb28c879d56caf0b2c256286377ccafeb71a0"
+    },
+    {
+      "path": "src/Requests/RequestsTypes.ts",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "8f0c642835483ce657a3a6008fe5e491d51c943eaa01d021acb15144cfc02e40"
+    },
+    {
+      "path": "src/Requests/RequestsSetup.tsx",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "b3b605d76e477832503fb614b4fdbcb4ea99f92381644a0fccc0c739a7b980ff"
+    },
+    {
+      "path": "src/Requests/RequestCaseAction.tsx",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "859a1d3800a565623ce41c1434fbd43458017774e6653209b5f5bd9e4a0d5b54"
     }
   ]
 }

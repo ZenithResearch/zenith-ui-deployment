@@ -86,3 +86,5 @@ The Hub sidebar uses the existing Zenith symbol geometry from
 rendered without the website animation and with inherited sidebar color. Its
 welcome link retains its accessible name at compact widths. The Settings refresh
 control uses an SVG centered independently of font metrics and gallery padding.
+
+Request-to-Case controls expose qualification, acceptance and obligation as an explicit review. The Case panel shows a retained creation receipt; it is not an all-Case directory or a live execution monitor. Runtime and Frank are not prerequisites.

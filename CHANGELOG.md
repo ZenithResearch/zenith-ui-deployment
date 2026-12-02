@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Add reviewed Request-to-Case controls and immutable creation receipt display — operators need to establish a Case without a company SOP, Runtime or Frank, while uncertain outcomes retain their original intent.
+
 ### Changed
 - Keep grouped configuration checks compact while retaining detailed observations in evidence — model, account and room facts must stay inspectable without expanding the primary panel.
 - Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
