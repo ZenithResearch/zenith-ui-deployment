@@ -93,3 +93,7 @@ export {HubUserManual} from "./Help/HubUserManual.tsx";
 
 export {ConfigurationOverview} from "./YourHub/ConfigurationOverview.js";
 export type {ConfigurationApp,ConfigurationEntry,ConfigurationCheck,ConfigurationTask,ConfigurationTaskSummary} from "./YourHub/ConfigurationOverview.js";
+
+export {CasesWorkbench} from "./Cases/CasesWorkbench.tsx";
+export type {CasesWorkbenchProps} from "./Cases/CasesWorkbench.tsx";
+export * from "./Cases/CasesTypes.ts";

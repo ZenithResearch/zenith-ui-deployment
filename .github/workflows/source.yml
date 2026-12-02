@@ -19,6 +19,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run test:requests
+      - run: npm run test:cases
       - run: npm run test:scene
       - run: npm run test:reply
       - run: npm audit --audit-level=moderate

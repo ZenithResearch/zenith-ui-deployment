@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- Add a compact, source-scoped Cases directory and expandable read-only inspector — operators can inspect an unplanned Case independently of execution while access and dataset changes prevent cross-source hydration.
+
+
 ### Fixed
 - Keep Case reviews in an optional field with separate apply and cancel actions — cached receipt-only clients must continue to render the existing intake-review contract.
 

@@ -112,7 +112,8 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "6140bfc94ac448f28579059f26dd0ccff47ccda6d5be9382259a80e43de20919"
+      "sha256": "8c6c9a58a39cb9d1820ac21e374d99644719e49a6b8e87f9d34c084a38fd2e8f",
+      "previous_sha256": "6140bfc94ac448f28579059f26dd0ccff47ccda6d5be9382259a80e43de20919"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -157,9 +158,9 @@
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "8ca370f0e783d6e9396d3ff3c0fd3eb048726220191eb75bf8671a4c81f702f1",
+      "sha256": "e90ae73719a85566c31f34196bd608bfe40bd3d21328e0fbceac7a577443b9f9",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
-      "previous_sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86"
+      "previous_sha256": "8ca370f0e783d6e9396d3ff3c0fd3eb048726220191eb75bf8671a4c81f702f1"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
@@ -207,6 +208,21 @@
       "sha256": "a8f48cef525d2bac7c2eb182b84ae8fd45c62a3fe266ec5cb0e12572d7ce82f9",
       "previous_sha256": "859a1d3800a565623ce41c1434fbd43458017774e6653209b5f5bd9e4a0d5b54",
       "reviewed_from_commit": "0ea3feaea11218a4466759424f418ca37212d19f"
+    },
+    {
+      "path": "src/Cases/CasesTypes.ts",
+      "origin": "Source-scoped read-only Cases model and defensive presentation guards",
+      "sha256": "3de160320ae0528f7969db66071e360a12bbe25ccbb445a79fed463a54dc58bf"
+    },
+    {
+      "path": "src/Cases/CasesWorkbench.tsx",
+      "origin": "Compact controlled Cases directory and no-plan inspector",
+      "sha256": "7d01ea176a36241811e81dc0f0e0665e69f3b2d8aa1aa1109f1c1f0d87feaa57"
+    },
+    {
+      "path": "src/Cases/CasesWorkbench.css",
+      "origin": "Compact Cases inspection using existing Zenith presentation tokens",
+      "sha256": "e790e06824cebdf756c1893307deac361cc1fd0c5cc56e15bbe04ecda3b69f3c"
     }
   ]
 }

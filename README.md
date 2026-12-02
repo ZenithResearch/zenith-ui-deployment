@@ -88,3 +88,37 @@ welcome link retains its accessible name at compact widths. The Settings refresh
 control uses an SVG centered independently of font metrics and gallery padding.
 
 Request-to-Case controls expose qualification, acceptance and obligation as an explicit review. The Case panel shows a retained creation receipt; it is not an all-Case directory or a live execution monitor. Runtime and Frank are not prerequisites.
+
+
+### Cases inspection
+
+`CasesWorkbench` is a controlled, read-only Cases directory with inline
+Overview, Progress, Plan, Activity and Evidence inspection. Import `cases.css`
+alongside the existing Hub canvas styles. The host supplies `CasesModel`,
+`CasesView`, `onViewChange`, `onRefresh` and `onLoadMore`; optional `onOpenCase`
+receives the explicit source key and Case ID for a deep link. It never fetches,
+registers a source, acquires permission, scans an install or issues a lifecycle
+command. Source/state changes clear only selection through the host callback.
+
+The UI model is distinct from the Service wire contract. The host must validate
+owner output and decorate it with the exact workspace/source/store/dataset/viewer/
+authority scope **before** constructing the model. The source's registered
+`storeId`/`datasetEpoch` must match `scope`. Only a same-scope `fresh`, `checking`
+or admitted `stale` observation can contain data. `needs-access`, `forbidden`,
+`identity-mismatch`, `unavailable` and `unsupported` carry no page/detail. Ordinary
+network failure may retain bounded same-scope stale data; revocation or identity
+change must evict it at the host's cache boundary. Labels never establish identity.
+
+`isCasesModel` fails closed on malformed, mismatched or unsafe-link models. Its
+bounds are 100 sources, 100 Cases per page, 100 activity/evidence entries and
+bounded text. Counts describe the authorized page, not global totals. The state
+filter applies to loaded rows; the host may also fetch an owner-filtered page and
+must preserve the selected filter in its cursor scope. Loading, errors and absent
+activity/progress/evidence stay separate from a verified empty owner page.
+
+No-plan and legacy-text Cases display retained text and explicitly lack a graph;
+this component invents neither nodes nor completion percentages. An original
+creation receipt remains evidence rather than current lifecycle state. Recipient
+handoff is not human-specific: SOP-defined people and agents remain the owner's
+Entity-compatible responsibility; no dispatch or review authority is introduced
+by this presentation.

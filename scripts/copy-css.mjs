@@ -21,3 +21,5 @@ await copyFile('src/Requests/RequestCard.css','dist/Requests/RequestCard.css');
 await copyFile('src/YourHub/SetupDependencies.css','dist/YourHub/SetupDependencies.css');
 
 await copyFile('src/Help/HubUserManual.css','dist/Help/HubUserManual.css');
+
+await copyFile('src/Cases/CasesWorkbench.css','dist/Cases/CasesWorkbench.css');
