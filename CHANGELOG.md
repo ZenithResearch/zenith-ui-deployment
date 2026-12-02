@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Fixed
+- Keep Case reviews in an optional field with separate apply and cancel actions — cached receipt-only clients must continue to render the existing intake-review contract.
+
+### Fixed
+- Show uncertain Case conversion in the request list — an older intake-state observation must not conceal a later interrupted lifecycle decision.
+
+### Fixed
+- Hide conversion on unbound legacy receipts and reject incomplete Case metadata — old saved views must not imply a usable Case action or a stored Case revision.
+
+### Added
+- Add reviewed Request-to-Case controls and immutable creation receipt display — operators need to establish a Case without a company SOP, Runtime or Frank, while uncertain outcomes retain their original intent.
+
 ### Changed
 - Keep grouped configuration checks compact while retaining detailed observations in evidence — model, account and room facts must stay inspectable without expanding the primary panel.
 - Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
