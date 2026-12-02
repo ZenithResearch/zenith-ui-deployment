@@ -190,7 +190,9 @@
     {
       "path": "src/Requests/RequestsTypes.ts",
       "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
-      "sha256": "8f0c642835483ce657a3a6008fe5e491d51c943eaa01d021acb15144cfc02e40"
+      "sha256": "709ca3050808dc6d8b6e5a60d2d1f4375c97ab1f31faacb4a9e499c06ba1237c",
+      "previous_sha256": "8f0c642835483ce657a3a6008fe5e491d51c943eaa01d021acb15144cfc02e40",
+      "reviewed_from_commit": "0ea3feaea11218a4466759424f418ca37212d19f"
     },
     {
       "path": "src/Requests/RequestsSetup.tsx",
@@ -200,7 +202,9 @@
     {
       "path": "src/Requests/RequestCaseAction.tsx",
       "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
-      "sha256": "859a1d3800a565623ce41c1434fbd43458017774e6653209b5f5bd9e4a0d5b54"
+      "sha256": "a8f48cef525d2bac7c2eb182b84ae8fd45c62a3fe266ec5cb0e12572d7ce82f9",
+      "previous_sha256": "859a1d3800a565623ce41c1434fbd43458017774e6653209b5f5bd9e4a0d5b54",
+      "reviewed_from_commit": "0ea3feaea11218a4466759424f418ca37212d19f"
     }
   ]
 }

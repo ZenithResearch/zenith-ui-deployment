@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Hide conversion on unbound legacy receipts and reject incomplete Case metadata — old saved views must not imply a usable Case action or a stored Case revision.
+
 ### Added
 - Add reviewed Request-to-Case controls and immutable creation receipt display — operators need to establish a Case without a company SOP, Runtime or Frank, while uncertain outcomes retain their original intent.
 
