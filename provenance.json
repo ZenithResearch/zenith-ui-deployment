@@ -112,8 +112,8 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "8c6c9a58a39cb9d1820ac21e374d99644719e49a6b8e87f9d34c084a38fd2e8f",
-      "previous_sha256": "6140bfc94ac448f28579059f26dd0ccff47ccda6d5be9382259a80e43de20919"
+      "sha256": "9066499211e6a56445f7b7f31f382d58ff93190165a98e0255cd123f65c3be27",
+      "previous_sha256": "8c6c9a58a39cb9d1820ac21e374d99644719e49a6b8e87f9d34c084a38fd2e8f"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -223,6 +223,21 @@
       "path": "src/Cases/CasesWorkbench.css",
       "origin": "Compact Cases inspection using existing Zenith presentation tokens",
       "sha256": "e790e06824cebdf756c1893307deac361cc1fd0c5cc56e15bbe04ecda3b69f3c"
+    },
+    {
+      "path": "src/Cases/CaseGraphTypes.ts",
+      "origin": "Pure declared Case graph, exact reference and independent observation contracts",
+      "sha256": "8c8aecd0f16175943ae8a241a025e4b27d4aadc35f8c605e7836513ffd4d1c12"
+    },
+    {
+      "path": "src/Cases/CaseGraphInspector.tsx",
+      "origin": "Read-only declared handling and Runtime graph with accessible paged node inspection",
+      "sha256": "de06402e143d60392908151a4cfd5bfc8cfaa3624cb5bfd94ecc17d01416ebd2"
+    },
+    {
+      "path": "src/Cases/CaseGraphInspector.css",
+      "origin": "Compact declared graph and inspector styles using Zenith tokens",
+      "sha256": "a89098bd00f6855fee1b6054d8c0d54bb8ccbe45b271da673b6bd6d4db3cb5d0"
     }
   ]
 }

@@ -122,3 +122,50 @@ creation receipt remains evidence rather than current lifecycle state. Recipient
 handoff is not human-specific: SOP-defined people and agents remain the owner's
 Entity-compatible responsibility; no dispatch or review authority is introduced
 by this presentation.
+
+
+### Declared Case graphs
+
+`CaseGraphInspector` provides separate **Case plan** and **Runtime execution**
+modes. It accepts declared graphs only. Text-only/no-plan content never becomes
+a guessed sequence. Its SVG is paired with a paged keyboard-operable node and
+dependency list; selecting a node reveals full supplied instructions, SOP/knowledge
+base/route references, Entity responsibility and distinct observation evidence.
+`depends_on` points from the dependent node to its prerequisite; reference links
+may be cyclic, but dependency cycles and unresolved node IDs fail validation.
+
+The host supplies a validated `CaseGraphModel` and controlled `mode`,
+`selectedNodeId`, `nodePage` with their view callbacks. The selected `caseId`,
+immutable `casePlanId` and six-field `expectedScope` must match the model before
+any private graph or retained text renders. `onLoadMore(mode, cursor)` is a read
+continuation, not an execution or permission action. Import `case-graph.css`.
+
+Exact evidence references retain owner store/epoch, object ID/revision, byte hash,
+schema pin (or explicit not-applicable null) and applicable definition pins. The
+UI guards validate shape and binding consistency; they do **not** authenticate
+these references or prove that a hash denotes an authorized semantic projection.
+The owner/Hub adapter must validate complete retained bytes, definitions, CasePlan,
+process/run/step pins, mapping and actor evidence before materializing this model.
+There is no URL/schema resolver or network access in the component.
+
+Mechanical execution, dispatch, delivery, recipient response and review decisions
+are separate fields. An accepted/rejected review requires exact decision evidence,
+a reviewing `zn:Entity`, `zn:Person` or `zn:Agent`, and an observation time. Runtime
+success cannot create review acceptance. A handling-node execution overlay needs
+an explicitly admitted matching mapping reference. None of these observations
+implies Case closure or requester delivery. Local subagents are transport adapters,
+not special handling-node kinds; SOP-owned routes may resolve to Matrix recipients.
+
+One bounded graph page permits at most 500 nodes and 2,000 edges. Coverage declares
+complete totals or an explicit limited page with its continuation. The accessible
+list displays 25 supplied nodes at a time; no oversized graph is silently truncated
+as complete. The host validates the complete graph before page slicing, preserves
+exact pins across continuations and cancels stale reads when scope/plan changes.
+Denied graph observations contain no text, graph, pin or evidence reference;
+invalid/unsupported graph observations may retain separately admitted readable text.
+
+Tests exercise the 500-node/2,000-edge bound, dependency cycles versus reference
+cycles, no-plan/text-only behavior, scope/plan replacement, exact evidence shape,
+Entity-compatible reviewers and mechanical-success-as-review negatives. JSX unit
+tests verify view callbacks and equivalent node lists; browser layout and actual
+keyboard focus must also be checked in the consuming app.

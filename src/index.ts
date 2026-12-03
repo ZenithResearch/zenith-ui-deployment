@@ -97,3 +97,7 @@ export type {ConfigurationApp,ConfigurationEntry,ConfigurationCheck,Configuratio
 export {CasesWorkbench} from "./Cases/CasesWorkbench.tsx";
 export type {CasesWorkbenchProps} from "./Cases/CasesWorkbench.tsx";
 export * from "./Cases/CasesTypes.ts";
+
+export {CaseGraphInspector} from "./Cases/CaseGraphInspector.tsx";
+export type {CaseGraphInspectorProps} from "./Cases/CaseGraphInspector.tsx";
+export * from "./Cases/CaseGraphTypes.ts";

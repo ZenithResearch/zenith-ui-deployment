@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Add declared handling-plan and Runtime graph inspection with exact reference metadata and paged accessible nodes — operators need complete retained content and independent execution, delivery and review evidence without inferring a workflow or granting authority.
+
+
+### Added
 - Add a compact, source-scoped Cases directory and expandable read-only inspector — operators can inspect an unplanned Case independently of execution while access and dataset changes prevent cross-source hydration.
 
 
