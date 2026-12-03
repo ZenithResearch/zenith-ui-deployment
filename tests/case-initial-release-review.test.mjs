@@ -1,0 +1,119 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
+import * as graph from '../dist/Cases/CaseGraphTypes.js';
+import * as content from '../dist/Cases/CasePlanContentTypes.js';
+
+const owner=JSON.parse(readFileSync(new URL('./fixtures/case-initial-release.fixture.json',import.meta.url),'utf8'));
+const jsx=(type,props,key)=>({type,props:props||{},key});
+const source=readFileSync(new URL('../src/Cases/CaseInitialReleaseReview.tsx',import.meta.url),'utf8');
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
+const exported={};
+vm.runInNewContext(compiled,{exports:exported,require(name){
+  if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:Symbol.for('fragment')};
+  if(name.endsWith('CaseGraphTypes.ts'))return graph;
+  if(name.endsWith('CasePlanContentTypes.ts'))return content;
+  if(name.endsWith('CasePlanContent.tsx'))return {CasePlanDocument:props=>jsx('proposal-document',props)};
+  if(name.endsWith('.css'))return {};
+  throw Error('Unexpected dependency '+name);
+}});
+
+function reference(ref){
+  return {
+    storeId:ref.store_id,datasetEpoch:ref.dataset_epoch,objectId:ref.object_id,objectRevision:ref.object_revision,sha256:ref.sha256,
+    schema:{id:ref.schema_id,sha256:ref.schema_sha256},definitionSetDigest:ref.definition_set_digest,
+    definitions:[{id:ref.context_id,sha256:ref.context_sha256},{id:ref.profile_id,sha256:ref.profile_sha256}],
+  };
+}
+
+const scope={workspaceId:'test-workspace',sourceKey:'intake',storeId:owner.proposalRef.store_id,datasetEpoch:owner.proposalRef.dataset_epoch,viewerId:'operator',authorityEpoch:'current'};
+const current={caseVersion:owner.proposalContent.case_ref.canonical_version,requestId:owner.proposalContent.request_ref.canonical_id,requestVersion:owner.proposalContent.request_ref.canonical_version,selectedPlanId:null};
+const model=()=>({scope:{...scope},caseId:owner.caseId,proposal:{reference:reference(owner.proposalRef),content:structuredClone(owner.proposalContent)},action:{state:'reviewable',policyRef:reference(owner.policyRef),reviewRefs:owner.reviewRefs.map(reference)}});
+function flatten(node){
+  if(node==null||typeof node==='boolean')return [];
+  if(Array.isArray(node))return node.flatMap(flatten);
+  if(typeof node!=='object')return [node];
+  if(typeof node.type==='function')return flatten(node.type(node.props));
+  return [node,...flatten(node.props.children)];
+}
+function render(overrides={}){
+  const calls=[];
+  const props={model:model(),expectedScope:{...scope},caseId:owner.caseId,current:{...current},
+    onReviewRelease:intent=>calls.push(['release',intent]),onReviewDecline:intent=>calls.push(['decline',intent]),onRecoverResult:intent=>calls.push(['recover',intent]),...overrides};
+  const nodes=flatten(exported.CaseInitialReleaseReview(props)),buttons=nodes.filter(node=>node.type==='button');
+  return {buttons,calls,nodes,props,text:nodes.filter(node=>typeof node==='string'||typeof node==='number').join(' ')};
+}
+const plain=value=>JSON.parse(JSON.stringify(value));
+
+test('retained proposer content and exact snapshots render without invoking an intent',()=>{
+  const view=render(),document=view.nodes.find(node=>node.type==='proposal-document');
+  assert.equal(document.props.content,view.props.model.proposal.content);
+  assert.deepEqual(document.props.content,owner.proposalContent);
+  assert.ok(view.text.includes(owner.proposalRef.object_id));
+  assert.ok(view.text.includes(owner.proposalRef.sha256));
+  assert.ok(view.text.includes(owner.policyRef.sha256));
+  assert.ok(view.text.includes('Case snapshot'));
+  assert.ok(view.text.includes('Request snapshot'));
+  assert.ok(view.nodes.some(node=>node.type==='section'&&node.props['aria-label']==='Initial release review'));
+  assert.deepEqual(view.calls,[]);
+});
+
+test('release and supported decline emit the same reviewed proposal identity only after a click',()=>{
+  const view=render(),[release,decline]=view.buttons;
+  assert.equal(release.props.children,'Review initial release');
+  assert.equal(decline.props.children,'Review decline');
+  assert.equal(release.props.type,'button');
+  release.props.onClick();
+  decline.props.onClick();
+  const expected={scope,caseId:owner.caseId,proposalRef:reference(owner.proposalRef),caseVersion:current.caseVersion,requestId:current.requestId,requestVersion:current.requestVersion,policyRef:reference(owner.policyRef),reviewRefs:[]};
+  assert.deepEqual(plain(view.calls),[['release',expected],['decline',expected]]);
+  assert.deepEqual(render({onReviewDecline:undefined}).buttons.map(button=>button.props.children),['Review initial release']);
+  const busy=render({busy:true});
+  for(const button of busy.buttons){assert.ok(button.props.disabled);button.props.onClick();}
+  assert.deepEqual(busy.calls,[]);
+});
+
+test('read-only, stale snapshots, selected plans and foreign policy never offer release or decline',()=>{
+  const inspectOnly=model();inspectOnly.action={state:'inspect-only'};
+  assert.deepEqual(render({model:inspectOnly}).buttons,[]);
+  assert.deepEqual(render({current:null}).buttons,[]);
+  for(const changed of [{caseVersion:2},{requestId:'other-request'},{requestVersion:8},{selectedPlanId:'approved-plan'}]){
+    const outcome=render({current:{...current,...changed}});
+    assert.deepEqual(outcome.buttons,[]);
+    assert.ok(outcome.text.includes('Initial release review is unavailable'));
+  }
+  const mismatched=model();mismatched.action.policyRef.storeId='foreign-store';
+  const outcome=render({model:mismatched});
+  assert.deepEqual(outcome.buttons,[]);
+  assert.ok(outcome.text.includes(owner.proposalRef.sha256));
+  assert.equal(outcome.text.includes(owner.policyRef.sha256),false);
+});
+
+test('a mismatched Case, source, viewer or authority hides the proposal and its controls',()=>{
+  const foreignContent=model();foreignContent.proposal.content.case_ref.canonical_id='other-case';
+  const foreignReference=model();foreignReference.proposal.reference.storeId='other-store';
+  for(const props of [{caseId:'other-case'}, {expectedScope:{...scope,sourceKey:'other-inbox'}}, {expectedScope:{...scope,viewerId:'other-viewer'}}, {expectedScope:{...scope,authorityEpoch:'new'}}, {model:foreignContent}, {model:foreignReference}]){
+    const view=render(props);
+    assert.ok(view.text.includes('Proposal evidence is unavailable'));
+    assert.equal(view.nodes.some(node=>node.type==='proposal-document'),false);
+    assert.equal(view.text.includes(owner.proposalRef.sha256),false);
+    assert.deepEqual(view.buttons,[]);
+    assert.deepEqual(view.calls,[]);
+  }
+});
+
+test('an unknown outcome exposes only the original recovery correlation even after versions advance',()=>{
+  const unknown=model();unknown.action={state:'outcome-unknown',original:{...owner.original}};
+  const view=render({model:unknown,current:{...current,caseVersion:2,selectedPlanId:'possibly-committed'}});
+  assert.deepEqual(view.calls,[]);
+  assert.ok(view.text.includes('The original release outcome is unknown.'));
+  assert.ok(view.text.includes(owner.original.requestId));
+  assert.ok(view.text.includes(owner.original.commandDigest));
+  assert.deepEqual(view.buttons.map(button=>button.props.children),['Recover original release result']);
+  view.buttons[0].props.onClick();
+  assert.deepEqual(plain(view.calls),[['recover',{scope,caseId:owner.caseId,proposalRef:reference(owner.proposalRef),original:owner.original}]]);
+  unknown.action.original.commandDigest='unverified';
+  assert.deepEqual(render({model:unknown}).buttons,[]);
+});

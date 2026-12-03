@@ -31,7 +31,8 @@
     "./requests.css": "./dist/Requests/RequestsWorkbench.css",
     "./cases.css": "./dist/Cases/CasesWorkbench.css",
     "./case-graph.css": "./dist/Cases/CaseGraphInspector.css",
-    "./case-content.css": "./dist/Cases/CasePlanContent.css"
+    "./case-content.css": "./dist/Cases/CasePlanContent.css",
+    "./case-release.css": "./dist/Cases/CaseInitialReleaseReview.css"
   },
   "sideEffects": [
     "**/*.css"
@@ -44,7 +45,7 @@
     "test:reply": "node --test tests/reply-timing.test.mjs",
     "test:matrix-chat": "node --test tests/matrix-spaces.test.mjs",
     "test:requests": "node --test tests/request-presentation.test.mjs tests/hub-manual.test.mjs tests/case-model.test.mjs",
-    "test:cases": "node --test tests/cases-inspection.test.mjs tests/cases-render.test.mjs tests/case-graph.test.mjs tests/case-graph-render.test.mjs tests/case-plan-content.test.mjs"
+    "test:cases": "node --test tests/cases-inspection.test.mjs tests/cases-render.test.mjs tests/case-graph.test.mjs tests/case-graph-render.test.mjs tests/case-plan-content.test.mjs tests/case-initial-release-review.test.mjs"
   },
   "peerDependencies": {
     "react": "^19.2.4"

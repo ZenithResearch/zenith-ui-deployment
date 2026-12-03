@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Add a shared initial-release review for retained Case proposals — give operators the exact proposal and original-command evidence before requesting a reviewed decision or result recovery.
 - Add complete typed CasePlan content inspection with explicit chunk-read controls and paged compact sections — retained plan values and reference metadata must stay accessible without rendering partial reads or content from another Case, plan or authority scope.
 - Distinguish Service-retained executable evidence from live Runtime observations and allow exact map selection — saved graph ownership and current execution availability must not be conflated or replaced by a fabricated Artifact reference.
 - Add host-controlled Case sections, activity continuation and complete selected-node content — graph summaries must retain access to full instructions, review requirements and exact references without mixing another scope.

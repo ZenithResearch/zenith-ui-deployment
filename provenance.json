@@ -112,9 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "2847801d020649ea7624116bddf7e3f711f749663402b6e04b702e26caa2c15b",
-      "previous_sha256": "9066499211e6a56445f7b7f31f382d58ff93190165a98e0255cd123f65c3be27",
-      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+      "sha256": "fc64c4789bf7bebd00aba7868ee899cf464257d9729cb07060f4cb9593363fb7",
+      "previous_sha256": "2847801d020649ea7624116bddf7e3f711f749663402b6e04b702e26caa2c15b",
+      "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -244,9 +244,10 @@
     },
     {
       "path": "src/Cases/CasePlanContent.tsx",
-      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
-      "sha256": "9617f32be8919342d9a0e2bf733e77e45fa659edfadd6d1a1ff7a528c8710414",
-      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+      "origin": "Scope-bound retained CasePlan content and shared typed proposal disclosure",
+      "sha256": "afd824448de1ba6afab1aeb6dfeef5cda65636f9a4dea3118a1aa1a4179bcf7e",
+      "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088",
+      "previous_sha256": "9617f32be8919342d9a0e2bf733e77e45fa659edfadd6d1a1ff7a528c8710414"
     },
     {
       "path": "src/Cases/CasePlanContentTypes.ts",
@@ -259,6 +260,16 @@
       "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
       "sha256": "c81b4395ff8dae01a455b593cb767bd880a9220d1a821f3531a91128fc813c42",
       "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CaseInitialReleaseReview.tsx",
+      "origin": "Controlled proposal inspection and initial release or original-result review intents",
+      "sha256": "cd18d5cc3a8caf0043ac1809c6b2c5ec63b27a3f088a7f83e9c6812a0a0afa05"
+    },
+    {
+      "path": "src/Cases/CaseInitialReleaseReview.css",
+      "origin": "Case proposal review styles using the existing Zenith presentation tokens",
+      "sha256": "5a02605721ae275994f5bf4319ba2cce8e764a8723bf12ebfd4cf4b8e0a4106a"
     }
   ]
 }
