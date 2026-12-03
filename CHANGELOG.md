@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Show the reason, expiry and command digest of the prepared release review — keep preparing, applying and discarding explicit actions.
 - Add a paged generated-proposal chooser to Case plan inspection — open the exact retained proposal and identify current release candidates.
 - Add a shared initial-release review for retained Case proposals — give operators the exact proposal and original-command evidence before requesting a reviewed decision or result recovery.
 - Add complete typed CasePlan content inspection with explicit chunk-read controls and paged compact sections — retained plan values and reference metadata must stay accessible without rendering partial reads or content from another Case, plan or authority scope.

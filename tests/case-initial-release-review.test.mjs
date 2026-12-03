@@ -61,6 +61,21 @@ test('proposal chooser retains exact links and requests another page only on cli
   assert.equal(requests,1);
 });
 
+test('preparing a release and applying its sealed review require separate actions',()=>{
+  const calls=[],props={reason:'Approved scope',busy:false,onReasonChange:()=>{},
+    onPrepare:()=>calls.push('prepare'),onApply:()=>calls.push('apply'),onDecline:()=>calls.push('decline')};
+  const unprepared=flatten(exported.CaseReleaseConfirmation({...props,prepared:null}));
+  assert.deepEqual(unprepared.filter(node=>node.type==='button').map(node=>node.props.children),['Prepare review']);
+  assert.deepEqual(calls,[]);
+  unprepared.find(node=>node.type==='button').props.onClick();
+  const prepared=flatten(exported.CaseReleaseConfirmation({...props,prepared:{reviewId:'review-one',expiresAt:1900000000000,
+    original:owner.original,reason:props.reason}}));
+  assert.ok(prepared.includes(owner.original.commandDigest));
+  assert.deepEqual(calls,['prepare']);
+  prepared.find(node=>node.type==='button'&&node.props.children==='Apply initial release').props.onClick();
+  assert.deepEqual(calls,['prepare','apply']);
+});
+
 test('retained proposer content and exact snapshots render without invoking an intent',()=>{
   const view=render(),document=view.nodes.find(node=>node.type==='proposal-document');
   assert.equal(document.props.content,view.props.model.proposal.content);
