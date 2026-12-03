@@ -38,6 +38,18 @@ test('no-plan inspection has no fabricated progress, graph or execution action',
  assert.equal(nodes.some(n=>n.props?.role==='progressbar'),false);
  assert.equal(text.includes('0%'),false);assert.equal(nodes.some(n=>n.type==='button'&&/execute|approve|close Case/i.test(String(n.props.children))),false);
 });
+test('the proposal slot supplements Plan inspection and receives its admitted Case only',()=>{
+ const seen=[],renderPlanProposals=value=>{seen.push(value);return jsx('p',{children:'Retained proposals'});};
+ const view={sourceKey:source.key,selectedCaseId:row.id,stateFilter:'all',section:'plan'};
+ const plan=render({view,renderPlanProposals});
+ assert.ok(plan.text.includes('Retained proposals'));
+ assert.ok(plan.text.includes('No plan yet.'));
+ assert.equal(seen[0].detail.case.id,row.id);
+ assert.equal(seen[0].scope.sourceKey,source.key);
+ render({view:{...view,section:'overview'},renderPlanProposals});
+ render({view:{...view,sourceKey:'other'},renderPlanProposals});
+ assert.equal(seen.length,1);
+});
 test('source selection clears Case selection without fetching or granting in the component',()=>{
  const {nodes,calls}=render();const select=nodes.find(n=>n.type==='select');select.props.onChange({target:{value:'another-source'}});
  assert.equal(calls.length,1);assert.equal(calls[0].sourceKey,'another-source');assert.equal(calls[0].selectedCaseId,'');assert.equal(calls[0].section,'overview');

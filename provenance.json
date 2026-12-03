@@ -218,7 +218,7 @@
     {
       "path": "src/Cases/CasesWorkbench.tsx",
       "origin": "Compact controlled Cases directory and no-plan inspector",
-      "sha256": "ed67ca51f72a83f52e75b5887cdfb2e6086c58bd07e01ec205b5483803883732"
+      "sha256": "4b71d84992aecd0022e85be60fccec3a4a2ac5bbe254aae13fc4c7c9ee49f886"
     },
     {
       "path": "src/Cases/CasesWorkbench.css",
