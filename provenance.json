@@ -112,7 +112,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "dd13dca399fa942727cafd4c72fbc479d1f1eb50e121b7337b07e09ee89616ae",
+      "sha256": "6b1451d520a7aa8a43b25a4a6973c270bf644aaf40684fc4d58c9ca531bdb819",
       "previous_sha256": "2847801d020649ea7624116bddf7e3f711f749663402b6e04b702e26caa2c15b",
       "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088"
     },
@@ -270,6 +270,11 @@
       "path": "src/Cases/CaseInitialReleaseReview.css",
       "origin": "Case proposal review styles using the existing Zenith presentation tokens",
       "sha256": "5a02605721ae275994f5bf4319ba2cce8e764a8723bf12ebfd4cf4b8e0a4106a"
+    },
+    {
+      "path": "src/Cases/CaseReplacementReview.tsx",
+      "origin": "Controlled replacement policy and retained effect settlement presentation",
+      "sha256": "6e66649dbf56f24d5edfb1f10f5e9531ebdaee94b7b1b0489f776771cd7ce1c3"
     }
   ]
 }

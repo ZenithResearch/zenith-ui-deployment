@@ -76,6 +76,21 @@ test('preparing a release and applying its sealed review require separate action
   assert.deepEqual(calls,['prepare','apply']);
 });
 
+test('replacement inspection exposes unresolved effects without treating a cancelled run as settled',()=>{
+  const component=readFileSync(new URL('../src/Cases/CaseReplacementReview.tsx',import.meta.url),'utf8');
+  const replacement={};
+  vm.runInNewContext(ts.transpileModule(component,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,
+    {exports:replacement,require(name){if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:Symbol.for('fragment')};return name.endsWith('.css')?{}:graph;}});
+  const model={scope,caseId:owner.caseId,oldReleaseId:'old-release',oldPlanId:'old-plan',oldRunId:'old-run',dispositions:['cancel_then_replace'],
+    intent:{id:'replacement-one',state:'blocked_effects',disposition:'cancel_then_replace',uncertain:true,
+      retirement:null,settlement:{complete:true,settled:false,effects:1}}};
+  const nodes=flatten(replacement.CaseReplacementReview({model,scope,caseId:owner.caseId,selected:'cancel_then_replace',onSelect:()=>{},onReview:()=>{}}));
+  assert.ok(nodes.includes('Previous effects remain unresolved'));
+  assert.ok(nodes.includes('Pending verification'));
+  assert.equal(nodes.find(node=>node.type==='button').props.disabled,true);
+  assert.equal(replacement.CaseReplacementReview({model,scope,caseId:'foreign'}),null);
+});
+
 test('retained proposer content and exact snapshots render without invoking an intent',()=>{
   const view=render(),document=view.nodes.find(node=>node.type==='proposal-document');
   assert.equal(document.props.content,view.props.model.proposal.content);
