@@ -1,12 +1,13 @@
 "use client";
 import {useId} from "react";
 import type {CasesScope} from "./CasesTypes.ts";
-import {isCaseGraphModel, layoutDeclaredGraph, sameCasesScope} from "./CaseGraphTypes.ts";
-import type {CaseGraphEntity, CaseGraphEvidenceRef, CaseGraphMode, CaseGraphModel, CaseGraphNode} from "./CaseGraphTypes.ts";
+import {isCaseGraphModel, layoutDeclaredGraph, sameCasesScope, isCaseGraphNodeContent} from "./CaseGraphTypes.ts";
+import type {CaseGraphEntity, CaseGraphEvidenceRef, CaseGraphMode, CaseGraphModel, CaseGraphNode, CaseGraphNodeContent} from "./CaseGraphTypes.ts";
 import "./CaseGraphInspector.css";
 
 export type CaseGraphInspectorProps = {
   model: CaseGraphModel | null; expectedScope: CasesScope | null; caseId: string; casePlanId: string | null; busy?: boolean;
+  nodeContent?: CaseGraphNodeContent | null;
   mode: CaseGraphMode; selectedNodeId: string; nodePage: number;
   onModeChange: (mode: CaseGraphMode) => void; onSelectNode: (nodeId: string) => void;
   onNodePageChange: (page: number) => void;
@@ -23,13 +24,13 @@ function Reference({value, label = "Exact evidence reference"}: {value: CaseGrap
   return <details className="zn-casegraph__reference"><summary>{label}</summary><dl>
     <dt>Object</dt><dd>{value.objectId} · revision {value.objectRevision}</dd><dt>Store</dt><dd>{value.storeId} · {value.datasetEpoch}</dd>
     <dt>SHA-256</dt><dd>{value.sha256}</dd><dt>Schema pin</dt><dd>{value.schema ? value.schema.id + " · " + value.schema.sha256 : "Not applicable in the admitted owner reference"}</dd>
-    <dt>Definition pins</dt><dd>{value.definitions.length ? <ul>{value.definitions.map(d => <li key={d.id}>{d.id} · {d.sha256}</li>)}</ul> : "None applicable in the admitted owner reference"}</dd>
+    {value.definitionSetDigest && <><dt>Definition set digest</dt><dd>{value.definitionSetDigest}</dd></>}<dt>Definition pins</dt><dd>{value.definitions.length ? <ul>{value.definitions.map(d => <li key={d.id}>{d.id} · {d.sha256}</li>)}</ul> : "None applicable in the admitted owner reference"}</dd>
   </dl></details>;
 }
-function NodeInspection({node}: {node: CaseGraphNode}) {
+function NodeInspection({node, content}: {node: CaseGraphNode; content?: CaseGraphNodeContent}) {
   return <article className="zn-casegraph__inspector" aria-label={"Node " + node.id + " details"}><h4>{node.label}</h4>
     <p className="zn-casegraph__muted">{kindLabels[node.kind]} · {node.id}</p>
-    {node.instructions && <p className="zn-casegraph__text">{node.instructions}</p>}
+    {(content?.instructions || node.instructions) && <p className="zn-casegraph__text">{content?.instructions || node.instructions}</p>}
     <dl><dt>Execution</dt><dd>{node.execution ? word(node.execution.state) + " · " + node.execution.freshness : "Not observed"}{node.execution?.observedAt && <> · <At at={node.execution.observedAt}/></>}</dd>
       <dt>Dispatch</dt><dd>{node.dispatch ? word(node.dispatch.state) : "Not observed"}{node.dispatch?.observedAt && <> · <At at={node.dispatch.observedAt}/></>}</dd>
       <dt>Delivery</dt><dd>{node.delivery ? word(node.delivery.state) : "Not observed"}{node.delivery?.observedAt && <> · <At at={node.delivery.observedAt}/></>}</dd>
@@ -48,7 +49,9 @@ function NodeInspection({node}: {node: CaseGraphNode}) {
       {node.responsibility.knowledgeBaseRef && <><dt>Knowledge base</dt><dd>{node.responsibility.knowledgeBaseRef}</dd></>}
       {node.responsibility.routeRef && <><dt>Route reference</dt><dd>{node.responsibility.routeRef}</dd></>}
     </dl><p className="zn-casegraph__muted">The SOP resolves the recipient and transport. This view sends no message and grants no authority.</p></>}
-    {node.evidenceRequirements?.length ? <><h5>Required evidence</h5><ul>{node.evidenceRequirements.map((e,i) => <li key={i}>{e}</li>)}</ul></> : null}
+    {(content?.evidenceRequirements || node.evidenceRequirements)?.length ? <><h5>Required evidence</h5><ul>{(content?.evidenceRequirements || node.evidenceRequirements)!.map((e,i) => <li key={i}>{e}</li>)}</ul></> : null}
+    {content?.contentReferences.map((ref,i) => <Reference key={i} value={ref} label="Retained node content reference"/>)}
+    {content?.reviewRequirements.map(r => <section key={r.id}><h5>{r.description}</h5><dl><dt>Review requirement</dt><dd>{r.id}</dd><dt>Allowed Entities</dt><dd>{r.reviewerEntities.map(e => <div key={e.iri}><Entity value={e}/></div>)}</dd><dt>Evidence schema</dt><dd>{r.evidenceSchema.id} · {r.evidenceSchema.sha256}</dd><dt>Maximum evidence age</dt><dd>{r.maxAgeSeconds} seconds</dd><dt>Applies to nodes</dt><dd>{r.nodeIds.join(', ')}</dd></dl>{r.sourceReference && <Reference value={r.sourceReference} label="Review role source"/>}</section>)}
     {node.execution?.evidence && <Reference value={node.execution.evidence} label="Execution evidence"/>}
     {node.dispatch?.evidence && <Reference value={node.dispatch.evidence} label="Dispatch evidence"/>}
     {node.delivery?.evidence && <Reference value={node.delivery.evidence} label="Delivery evidence"/>}
@@ -68,6 +71,7 @@ export function CaseGraphInspector(p: CaseGraphInspectorProps) {
   const page = Number.isSafeInteger(p.nodePage) ? Math.min(Math.max(0, p.nodePage), totalPages - 1) : 0;
   const nodes = graph?.nodes.slice(page * 25, (page + 1) * 25) || [];
   const selected = graph?.nodes.find(n => n.id === p.selectedNodeId);
+  const content = model && selected && isCaseGraphNodeContent(p.nodeContent) && sameCasesScope(p.nodeContent.scope,model.scope) && p.nodeContent.caseId===model.caseId && p.nodeContent.casePlanId===model.casePlanId && p.nodeContent.nodeId===selected.id ? p.nodeContent : undefined;
   return <section className="zn-casegraph" aria-label="Case plan and execution inspection" aria-busy={Boolean(p.busy)}>
     <div className="zn-casegraph__modes" aria-label="Graph mode">{(["handling", "execution"] as const).map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => p.onModeChange(value)}>{labels[value]}</button>)}</div>
     {!model ? <p role={p.model === null ? "status" : "alert"}>{p.model === null ? "Graph observation has not been read." : "Graph observation does not match this Case and its current source scope, or could not be validated."}</p> : observation && <>
@@ -99,7 +103,7 @@ export function CaseGraphInspector(p: CaseGraphInspectorProps) {
         </li>)}</ul> : <p>No declared nodes in this page.</p>}
         {totalPages > 1 && <div className="zn-casegraph__pager"><button type="button" disabled={page === 0} onClick={() => p.onNodePageChange(page - 1)}>Previous nodes</button><button type="button" disabled={page >= totalPages - 1} onClick={() => p.onNodePageChange(page + 1)}>Next nodes</button></div>}
         {!graph.coverage.complete && <div className="zn-casegraph__continuation"><p>More declared nodes or edges remain outside this bounded graph page.</p>{p.onLoadMore && graph.coverage.nextCursor ? <button type="button" disabled={p.busy} onClick={() => p.onLoadMore?.(mode, graph.coverage.nextCursor!)}>Load next graph page</button> : <p>{graph.coverage.nextCursor ? "No reader continuation is connected to this view." : "End of graph pages. This page contains only part of the complete retained graph."}</p>}</div>}
-        <div id={prefix + "-inspector"}>{selected ? <NodeInspection node={selected}/> : <p className="zn-casegraph__muted">Select a declared node to inspect instructions, responsibility and separate observations.</p>}</div>
+        <div id={prefix + "-inspector"}>{selected ? <NodeInspection node={selected} content={content}/> : <p className="zn-casegraph__muted">Select a declared node to inspect instructions, responsibility and separate observations.</p>}</div>
       </>}
       {observation.reference && <Reference value={observation.reference} label="Retained graph/content reference"/>}
       {model.mapping.state === "matching" && model.mapping.reference && <Reference value={model.mapping.reference} label="Exact execution mapping reference"/>}

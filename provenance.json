@@ -217,7 +217,7 @@
     {
       "path": "src/Cases/CasesWorkbench.tsx",
       "origin": "Compact controlled Cases directory and no-plan inspector",
-      "sha256": "7d01ea176a36241811e81dc0f0e0665e69f3b2d8aa1aa1109f1c1f0d87feaa57"
+      "sha256": "ed67ca51f72a83f52e75b5887cdfb2e6086c58bd07e01ec205b5483803883732"
     },
     {
       "path": "src/Cases/CasesWorkbench.css",
@@ -227,12 +227,12 @@
     {
       "path": "src/Cases/CaseGraphTypes.ts",
       "origin": "Pure declared Case graph, exact reference and independent observation contracts",
-      "sha256": "8c8aecd0f16175943ae8a241a025e4b27d4aadc35f8c605e7836513ffd4d1c12"
+      "sha256": "7ca3b4031be16b5fc66504383d6ec59f07ae020dc40fd610627fc84522ac6256"
     },
     {
       "path": "src/Cases/CaseGraphInspector.tsx",
       "origin": "Read-only declared handling and Runtime graph with accessible paged node inspection",
-      "sha256": "de06402e143d60392908151a4cfd5bfc8cfaa3624cb5bfd94ecc17d01416ebd2"
+      "sha256": "a8be661a15860803d835b51e9ee7fefa9182db183af45bfabf6ee936d35adfb8"
     },
     {
       "path": "src/Cases/CaseGraphInspector.css",

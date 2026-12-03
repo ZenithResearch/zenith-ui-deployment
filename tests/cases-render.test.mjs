@@ -62,3 +62,9 @@ test('activity cursor copy is direction-neutral and locale timestamps allow hydr
  assert.ok(text.includes('More activity remains outside this page.'));assert.equal(text.includes('Earlier activity'),false);
  const times=nodes.filter(n=>n.type==='time');assert.ok(times.length>0);assert.ok(times.every(n=>n.props.suppressHydrationWarning===true&&typeof n.props.dateTime==='string'));
 });
+
+test('host section slot receives only admitted detail and activity continuation stays an explicit callback',()=>{
+ const seen=[];const slot=render({renderSection:v=>{seen.push(v);return jsx('p',{children:'Connected graph'});}});assert.ok(slot.text.includes('Connected graph'));assert.equal(seen.length,1);assert.equal(seen[0].detail.case.id,row.id);assert.equal(seen[0].scope.sourceKey,source.key);
+ render({view:{sourceKey:'other',selectedCaseId:row.id,stateFilter:'all',section:'plan'},renderSection:v=>seen.push(v)});assert.equal(seen.length,1);
+ const model=fixture();model.detail.activity={state:'available',entries:[],nextCursor:'next'};let count=0;const out=render({model,view:{sourceKey:source.key,selectedCaseId:row.id,stateFilter:'all',section:'activity'},onLoadMoreActivity:()=>count++});out.nodes.find(n=>n.type==='button'&&n.props.children==='Load next activity page').props.onClick();assert.equal(count,1);
+});

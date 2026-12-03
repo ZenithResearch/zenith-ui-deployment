@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Add host-controlled Case sections, activity continuation and complete selected-node content — graph summaries must retain access to full instructions, review requirements and exact references without mixing another scope.
 - Add declared handling-plan and Runtime graph inspection with exact reference metadata and paged accessible nodes — operators need complete retained content and independent execution, delivery and review evidence without inferring a workflow or granting authority.
 
 

@@ -3,12 +3,14 @@ import {useId, type ReactNode} from "react";
 import {ResourceCanvas} from "../YourHub/YourHub.tsx";
 import {HubNavigationLink, type HubNavigate} from "../MainHub/HubNavigation.tsx";
 import {defaultCasesView, isCasesModel, isCasesView, safeCaseHref} from "./CasesTypes.ts";
-import type {CaseDetail, CaseRow, CaseSection, CasesModel, CasesSource, CasesView} from "./CasesTypes.ts";
+import type {CaseDetail, CaseRow, CaseSection, CasesModel, CasesScope, CasesSource, CasesView} from "./CasesTypes.ts";
 import "./CasesWorkbench.css";
 
 export type CasesWorkbenchProps = {
   model: CasesModel | null; view: CasesView; busy?: boolean; error?: string;
   onViewChange: (view: CasesView) => void; onRefresh: () => void; onLoadMore: () => void;
+  renderSection?: (value: {detail: CaseDetail; section: CaseSection; scope: CasesScope}) => ReactNode | undefined;
+  onLoadMoreActivity?: () => void;
   onOpenCase?: (sourceKey: string, caseId: string) => void; onNavigate?: HubNavigate;
 };
 const sourceLabels: Record<CasesSource["state"], string> = {
@@ -26,7 +28,7 @@ function DisplayLink({href, children, onNavigate}: {href: string; children: Reac
   const safe = safeCaseHref(href);
   return safe ? <HubNavigationLink href={safe} onNavigate={onNavigate} {...(safe.startsWith("/") ? {} : {target: "_blank", rel: "noreferrer"})}>{children}</HubNavigationLink> : null;
 }
-function CaseInspection({detail, section, onNavigate}: {detail: CaseDetail; section: CaseSection; onNavigate?: HubNavigate}) {
+function CaseInspection({detail, section, onNavigate, onLoadMoreActivity}: {detail: CaseDetail; section: CaseSection; onNavigate?: HubNavigate; onLoadMoreActivity?: () => void}) {
   const row = detail.case;
   if (section === "overview") return <>
     <h3>Obligation</h3><p className="zn-cases__text">{row.obligation}</p>
@@ -56,7 +58,7 @@ function CaseInspection({detail, section, onNavigate}: {detail: CaseDetail; sect
     {!detail.activity ? <p>Activity has not been read.</p> : detail.activity.state !== "available" ? <p>{detail.activity.state === "forbidden" ? "Activity access is denied." : "Activity is unavailable."}</p>
       : <>{detail.activity.entries.length ? <ol className="zn-cases__activity">{detail.activity.entries.map(entry => <li key={entry.id}><div><strong>{entry.operation}</strong> <ObservedTime at={entry.at}/></div>
         {entry.summary && <p>{entry.summary}</p>}{entry.actorLabel && <span className="zn-cases__muted">{entry.actorLabel}</span>}</li>)}</ol> : <p>No activity in this authorized page.</p>}
-        {detail.activity.nextCursor && <p className="zn-cases__muted">More activity remains outside this page.</p>}</>}</>;
+        {detail.activity.nextCursor && (onLoadMoreActivity ? <button type="button" className="zn-cases__more" onClick={onLoadMoreActivity}>Load next activity page</button> : <p className="zn-cases__muted">More activity remains outside this page.</p>)}</>}</>;
   return <><h3>Evidence</h3>{detail.evidence?.length ? <ul className="zn-cases__evidence">{detail.evidence.map(entry => <li key={entry.id}>
     {entry.href ? <DisplayLink href={entry.href} onNavigate={onNavigate}>{entry.label}</DisplayLink> : <strong>{entry.label}</strong>}
     <span>{entry.kind}{entry.status ? " · " + entry.status : ""}</span></li>)}</ul> : <p>No evidence entries have been supplied by this read.</p>}
@@ -75,9 +77,10 @@ export function CasesWorkbench(p: CasesWorkbenchProps) {
   const rows = page?.rows.filter(row => view.stateFilter === "all" || row.state === view.stateFilter) || [];
   const change = (next: Partial<CasesView>) => p.onViewChange({...view, ...next});
   function inspection(row: CaseRow, id: string) {
+    const custom = detail?.case.id === row.id && model?.scope ? p.renderSection?.({detail, section:view.section, scope:model.scope}) : undefined;
     return <section className="zn-cases__inspection" id={id} aria-label={"Case " + row.id + " details"}>
       <nav className="zn-cases__sections" aria-label="Case sections">{sections.map(s => <button key={s.id} type="button" aria-pressed={view.section === s.id} onClick={() => change({section: s.id})}>{s.label}</button>)}</nav>
-      {detail?.case.id === row.id ? <CaseInspection detail={detail} section={view.section} onNavigate={p.onNavigate}/> : <p role="status">{p.busy ? "Reading Case…" : "Case details have not been read. Refresh to check this Case."}</p>}
+      {detail?.case.id === row.id ? (custom === undefined ? <CaseInspection detail={detail} section={view.section} onNavigate={p.onNavigate} onLoadMoreActivity={p.onLoadMoreActivity}/> : custom) : <p role="status">{p.busy ? "Reading Case…" : "Case details have not been read. Refresh to check this Case."}</p>}
       {p.onOpenCase && <button className="zn-cases__permalink" type="button" onClick={() => p.onOpenCase?.(source!.key, row.id)}>Open Case view →</button>}
     </section>;
   }

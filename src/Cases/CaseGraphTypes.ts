@@ -5,7 +5,7 @@ export type CaseGraphEntity = {iri: string; type: "zn:Entity" | "zn:Person" | "z
 export type CaseGraphEvidenceRef = {
   storeId: string; datasetEpoch: string; objectId: string; objectRevision: number; sha256: string;
   schema: {id: string; sha256: string} | null;
-  definitions: {id: string; sha256: string}[];
+  definitions: {id: string; sha256: string}[]; definitionSetDigest?: string;
 };
 export type CaseGraphExecution = {
   state: "not-observed" | "pending" | "active" | "succeeded" | "failed" | "blocked" | "cancelled" | "unknown";
@@ -58,7 +58,7 @@ function definition(v: unknown): v is {id: string; sha256: string} { return obj(
 export function isCaseGraphEvidenceRef(v: unknown): v is CaseGraphEvidenceRef {
   return obj(v) && str(v.storeId) && str(v.datasetEpoch) && str(v.objectId, 2048) && Number.isSafeInteger(v.objectRevision) && Number(v.objectRevision) > 0
     && hash(v.sha256) && (v.schema === null || definition(v.schema)) && Array.isArray(v.definitions) && v.definitions.length <= 32
-    && v.definitions.every(definition) && new Set(v.definitions.map(d => d.id)).size === v.definitions.length;
+    && (v.definitionSetDigest === undefined || hash(v.definitionSetDigest)) && v.definitions.every(definition) && new Set(v.definitions.map(d => d.id)).size === v.definitions.length;
 }
 function event(v: unknown, positive: string): boolean {
   if (!obj(v) || !["not-observed", "pending", "failed", "unknown", positive].includes(String(v.state))
@@ -139,6 +139,23 @@ export function isCaseGraphModel(v: unknown): v is CaseGraphModel {
   if (v.handling.graph?.nodes.some(n => n.execution !== undefined) && v.mapping.state !== "matching") return false;
   return true;
 }
+
+/** Complete selected-node content, distinct from bounded graph summaries. */
+export type CaseGraphNodeContent = {
+ scope: CasesScope; caseId: string; casePlanId: string; nodeId: string;
+ instructions: string; evidenceRequirements: string[]; contentReferences: CaseGraphEvidenceRef[];
+ reviewRequirements: {id: string; description: string; reviewerEntities: CaseGraphEntity[]; evidenceSchema: {id: string; sha256: string}; maxAgeSeconds: number; nodeIds: string[]; sourceReference?: CaseGraphEvidenceRef}[];
+};
+export function isCaseGraphNodeContent(v: unknown): v is CaseGraphNodeContent {
+ return obj(v) && scope(v.scope) && str(v.caseId,256) && str(v.casePlanId,2048) && str(v.nodeId,256) && typeof v.instructions === 'string' && v.instructions.length <= 65536
+  && Array.isArray(v.evidenceRequirements) && v.evidenceRequirements.length <= 64 && v.evidenceRequirements.every(e => str(e,65536))
+  && Array.isArray(v.contentReferences) && v.contentReferences.length <= 64 && v.contentReferences.every(isCaseGraphEvidenceRef)
+  && Array.isArray(v.reviewRequirements) && v.reviewRequirements.length <= 64 && v.reviewRequirements.every(r => obj(r) && str(r.id,256) && str(r.description,65536)
+   && Array.isArray(r.reviewerEntities) && r.reviewerEntities.length <= 64 && r.reviewerEntities.every(entity) && definition(r.evidenceSchema)
+   && Number.isSafeInteger(r.maxAgeSeconds) && Number(r.maxAgeSeconds)>0 && Array.isArray(r.nodeIds) && r.nodeIds.length<=10000 && r.nodeIds.every(n=>str(n,256))
+   && (r.sourceReference === undefined || isCaseGraphEvidenceRef(r.sourceReference)));
+}
+
 /** Deterministic O(nodes + edges) placement of an already declared dependency graph. */
 export function layoutDeclaredGraph(graph: DeclaredCaseGraph): {positions: Map<string, {x: number; y: number}>; width: number; height: number} | null {
   if (!isDeclaredCaseGraph(graph)) return null;

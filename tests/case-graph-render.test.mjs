@@ -46,3 +46,11 @@ test('a declared self-reference is visible as a loop and as an accessible refere
  const value=model();value.handling.graph.edges.push({id:'self-reference',from:'prepare',to:'prepare',kind:'references'});value.handling.graph.coverage.totalEdges++;
  const {nodes,text}=render({model:value});assert.ok(nodes.some(n=>n.type==='path'&&n.key==='self-reference'&&n.props.d.includes('C')));assert.ok(text.includes('references'));
 });
+
+test('complete selected-node instructions and review requirements render without summary truncation and hide on scope change',()=>{
+ const instructions='Complete instructions. '+ 'x'.repeat(12000)+' End of full node';
+ const nodeContent={scope:{...scope},caseId:'case-one',casePlanId:'plan-one',nodeId:'review',instructions,evidenceRequirements:['Full evidence requirement'],contentReferences:[evidence('urn:full-content')],reviewRequirements:[{id:'quality-review',description:'Check the complete result',reviewerEntities:[{iri:'urn:person:reviewer',type:'zn:Person'},{iri:'urn:agent:reviewer',type:'zn:Agent'}],evidenceSchema:{id:'urn:review-schema',sha256:'a'.repeat(64)},maxAgeSeconds:3600,nodeIds:['review']}]};
+ let out=render({nodeContent});assert.ok(out.text.includes(instructions));assert.ok(out.text.includes('Full evidence requirement'));assert.ok(out.text.includes('urn:person:reviewer'));assert.ok(out.text.includes('urn:agent:reviewer'));assert.ok(out.text.includes('urn:full-content'));
+ out=render({nodeContent:{...nodeContent,scope:{...scope,authorityEpoch:'other'}}});assert.equal(out.text.includes('End of full node'),false);
+ out=render({nodeContent:{...nodeContent,casePlanId:'another-plan'}});assert.equal(out.text.includes('End of full node'),false);
+});
