@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Distinguish Service-retained executable evidence from live Runtime observations and allow exact map selection — saved graph ownership and current execution availability must not be conflated or replaced by a fabricated Artifact reference.
 - Add host-controlled Case sections, activity continuation and complete selected-node content — graph summaries must retain access to full instructions, review requirements and exact references without mixing another scope.
 - Add declared handling-plan and Runtime graph inspection with exact reference metadata and paged accessible nodes — operators need complete retained content and independent execution, delivery and review evidence without inferring a workflow or granting authority.
 

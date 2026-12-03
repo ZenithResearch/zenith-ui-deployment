@@ -54,3 +54,9 @@ test('complete selected-node instructions and review requirements render without
  out=render({nodeContent:{...nodeContent,scope:{...scope,authorityEpoch:'other'}}});assert.equal(out.text.includes('End of full node'),false);
  out=render({nodeContent:{...nodeContent,casePlanId:'another-plan'}});assert.equal(out.text.includes('End of full node'),false);
 });
+
+test('mapping selection and observation availability are controlled read-only UI',()=>{
+ let picked='',next='';const out=render({mappingOptions:[{id:'exact-map',label:'Exact retained map'}],selectedMappingId:'',onMappingChange:id=>picked=id,mappingNextCursor:'opaque-next',onLoadMoreMappings:c=>next=c,liveStatus:'Live Runtime unavailable; saved graph is retained.'});
+ out.nodes.find(n=>n.type==='select'&&n.props['aria-label']==='Execution mapping').props.onChange({target:{value:'exact-map'}});assert.equal(picked,'exact-map');
+ out.nodes.find(n=>n.type==='button'&&n.props.children==='Load next mapping page').props.onClick();assert.equal(next,'opaque-next');assert.ok(out.text.includes('Live Runtime unavailable'));
+});

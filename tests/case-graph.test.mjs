@@ -65,3 +65,14 @@ test('current scope keeps exact owner-admitted historical reference epochs uncha
  value.handling.reference.storeId='other-store';assert.equal(isCaseGraphModel(value),false);
  assert.equal(sameCasesScope(scope,{...scope,datasetEpoch:'restored'}),false);
 });
+
+test('Service-retained execution evidence and live Runtime observations preserve their distinct owners',()=>{
+ const value=model(),pin={runtimeStoreId:'runtime-store',datasetEpoch:'runtime-epoch',processId:'process',versionId:'version',compilationHash:digest};
+ const runtimeObservation={storeId:'runtime-store',datasetEpoch:'runtime-epoch',activationId:'runtime-activation',observedAt:'2030-01-01T00:00:00Z',sourceRevision:1,graphSha256:digest};
+ const runtimeGraph={nodes:[{id:'STEP:ONE',label:'Compiled step',kind:'runtime-step'}],edges:[],coverage:{complete:true,totalNodes:1,totalEdges:0,nextCursor:null}};
+ value.mapping={state:'matching',reference:evidence('urn:mapping')};value.execution={state:'available',reference:evidence('urn:saved-runtime-graph'),referenceRole:'retained-runtime-graph',runtimeObservation,runtimePin:pin,graph:runtimeGraph};assert.equal(isCaseGraphModel(value),true);
+ value.execution.reference.datasetEpoch='historical-service-epoch';assert.equal(isCaseGraphModel(value),true);
+ value.execution.reference.storeId='unrelated';assert.equal(isCaseGraphModel(value),false);
+ delete value.execution.reference;value.execution.referenceRole='runtime-graph-observation';value.mapping={state:'absent'};assert.equal(isCaseGraphModel(value),true);
+ value.execution.runtimeObservation.datasetEpoch='other';assert.equal(isCaseGraphModel(value),false);
+});

@@ -8,6 +8,9 @@ import "./CaseGraphInspector.css";
 export type CaseGraphInspectorProps = {
   model: CaseGraphModel | null; expectedScope: CasesScope | null; caseId: string; casePlanId: string | null; busy?: boolean;
   nodeContent?: CaseGraphNodeContent | null;
+  liveStatus?: string;
+  mappingOptions?: {id:string;label:string}[]; selectedMappingId?:string; onMappingChange?:(id:string)=>void;
+  mappingNextCursor?:string|null; onLoadMoreMappings?:(cursor:string)=>void;
   mode: CaseGraphMode; selectedNodeId: string; nodePage: number;
   onModeChange: (mode: CaseGraphMode) => void; onSelectNode: (nodeId: string) => void;
   onNodePageChange: (page: number) => void;
@@ -75,12 +78,16 @@ export function CaseGraphInspector(p: CaseGraphInspectorProps) {
   return <section className="zn-casegraph" aria-label="Case plan and execution inspection" aria-busy={Boolean(p.busy)}>
     <div className="zn-casegraph__modes" aria-label="Graph mode">{(["handling", "execution"] as const).map(value => <button key={value} type="button" aria-pressed={mode === value} onClick={() => p.onModeChange(value)}>{labels[value]}</button>)}</div>
     {!model ? <p role={p.model === null ? "status" : "alert"}>{p.model === null ? "Graph observation has not been read." : "Graph observation does not match this Case and its current source scope, or could not be validated."}</p> : observation && <>
+      {p.mappingOptions && p.onMappingChange && <label className="zn-casegraph__mapping">Execution mapping<select aria-label="Execution mapping" value={p.selectedMappingId || ""} onChange={e=>p.onMappingChange?.(e.target.value)}><option value="">Select an exact retained mapping</option>{p.mappingOptions.slice(0,100).map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label>}
+      {p.mappingNextCursor && p.onLoadMoreMappings && <button type="button" disabled={p.busy} onClick={()=>p.onLoadMoreMappings?.(p.mappingNextCursor!)}>Load next mapping page</button>}
+      {p.liveStatus && <p role="status" className="zn-casegraph__muted">{p.liveStatus}</p>}
       <header><h3>{labels[mode]}</h3><p className="zn-casegraph__muted">{mode === "handling" ? "Retained handling content and declared dependencies." : "Executable dependency subgraph. This does not represent the entire Case obligation."}</p></header>
       <p className="zn-casegraph__status" role="status">{stateLabels[observation.state]}{observation.message ? ": " + observation.message : ""}</p>
       {mode === "handling" && observation.state === "none" && <p>No plan yet. No steps or ordering have been inferred.</p>}
       {model.casePlanId && <p className="zn-casegraph__muted">Immutable plan version: {model.casePlanId}</p>}
       {model.mapping.state !== "matching" && <p className="zn-casegraph__muted">{model.mapping.message || "No validated execution mapping is available. Handling and Runtime observations remain separate."}</p>}
       {observation.retainedText && <details className="zn-casegraph__content" open={!graph}><summary>Retained {mode === "handling" ? "plan" : "execution"} content</summary><p className="zn-casegraph__text">{observation.retainedText}</p></details>}
+      {observation.runtimeObservation && <details className="zn-casegraph__reference"><summary>{observation.referenceRole === "retained-runtime-graph" ? "Retained Runtime graph observation" : "Runtime graph observation"}</summary><dl><dt>Runtime store</dt><dd>{observation.runtimeObservation.storeId} · {observation.runtimeObservation.datasetEpoch}</dd><dt>Observed activation</dt><dd>{observation.runtimeObservation.activationId}</dd><dt>Observed</dt><dd><At at={observation.runtimeObservation.observedAt}/></dd><dt>Source revision</dt><dd>{observation.runtimeObservation.sourceRevision}</dd><dt>Graph digest</dt><dd>{observation.runtimeObservation.graphSha256}</dd></dl></details>}
       {observation.runtimePin && <details className="zn-casegraph__reference"><summary>Exact Runtime pin</summary><dl>
         <dt>Runtime store</dt><dd>{observation.runtimePin.runtimeStoreId} · {observation.runtimePin.datasetEpoch}</dd><dt>Process</dt><dd>{observation.runtimePin.processId}</dd>
         <dt>Version</dt><dd>{observation.runtimePin.versionId}</dd><dt>Compilation</dt><dd>{observation.runtimePin.compilationHash}</dd><dt>Run</dt><dd>{observation.runtimePin.runId || "No run observation"}</dd>

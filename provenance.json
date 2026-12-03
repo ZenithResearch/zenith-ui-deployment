@@ -227,12 +227,12 @@
     {
       "path": "src/Cases/CaseGraphTypes.ts",
       "origin": "Pure declared Case graph, exact reference and independent observation contracts",
-      "sha256": "7ca3b4031be16b5fc66504383d6ec59f07ae020dc40fd610627fc84522ac6256"
+      "sha256": "e5d8e0c67d14fd0a54dc5caccf41f294ddfd90a6b9cdcf57e0967d045f71026f"
     },
     {
       "path": "src/Cases/CaseGraphInspector.tsx",
       "origin": "Read-only declared handling and Runtime graph with accessible paged node inspection",
-      "sha256": "a8be661a15860803d835b51e9ee7fefa9182db183af45bfabf6ee936d35adfb8"
+      "sha256": "c6ec5dd14362468a22f9857492d5a1913f071ca807bf0e33a7d08e6de798ede8"
     },
     {
       "path": "src/Cases/CaseGraphInspector.css",

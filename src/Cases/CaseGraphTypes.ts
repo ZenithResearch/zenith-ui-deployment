@@ -37,6 +37,8 @@ export type CaseGraphRuntimePin = {runtimeStoreId: string; datasetEpoch: string;
 export type CaseGraphObservation = {
   state: "none" | "text-only" | "available" | "limited" | "unavailable" | "forbidden" | "unsupported" | "invalid";
   message?: string; retainedText?: string; reference?: CaseGraphEvidenceRef; graph?: DeclaredCaseGraph; runtimePin?: CaseGraphRuntimePin;
+  referenceRole?: "retained-runtime-graph" | "runtime-graph-observation";
+  runtimeObservation?: {storeId:string;datasetEpoch:string;activationId:string;observedAt:string;sourceRevision:number;graphSha256:string};
 };
 export type CaseGraphModel = {
   scope: CasesScope; caseId: string; casePlanId: string | null;
@@ -112,11 +114,19 @@ function observation(v: unknown, mode: CaseGraphMode): v is CaseGraphObservation
   if (!obj(v) || !["none", "text-only", "available", "limited", "unavailable", "forbidden", "unsupported", "invalid"].includes(String(v.state))
     || !maybe(v.message, 4096) || !maybe(v.retainedText, 65536) || v.reference !== undefined && !isCaseGraphEvidenceRef(v.reference)
     || v.runtimePin !== undefined && !pin(v.runtimePin)) return false;
+  if (v.referenceRole !== undefined && !["retained-runtime-graph","runtime-graph-observation"].includes(String(v.referenceRole))) return false;
+  if (mode === "handling" && (v.referenceRole !== undefined || v.runtimeObservation !== undefined)) return false;
+  if (v.runtimeObservation !== undefined) {
+    const r=v.runtimeObservation;
+    if (!obj(r) || !["storeId","datasetEpoch","activationId"].every(k=>str(r[k])) || !time(r.observedAt) || !Number.isSafeInteger(r.sourceRevision) || Number(r.sourceRevision)<1 || !hash(r.graphSha256) || !v.runtimePin || !obj(v.runtimePin) || r.storeId!==v.runtimePin.runtimeStoreId || r.datasetEpoch!==v.runtimePin.datasetEpoch) return false;
+  }
+  if (v.referenceRole === "runtime-graph-observation" && (v.reference !== undefined || v.runtimeObservation === undefined)) return false;
+  if (v.referenceRole === "retained-runtime-graph" && (v.reference === undefined || v.runtimePin === undefined)) return false;
   if (mode === "handling" && v.runtimePin !== undefined || mode === "execution" && (v.reference !== undefined || v.retainedText !== undefined) && v.runtimePin === undefined) return false;
-  if (v.state === "forbidden") return v.graph === undefined && v.retainedText === undefined && v.reference === undefined && v.runtimePin === undefined;
-  if (v.state === "none") return v.graph === undefined && v.retainedText === undefined && v.reference === undefined && v.runtimePin === undefined;
+  if (v.state === "forbidden") return v.graph === undefined && v.retainedText === undefined && v.reference === undefined && v.runtimePin === undefined && v.runtimeObservation === undefined && v.referenceRole === undefined;
+  if (v.state === "none") return v.graph === undefined && v.retainedText === undefined && v.reference === undefined && v.runtimePin === undefined && v.runtimeObservation === undefined && v.referenceRole === undefined;
   if (v.state === "available" || v.state === "limited") {
-    if (!v.reference || !isDeclaredCaseGraph(v.graph) || v.graph.coverage.complete !== (v.state === "available")) return false;
+    if ((!v.reference && !(mode === "execution" && v.referenceRole === "runtime-graph-observation" && v.runtimeObservation)) || !isDeclaredCaseGraph(v.graph) || v.graph.coverage.complete !== (v.state === "available")) return false;
     if (mode === "execution" && (!v.runtimePin || !v.graph.nodes.every(n => n.kind === "runtime-step"))) return false;
     if (mode === "handling" && v.graph.nodes.some(n => n.kind === "runtime-step")) return false;
   } else if (v.graph !== undefined) return false;
@@ -134,7 +144,11 @@ export function isCaseGraphModel(v: unknown): v is CaseGraphModel {
   if (["available", "limited", "text-only"].includes(v.handling.state) && v.casePlanId === null) return false;
   if (v.handling.state === "none" && v.casePlanId !== null) return false;
   const runtime = v.execution.runtimePin;
-  if (runtime && v.execution.reference && (v.execution.reference.storeId !== runtime.runtimeStoreId || v.execution.reference.datasetEpoch !== runtime.datasetEpoch)) return false;
+  if (runtime && v.execution.reference) {
+    if (v.execution.referenceRole === "retained-runtime-graph") {
+      if (v.execution.reference.storeId !== v.scope.storeId || v.mapping.state !== "matching") return false;
+    } else if (v.execution.reference.storeId !== runtime.runtimeStoreId || v.execution.reference.datasetEpoch !== runtime.datasetEpoch) return false;
+  }
   if (v.mapping.state === "matching" && (!v.mapping.reference || v.casePlanId === null || v.mapping.reference.storeId !== v.scope.storeId)) return false;
   if (v.handling.graph?.nodes.some(n => n.execution !== undefined) && v.mapping.state !== "matching") return false;
   return true;
