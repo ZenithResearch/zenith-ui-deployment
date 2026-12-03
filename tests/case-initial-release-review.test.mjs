@@ -47,6 +47,20 @@ function render(overrides={}){
 }
 const plain=value=>JSON.parse(JSON.stringify(value));
 
+test('proposal chooser retains exact links and requests another page only on click',()=>{
+  const href='/hub/cases/intake/'+owner.caseId+'?proposal=exact-owner-ref';
+  const proposal={href,reference:reference(owner.proposalRef),procedureId:'reviewed',processVersion:'review-v1',initialReleaseCandidate:true};
+  let requests=0;
+  const view=flatten(exported.CaseGeneratedProposals({rows:[proposal],selectedSha256:proposal.reference.sha256,busy:false,onNext:()=>requests++}));
+  const link=view.find(node=>node.type==='a');
+  assert.equal(link.props.href,href);
+  assert.equal(link.props['aria-current'],'true');
+  assert.ok(view.includes(' · Ready for release review'));
+  assert.equal(requests,0);
+  view.find(node=>node.type==='button').props.onClick();
+  assert.equal(requests,1);
+});
+
 test('retained proposer content and exact snapshots render without invoking an intent',()=>{
   const view=render(),document=view.nodes.find(node=>node.type==='proposal-document');
   assert.equal(document.props.content,view.props.model.proposal.content);

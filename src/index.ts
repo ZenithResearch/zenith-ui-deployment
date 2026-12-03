@@ -106,5 +106,5 @@ export {CasePlanContent} from "./Cases/CasePlanContent.tsx";
 export type {CasePlanContentProps} from "./Cases/CasePlanContent.tsx";
 export * from "./Cases/CasePlanContentTypes.ts";
 
-export {CaseInitialReleaseReview} from "./Cases/CaseInitialReleaseReview.tsx";
-export type {CaseInitialReleaseModel,CaseInitialReleaseRecoveryIntent,CaseInitialReleaseReviewIntent,CaseInitialReleaseReviewProps} from "./Cases/CaseInitialReleaseReview.tsx";
+export {CaseGeneratedProposals,CaseInitialReleaseReview} from "./Cases/CaseInitialReleaseReview.tsx";
+export type {CaseGeneratedProposal,CaseInitialReleaseModel,CaseInitialReleaseRecoveryIntent,CaseInitialReleaseReviewIntent,CaseInitialReleaseReviewProps} from "./Cases/CaseInitialReleaseReview.tsx";

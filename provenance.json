@@ -112,7 +112,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "fc64c4789bf7bebd00aba7868ee899cf464257d9729cb07060f4cb9593363fb7",
+      "sha256": "e4d3ff96950846701045f693b22ace5cb672dd17c7fe2f47697d5dd51dad4356",
       "previous_sha256": "2847801d020649ea7624116bddf7e3f711f749663402b6e04b702e26caa2c15b",
       "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088"
     },
@@ -264,7 +264,7 @@
     {
       "path": "src/Cases/CaseInitialReleaseReview.tsx",
       "origin": "Controlled proposal inspection and initial release or original-result review intents",
-      "sha256": "cd18d5cc3a8caf0043ac1809c6b2c5ec63b27a3f088a7f83e9c6812a0a0afa05"
+      "sha256": "b975b7d1792eb2097ad484332b757756ccd22159e050f01225d6dd47d0a3ba99"
     },
     {
       "path": "src/Cases/CaseInitialReleaseReview.css",
