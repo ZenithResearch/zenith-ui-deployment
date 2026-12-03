@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Label replacement confirmation as a separate conditional decision — bind explicit Apply to the reviewed replacement instead of an initial release.
 - Present separate Case replacement dispositions and retained settlement observations — preserve the identity and current state of the previous release, plan and run.
 - Show the reason, expiry and command digest of the prepared release review — keep preparing, applying and discarding explicit actions.
 - Add a paged generated-proposal chooser to Case plan inspection — open the exact retained proposal and identify current release candidates.

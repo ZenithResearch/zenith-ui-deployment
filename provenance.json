@@ -264,7 +264,7 @@
     {
       "path": "src/Cases/CaseInitialReleaseReview.tsx",
       "origin": "Controlled proposal inspection and initial release or original-result review intents",
-      "sha256": "e0f0a0f632d5dcf00d85973cdc44f4813310fa24a9611df3d5c4ca91cf79eadc"
+      "sha256": "ec47a64a24e184abf78ffa6bdded8d1469d97ea18193b56eccf26f743e758764"
     },
     {
       "path": "src/Cases/CaseInitialReleaseReview.css",
