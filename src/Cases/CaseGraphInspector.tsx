@@ -1,5 +1,6 @@
 "use client";
 import {useId} from "react";
+import type {ReactNode} from "react";
 import type {CasesScope} from "./CasesTypes.ts";
 import {isCaseGraphModel, layoutDeclaredGraph, sameCasesScope, isCaseGraphNodeContent} from "./CaseGraphTypes.ts";
 import type {CaseGraphEntity, CaseGraphEvidenceRef, CaseGraphMode, CaseGraphModel, CaseGraphNode, CaseGraphNodeContent} from "./CaseGraphTypes.ts";
@@ -8,6 +9,8 @@ import "./CaseGraphInspector.css";
 export type CaseGraphInspectorProps = {
   model: CaseGraphModel | null; expectedScope: CasesScope | null; caseId: string; casePlanId: string | null; busy?: boolean;
   nodeContent?: CaseGraphNodeContent | null;
+  /** Scope-bound read-only content, shown only for the admitted handling model. */
+  contentPanel?: ReactNode;
   liveStatus?: string;
   mappingOptions?: {id:string;label:string}[]; selectedMappingId?:string; onMappingChange?:(id:string)=>void;
   mappingNextCursor?:string|null; onLoadMoreMappings?:(cursor:string)=>void;
@@ -86,6 +89,7 @@ export function CaseGraphInspector(p: CaseGraphInspectorProps) {
       {mode === "handling" && observation.state === "none" && <p>No plan yet. No steps or ordering have been inferred.</p>}
       {model.casePlanId && <p className="zn-casegraph__muted">Immutable plan version: {model.casePlanId}</p>}
       {model.mapping.state !== "matching" && <p className="zn-casegraph__muted">{model.mapping.message || "No validated execution mapping is available. Handling and Runtime observations remain separate."}</p>}
+      {mode === "handling" && model.casePlanId && observation.state !== "forbidden" && p.contentPanel}
       {observation.retainedText && <details className="zn-casegraph__content" open={!graph}><summary>Retained {mode === "handling" ? "plan" : "execution"} content</summary><p className="zn-casegraph__text">{observation.retainedText}</p></details>}
       {observation.runtimeObservation && <details className="zn-casegraph__reference"><summary>{observation.referenceRole === "retained-runtime-graph" ? "Retained Runtime graph observation" : "Runtime graph observation"}</summary><dl><dt>Runtime store</dt><dd>{observation.runtimeObservation.storeId} · {observation.runtimeObservation.datasetEpoch}</dd><dt>Observed activation</dt><dd>{observation.runtimeObservation.activationId}</dd><dt>Observed</dt><dd><At at={observation.runtimeObservation.observedAt}/></dd><dt>Source revision</dt><dd>{observation.runtimeObservation.sourceRevision}</dd><dt>Graph digest</dt><dd>{observation.runtimeObservation.graphSha256}</dd></dl></details>}
       {observation.runtimePin && <details className="zn-casegraph__reference"><summary>Exact Runtime pin</summary><dl>

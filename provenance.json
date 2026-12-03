@@ -112,8 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "9066499211e6a56445f7b7f31f382d58ff93190165a98e0255cd123f65c3be27",
-      "previous_sha256": "8c6c9a58a39cb9d1820ac21e374d99644719e49a6b8e87f9d34c084a38fd2e8f"
+      "sha256": "2847801d020649ea7624116bddf7e3f711f749663402b6e04b702e26caa2c15b",
+      "previous_sha256": "9066499211e6a56445f7b7f31f382d58ff93190165a98e0255cd123f65c3be27",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -232,12 +233,32 @@
     {
       "path": "src/Cases/CaseGraphInspector.tsx",
       "origin": "Read-only declared handling and Runtime graph with accessible paged node inspection",
-      "sha256": "c6ec5dd14362468a22f9857492d5a1913f071ca807bf0e33a7d08e6de798ede8"
+      "sha256": "8c9d44a72a859b313998fb512c1e92fe4ac9ee83e859d5d33a3e278a1c4afdbe",
+      "previous_sha256": "c6ec5dd14362468a22f9857492d5a1913f071ca807bf0e33a7d08e6de798ede8",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
     },
     {
       "path": "src/Cases/CaseGraphInspector.css",
       "origin": "Compact declared graph and inspector styles using Zenith tokens",
       "sha256": "a89098bd00f6855fee1b6054d8c0d54bb8ccbe45b271da673b6bd6d4db3cb5d0"
+    },
+    {
+      "path": "src/Cases/CasePlanContent.tsx",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "9617f32be8919342d9a0e2bf733e77e45fa659edfadd6d1a1ff7a528c8710414",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CasePlanContentTypes.ts",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "526b3e23128bf56291b23f1e606d6a71237aeee47bf9fae865e7326fdaa25295",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CasePlanContent.css",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "c81b4395ff8dae01a455b593cb767bd880a9220d1a821f3531a91128fc813c42",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
     }
   ]
 }

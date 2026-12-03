@@ -101,3 +101,7 @@ export * from "./Cases/CasesTypes.ts";
 export {CaseGraphInspector} from "./Cases/CaseGraphInspector.tsx";
 export type {CaseGraphInspectorProps} from "./Cases/CaseGraphInspector.tsx";
 export * from "./Cases/CaseGraphTypes.ts";
+
+export {CasePlanContent} from "./Cases/CasePlanContent.tsx";
+export type {CasePlanContentProps} from "./Cases/CasePlanContent.tsx";
+export * from "./Cases/CasePlanContentTypes.ts";

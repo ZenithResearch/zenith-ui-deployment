@@ -60,3 +60,11 @@ test('mapping selection and observation availability are controlled read-only UI
  out.nodes.find(n=>n.type==='select'&&n.props['aria-label']==='Execution mapping').props.onChange({target:{value:'exact-map'}});assert.equal(picked,'exact-map');
  out.nodes.find(n=>n.type==='button'&&n.props.children==='Load next mapping page').props.onClick();assert.equal(next,'opaque-next');assert.ok(out.text.includes('Live Runtime unavailable'));
 });
+
+test('complete content slot is restricted to the admitted Case handling mode and hides on denial or binding changes',()=>{
+ const contentPanel=jsx('div',{children:'PRIVATE COMPLETE CONTENT'});
+ assert.ok(render({contentPanel}).text.includes('PRIVATE COMPLETE CONTENT'));
+ for(const override of [{mode:'execution'},{caseId:'another'},{casePlanId:'another'},{expectedScope:{...scope,viewerId:'another'}},{expectedScope:{...scope,authorityEpoch:'revoked'}}])assert.equal(render({contentPanel,...override}).text.includes('PRIVATE COMPLETE CONTENT'),false);
+ const value=model();value.handling={state:'forbidden'};assert.equal(render({model:value,contentPanel}).text.includes('PRIVATE COMPLETE CONTENT'),false);
+ value.handling={state:'none'};value.casePlanId=null;assert.equal(render({model:value,casePlanId:null,contentPanel}).text.includes('PRIVATE COMPLETE CONTENT'),false);
+});

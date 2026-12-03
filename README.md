@@ -169,3 +169,39 @@ cycles, no-plan/text-only behavior, scope/plan replacement, exact evidence shape
 Entity-compatible reviewers and mechanical-success-as-review negatives. JSX unit
 tests verify view callbacks and equivalent node lists; browser layout and actual
 keyboard focus must also be checked in the consuming app.
+
+### Complete retained CasePlan content
+
+`CasePlanContent` renders complete parsed JSON, including scalar roots and unknown
+fields, as typed values, compact disclosures and paged object/array fields. A
+`case-handling-plan.v1` value has named sections for instructions, Case/request/
+source references, inputs, constraints, review requirements, Runtime binding and
+the declared graph. Original keys and all reference metadata remain inspectable;
+content envelopes are retained rather than silently unwrapped. Import
+`case-content.css` when consuming the packaged styles.
+
+Pass a `CasePlanContentModel` with the exact six-field `scope`, `caseId` and
+`casePlanId`, plus matching `expectedScope`, `caseId` and `casePlanId` props. The
+controlled states are `idle`, `loading`, `limited`, `available`, `forbidden`,
+`unavailable` and `invalid`. Only `available` accepts `content: CasePlanJsonValue`.
+All other states reject a content field, so a partial read or denied observation
+cannot display stale JSON. Read and continuation controls call `onRead()` and
+`onReadNextChunk(cursor)` only after explicit activation. `limited` requires
+`progress: {receivedBytes, totalBytes?, receivedChunks?}` and `nextCursor`;
+`loading` may supply the same progress. Local disclosure and presentation-page
+state never read additional bytes or change owner data.
+
+The host must admit the exact Case/plan reference, collect **all** authorized
+`readContent` chunks, verify completeness and the retained hash, parse the full
+JSON, and then supply `available`. It owns byte/chunk/memory limits, cancellation,
+authority and scope changes. The UI does not fetch references, schemas or links,
+interpret HTML, execute instructions, or authenticate JSON. Content is ordinary
+React text. The optional `CaseGraphInspector.contentPanel` slot is shown only for
+a validated matching handling model with a selected plan and no handling denial;
+the supplied content component must enforce its own exact scope/plan binding.
+
+Tests traverse every disclosure and page of content extracted from the synthetic
+owner fixture `handling-graph-owner.v1.json`; its source hash and extraction
+pointer are retained in the test fixture. They compare every original leaf and
+type, exercise large collection pagination, literal injection-looking strings,
+scalar roots, explicit chunk callbacks and scope/authority/plan replacement.
