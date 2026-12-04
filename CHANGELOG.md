@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Show all executable steps and dependencies in the Case review — preserve Runtime topology alongside the explicit support map.
 - Show exact Case and Request revisions, handling roles and Runtime coverage in proposal review — preserve the distinction between business handling and supported execution.
 - Browse exact executable publications, preview retained text and compare source revisions — each view retains its selected SOP revision and owner evidence.
 - Add the reviewed Case Procedure planning controls — show complete handling and exact executable support before recording a proposal.
