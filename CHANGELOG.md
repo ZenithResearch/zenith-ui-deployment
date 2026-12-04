@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Resolve uncertain retirement after a Case advances — operators can close both stale commands using current owner evidence and distinguish that outcome from a confirmed retirement.
+
 ### Added
 - Show explicit Case planning retirement and result recovery — operators can resolve an interrupted retirement through the owner while retaining the original review and its own command identity.
 - Offer explicit retirement for an absent stale Case planning command — keep the original evidence without allowing replay on a later Case version.
