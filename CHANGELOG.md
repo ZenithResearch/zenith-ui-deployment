@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Check the selected Wallet profile for the exact SOP ID before source review — the operator can resolve missing owner approval before uploading originals.
 - Show the exact SOP and executable recorded in the original Case review — keep restored review evidence tied to its own pins.
 - Show all executable steps and dependencies in the Case review — preserve Runtime topology alongside the explicit support map.
 - Show exact Case and Request revisions, handling roles and Runtime coverage in proposal review — preserve the distinction between business handling and supported execution.
