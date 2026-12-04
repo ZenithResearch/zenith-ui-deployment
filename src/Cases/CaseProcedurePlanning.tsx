@@ -42,15 +42,17 @@ type Props = {
   error: string;
   canVerify: boolean;
   canPrepare: boolean;
+  canRetry?: boolean;
   onManifest: (key: string) => void;
   onNextManifests?: () => void;
   onPrepare: (kind: PlanningReview["kind"]) => void;
-  onReview: (operation: "apply" | "decline" | "recover" | "retry" | "retire-absent", id: string) => void;
+  onReview: (operation: "apply" | "decline" | "recover" | "retry", id: string) => void;
+  onRetireAbsent?: (id: string) => void;
   sourceLink: ReactNode;
 };
 
 export function CaseProcedurePlanning({procedure, manifests, selectedManifest, review, caseVersion, busy, message, error,
-  canVerify, canPrepare, onManifest, onNextManifests, onPrepare, onReview, sourceLink}: Props) {
+  canVerify, canPrepare, canRetry = true, onManifest, onNextManifests, onPrepare, onReview, onRetireAbsent, sourceLink}: Props) {
   const pending = review && ["prepared", "applying", "unknown", "absent"].includes(review.state);
   const staleOriginal = caseVersion !== undefined && review?.original.caseVersion !== undefined
     && caseVersion > review.original.caseVersion;
@@ -121,9 +123,10 @@ export function CaseProcedurePlanning({procedure, manifests, selectedManifest, r
       {review.state === "absent" && <p role="status">The owner confirmed there is no retained result for this command.</p>}
       {(review.state === "unknown" || review.state === "applying" || review.state === "absent") && <div className="zn-cases__toolbar">
         <button type="button" disabled={busy} onClick={() => onReview("recover", review.reviewId)}>Check original result</button>
-        {review.state === "absent" && (staleOriginal
-          ? <button type="button" disabled={busy} onClick={() => onReview("retire-absent", review.reviewId)}>Retire stale original</button>
-          : <button type="button" disabled={busy} onClick={() => onReview("retry", review.reviewId)}>Continue same command</button>)}
+        {review.state === "absent" && staleOriginal && onRetireAbsent &&
+          <button type="button" disabled={busy} onClick={() => onRetireAbsent(review.reviewId)}>Retire stale original</button>}
+        {review.state === "absent" && !staleOriginal && canRetry &&
+          <button type="button" disabled={busy} onClick={() => onReview("retry", review.reviewId)}>Continue same command</button>}
       </div>}
       {review.state === "retired" && <p role="status">Original command retired after the owner confirmed Case version {review.retiredAtCaseVersion} and an absent result.</p>}
       {review.state === "complete" && (review.resultHref ? <a href={review.resultHref}>Open recorded proposal</a>
