@@ -281,9 +281,9 @@
     {
       "path": "src/Procedures/ProcedureWorkspace.tsx",
       "origin": "Controlled Procedure source authoring, retained evidence and exact review controls",
-      "sha256": "86f84af698adc2874ab4fd141e4e244413e1d1942d45d0eeab7832502954d3dc",
-      "previous_sha256": "d0087d9eb2abd65b4e992eaa8c43221eb557a0bb665587b248e8c56ab16b6b8f",
-      "reviewed_from_commit": "3649673fa00e9886ce74ccdb80e26d13061789b9"
+      "sha256": "c7c7e93e859feb2eb2da98e192f66a460503e7966a711e90b133dcabc809fba3",
+      "previous_sha256": "86f84af698adc2874ab4fd141e4e244413e1d1942d45d0eeab7832502954d3dc",
+      "reviewed_from_commit": "ec82c5fec53dfed1e80f8a50eb191594457e5ed5"
     },
     {
       "path": "src/Procedures/ProcedureWorkspace.css",
@@ -300,12 +300,16 @@
     {
       "path": "src/Procedures/SopContent.ts",
       "origin": "Normalized SOP v1 structured editing model",
-      "sha256": "511818e07514457698d587ed57acb3ee3391fef14d05d0a3493fbda3f6eaccf6"
+      "sha256": "04ec409285870ab8c346b331a852a8a0c68aa380b947865f90258e2595942800",
+      "previous_sha256": "511818e07514457698d587ed57acb3ee3391fef14d05d0a3493fbda3f6eaccf6",
+      "reviewed_from_commit": "ec82c5fec53dfed1e80f8a50eb191594457e5ed5"
     },
     {
       "path": "src/Procedures/SopContentEditor.tsx",
       "origin": "Structured SOP fields and full JSON editor",
-      "sha256": "37e31cc8d8eccb6806d2ab044d5915e327b3a63612a75f66d3979332212fe5f1"
+      "sha256": "f4addbdd59fb7610e15453c68a437efef17ec3646d5c1b8eb8ba96cfd3c4b645",
+      "previous_sha256": "37e31cc8d8eccb6806d2ab044d5915e327b3a63612a75f66d3979332212fe5f1",
+      "reviewed_from_commit": "ec82c5fec53dfed1e80f8a50eb191594457e5ed5"
     }
   ]
 }

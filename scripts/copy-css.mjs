@@ -7,6 +7,7 @@ await copyFile('src/Procedures/ProcedureWorkspace.css','dist/Procedures/Procedur
 await copyFile('src/HubSetup/HubSetup.css','dist/HubSetup/HubSetup.css');
 
 await copyFile('src/YourHub/YourHub.css','dist/YourHub/YourHub.css');
+await copyFile('src/YourHub/ConfigurationOverview.css','dist/YourHub/ConfigurationOverview.css');
 
 await copyFile('src/MatrixSetup/MatrixSetup.css','dist/MatrixSetup/MatrixSetup.css');
 
@@ -22,6 +23,7 @@ await copyFile('src/Requests/RequestCard.css','dist/Requests/RequestCard.css');
 await copyFile('src/YourHub/SetupDependencies.css','dist/YourHub/SetupDependencies.css');
 
 await copyFile('src/Help/HubUserManual.css','dist/Help/HubUserManual.css');
+await copyFile('src/ProcessExample/ProcessExample.css','dist/ProcessExample/ProcessExample.css');
 
 await copyFile('src/Cases/CasesWorkbench.css','dist/Cases/CasesWorkbench.css');
 

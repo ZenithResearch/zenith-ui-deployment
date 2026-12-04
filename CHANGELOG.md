@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Fixed
+- Copy the Configuration Overview and Process Example styles into the build — both components are public package exports and need their styles when consumers import the package.
+- Use source-resolvable imports inside the Procedure workspace — Hub can bundle the shared TypeScript while the UI package still emits JavaScript imports.
 - Pin the current Case review and package entry source hashes — keep the source provenance check aligned with the reviewed producer files.
 
 ### Added
