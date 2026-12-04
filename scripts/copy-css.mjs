@@ -2,6 +2,7 @@ import {copyFile} from 'node:fs/promises';
 await copyFile('src/DeploymentMonitor/DeploymentMonitor.css','dist/DeploymentMonitor/DeploymentMonitor.css');
 
 await copyFile('src/WorkspaceConsole/WorkspaceConsole.css','dist/WorkspaceConsole/WorkspaceConsole.css');
+await copyFile('src/Procedures/ProcedureWorkspace.css','dist/Procedures/ProcedureWorkspace.css');
 
 await copyFile('src/HubSetup/HubSetup.css','dist/HubSetup/HubSetup.css');
 

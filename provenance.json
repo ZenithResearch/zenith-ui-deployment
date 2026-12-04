@@ -112,9 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "d7c5b2ecc62fafe30f986f90f95048b4355263b263f16af5d7692be3ee3ddb14",
-      "previous_sha256": "6b1451d520a7aa8a43b25a4a6973c270bf644aaf40684fc4d58c9ca531bdb819",
-      "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
+      "sha256": "0206a94bdae3d85042324a28aa4ae28a31721c15e83be9f3ae7ebc69d4e1518e",
+      "previous_sha256": "d7c5b2ecc62fafe30f986f90f95048b4355263b263f16af5d7692be3ee3ddb14",
+      "reviewed_from_commit": "e62e264602dd4e40b5c0be2790678faf4674a0bc"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -159,9 +159,9 @@
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "e90ae73719a85566c31f34196bd608bfe40bd3d21328e0fbceac7a577443b9f9",
-      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
-      "previous_sha256": "8ca370f0e783d6e9396d3ff3c0fd3eb048726220191eb75bf8671a4c81f702f1"
+      "sha256": "1ce6d64b5604dadf7e2759723d92e5e754dcc7c7bc5b321ad9e68723b25f2575",
+      "reviewed_from_commit": "e62e264602dd4e40b5c0be2790678faf4674a0bc",
+      "previous_sha256": "e90ae73719a85566c31f34196bd608bfe40bd3d21328e0fbceac7a577443b9f9"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
@@ -277,6 +277,21 @@
       "sha256": "14c39d3d809260a577723281d83d0e77876353578d256f4fc647e0d15923b43d",
       "previous_sha256": "6e66649dbf56f24d5edfb1f10f5e9531ebdaee94b7b1b0489f776771cd7ce1c3",
       "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
+    },
+    {
+      "path": "src/Procedures/ProcedureWorkspace.tsx",
+      "origin": "Controlled Procedure source authoring, retained evidence and exact review controls",
+      "sha256": "d0087d9eb2abd65b4e992eaa8c43221eb557a0bb665587b248e8c56ab16b6b8f"
+    },
+    {
+      "path": "src/Procedures/ProcedureWorkspace.css",
+      "origin": "Procedure operator workspace presentation",
+      "sha256": "069d3d12eaf6effd814d90b12fa6dd3213071d0542c945c8cd59c920afcd1d2f"
+    },
+    {
+      "path": "src/Procedures/ProcedureTypes.ts",
+      "origin": "Procedure operator presentation and callback contracts",
+      "sha256": "38b16594f84285b07edd8f1205e4dbd9772b68e27b4a6e8d73d591c2891bccbe"
     }
   ]
 }

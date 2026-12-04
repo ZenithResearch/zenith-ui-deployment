@@ -110,3 +110,10 @@ export {CaseGeneratedProposals,CaseInitialReleaseReview,CaseReleaseConfirmation}
 export type {CaseGeneratedProposal,CaseInitialReleaseModel,CaseInitialReleaseRecoveryIntent,CaseInitialReleaseReviewIntent,CaseInitialReleaseReviewProps,CasePreparedRelease} from "./Cases/CaseInitialReleaseReview.tsx";
 export {CaseReplacementReview,CaseReplacementIntentActions,CaseReplacementIntentConfirmation} from "./Cases/CaseReplacementReview.tsx";
 export type {CaseReplacementModel,CaseReplacementIntentReview,ReplacementDisposition,ReplacementIntentDecision} from "./Cases/CaseReplacementReview.tsx";
+
+export { ProcedureWorkspace } from "./Procedures/ProcedureWorkspace.js";
+export type {
+  ProcedureAuthor, ProcedureAttachmentDraft, ProcedureFileRef, ProcedureInstruction, ProcedureJSON,
+  ProcedureOrigin, ProcedurePublication, ProcedureReceipt, ProcedureReview, ProcedureSource,
+  ProcedureSourceSummary, ProcedureStore, ProcedureWriteOperation,
+} from "./Procedures/ProcedureTypes.js";

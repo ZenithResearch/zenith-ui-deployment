@@ -32,7 +32,8 @@
     "./cases.css": "./dist/Cases/CasesWorkbench.css",
     "./case-graph.css": "./dist/Cases/CaseGraphInspector.css",
     "./case-content.css": "./dist/Cases/CasePlanContent.css",
-    "./case-release.css": "./dist/Cases/CaseInitialReleaseReview.css"
+    "./case-release.css": "./dist/Cases/CaseInitialReleaseReview.css",
+    "./procedures.css": "./dist/Procedures/ProcedureWorkspace.css"
   },
   "sideEffects": [
     "**/*.css"
