@@ -159,9 +159,9 @@
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "1ce6d64b5604dadf7e2759723d92e5e754dcc7c7bc5b321ad9e68723b25f2575",
-      "reviewed_from_commit": "e62e264602dd4e40b5c0be2790678faf4674a0bc",
-      "previous_sha256": "e90ae73719a85566c31f34196bd608bfe40bd3d21328e0fbceac7a577443b9f9"
+      "sha256": "47819a9e0f383caf34a6de1cfb8924c5a627e577ecdf3ebe182e47043944c249",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32",
+      "previous_sha256": "1ce6d64b5604dadf7e2759723d92e5e754dcc7c7bc5b321ad9e68723b25f2575"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
@@ -281,16 +281,16 @@
     {
       "path": "src/Procedures/ProcedureWorkspace.tsx",
       "origin": "Controlled Procedure source authoring, retained evidence and exact review controls",
-      "sha256": "c7c7e93e859feb2eb2da98e192f66a460503e7966a711e90b133dcabc809fba3",
-      "previous_sha256": "86f84af698adc2874ab4fd141e4e244413e1d1942d45d0eeab7832502954d3dc",
-      "reviewed_from_commit": "ec82c5fec53dfed1e80f8a50eb191594457e5ed5"
+      "sha256": "5cda2a97a1fb956274233b5ee899e934da89094ed1852487715a1afb75f702b0",
+      "previous_sha256": "c7c7e93e859feb2eb2da98e192f66a460503e7966a711e90b133dcabc809fba3",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
     },
     {
       "path": "src/Procedures/ProcedureWorkspace.css",
       "origin": "Procedure operator workspace presentation",
-      "sha256": "11cbe3d139fbb15419a330564c4ce5b24217bdbb1e4d1e6a7f01cbd5f7024067",
-      "previous_sha256": "069d3d12eaf6effd814d90b12fa6dd3213071d0542c945c8cd59c920afcd1d2f",
-      "reviewed_from_commit": "3649673fa00e9886ce74ccdb80e26d13061789b9"
+      "sha256": "4067b5eb5f9d33695ebb9aaab84a414e64a7e4c0c8ed7b6e2073dcd5c873775f",
+      "previous_sha256": "11cbe3d139fbb15419a330564c4ce5b24217bdbb1e4d1e6a7f01cbd5f7024067",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
     },
     {
       "path": "src/Procedures/ProcedureTypes.ts",
@@ -300,16 +300,21 @@
     {
       "path": "src/Procedures/SopContent.ts",
       "origin": "Normalized SOP v1 structured editing model",
-      "sha256": "04ec409285870ab8c346b331a852a8a0c68aa380b947865f90258e2595942800",
-      "previous_sha256": "511818e07514457698d587ed57acb3ee3391fef14d05d0a3493fbda3f6eaccf6",
-      "reviewed_from_commit": "ec82c5fec53dfed1e80f8a50eb191594457e5ed5"
+      "sha256": "01f01b1561810650555a45c089bf17080f48fe4d1bad3e902e26ab6f4c2b8752",
+      "previous_sha256": "04ec409285870ab8c346b331a852a8a0c68aa380b947865f90258e2595942800",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
     },
     {
       "path": "src/Procedures/SopContentEditor.tsx",
       "origin": "Structured SOP fields and full JSON editor",
-      "sha256": "f4addbdd59fb7610e15453c68a437efef17ec3646d5c1b8eb8ba96cfd3c4b645",
-      "previous_sha256": "37e31cc8d8eccb6806d2ab044d5915e327b3a63612a75f66d3979332212fe5f1",
-      "reviewed_from_commit": "ec82c5fec53dfed1e80f8a50eb191594457e5ed5"
+      "sha256": "de474107774974e17817643bf123fc69fe502e4bb316b90d71124323338de31f",
+      "previous_sha256": "f4addbdd59fb7610e15453c68a437efef17ec3646d5c1b8eb8ba96cfd3c4b645",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
+    },
+    {
+      "path": "src/Procedures/SopSchemaEditor.tsx",
+      "origin": "Structured SOP input and outcome object schema editing",
+      "sha256": "081e2ce213888372a72092fb82d5b16971c3881bda8da0fe441b9ebc9bdf8ea3"
     }
   ]
 }

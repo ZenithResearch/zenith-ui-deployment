@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Edit common input and outcome schema fields from SOPs with field-linked errors — operators can review structured object schemas while preserving advanced JSON.
+
 ### Fixed
 - Copy the Configuration Overview and Process Example styles into the build — both components are public package exports and need their styles when consumers import the package.
 - Use source-resolvable imports inside the Procedure workspace — Hub can bundle the shared TypeScript while the UI package still emits JavaScript imports.
