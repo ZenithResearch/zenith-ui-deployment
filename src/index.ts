@@ -117,3 +117,5 @@ export type {
   ProcedureOrigin, ProcedurePendingCommand, ProcedurePublication, ProcedureReceipt, ProcedureReview, ProcedureSource,
   ProcedureSourceSummary, ProcedureStore, ProcedureWriteOperation,
 } from "./Procedures/ProcedureTypes.js";
+
+export { CaseProcedurePlanning } from "./Cases/CaseProcedurePlanning.tsx";
