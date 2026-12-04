@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Browse exact executable publications, preview retained text and compare source revisions — each view retains its selected SOP revision and owner evidence.
 - Add the reviewed Case Procedure planning controls — show complete handling and exact executable support before recording a proposal.
 - Show SOP titles, reviewed original-file replacement and explicit pending actions — owners can keep source history and distinguish checking a result from continuing Apply.
 - Edit common input and outcome schema fields from SOPs with field-linked errors — operators can review structured object schemas while preserving advanced JSON.

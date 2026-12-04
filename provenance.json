@@ -112,9 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "307ceca32bf07ac04527632b3ad4f1204fc65a9085b34f636c9c0042dfd2e3b5",
-      "previous_sha256": "0206a94bdae3d85042324a28aa4ae28a31721c15e83be9f3ae7ebc69d4e1518e",
-      "reviewed_from_commit": "2977ecf908001c09a0c0effc86be15124d1a0949"
+      "sha256": "d93b698c3c453c83e9afe8ed6fff9ed4cf52e8fd8136f20736ebb58b5a863bfb",
+      "previous_sha256": "307ceca32bf07ac04527632b3ad4f1204fc65a9085b34f636c9c0042dfd2e3b5",
+      "reviewed_from_commit": "fc73fcc115a057e78edf5ac16f37d9a8217393b3"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -281,9 +281,9 @@
     {
       "path": "src/Procedures/ProcedureWorkspace.tsx",
       "origin": "Controlled Procedure source authoring, retained evidence and exact review controls",
-      "sha256": "d9a5308820ad73e9490bca837ab31eb1bdf2822a5921b49e82da673a9a56ddad",
-      "previous_sha256": "5cda2a97a1fb956274233b5ee899e934da89094ed1852487715a1afb75f702b0",
-      "reviewed_from_commit": "2977ecf908001c09a0c0effc86be15124d1a0949"
+      "sha256": "c2a5d0f09f30d49509df594204b9c7ebde1ac76f3b6d6ffc04cc6d16eb800fd1",
+      "previous_sha256": "d9a5308820ad73e9490bca837ab31eb1bdf2822a5921b49e82da673a9a56ddad",
+      "reviewed_from_commit": "fc73fcc115a057e78edf5ac16f37d9a8217393b3"
     },
     {
       "path": "src/Procedures/ProcedureWorkspace.css",
@@ -295,9 +295,9 @@
     {
       "path": "src/Procedures/ProcedureTypes.ts",
       "origin": "Procedure operator presentation and callback contracts",
-      "sha256": "4f7248860004a4453b99d11e05697daa27e4561120a7f45e114519c86dad25c1",
-      "previous_sha256": "38b16594f84285b07edd8f1205e4dbd9772b68e27b4a6e8d73d591c2891bccbe",
-      "reviewed_from_commit": "2977ecf908001c09a0c0effc86be15124d1a0949"
+      "sha256": "2b1c7333493fc6f3d667646714136235b6ed8129c300624d40d34a5e2a196335",
+      "previous_sha256": "4f7248860004a4453b99d11e05697daa27e4561120a7f45e114519c86dad25c1",
+      "reviewed_from_commit": "fc73fcc115a057e78edf5ac16f37d9a8217393b3"
     },
     {
       "path": "src/Procedures/SopContent.ts",

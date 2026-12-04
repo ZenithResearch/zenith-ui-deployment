@@ -114,8 +114,9 @@ export type {CaseReplacementModel,CaseReplacementIntentReview,ReplacementDisposi
 export { ProcedureWorkspace } from "./Procedures/ProcedureWorkspace.js";
 export type {
   ProcedureAuthor, ProcedureAttachmentDraft, ProcedureDisplayMetadata, ProcedureFileRef, ProcedureInstruction, ProcedureJSON,
-  ProcedureOrigin, ProcedurePendingCommand, ProcedurePublication, ProcedureReceipt, ProcedureReview, ProcedureSource,
-  ProcedureSourceSummary, ProcedureStore, ProcedureWriteOperation,
+  ProcedureOrigin, ProcedurePendingCommand, ProcedurePublication, ProcedurePublicationEligibility, ProcedurePublicationSummary,
+  ProcedureReceipt, ProcedureReview, ProcedureRuntimePin, ProcedureSource, ProcedureSourceComparison,
+  ProcedureSourceSummary, ProcedureStore, ProcedureTextPreview, ProcedureWriteOperation,
 } from "./Procedures/ProcedureTypes.js";
 
 export { CaseProcedurePlanning } from "./Cases/CaseProcedurePlanning.tsx";
