@@ -281,17 +281,31 @@
     {
       "path": "src/Procedures/ProcedureWorkspace.tsx",
       "origin": "Controlled Procedure source authoring, retained evidence and exact review controls",
-      "sha256": "d0087d9eb2abd65b4e992eaa8c43221eb557a0bb665587b248e8c56ab16b6b8f"
+      "sha256": "86f84af698adc2874ab4fd141e4e244413e1d1942d45d0eeab7832502954d3dc",
+      "previous_sha256": "d0087d9eb2abd65b4e992eaa8c43221eb557a0bb665587b248e8c56ab16b6b8f",
+      "reviewed_from_commit": "3649673fa00e9886ce74ccdb80e26d13061789b9"
     },
     {
       "path": "src/Procedures/ProcedureWorkspace.css",
       "origin": "Procedure operator workspace presentation",
-      "sha256": "069d3d12eaf6effd814d90b12fa6dd3213071d0542c945c8cd59c920afcd1d2f"
+      "sha256": "11cbe3d139fbb15419a330564c4ce5b24217bdbb1e4d1e6a7f01cbd5f7024067",
+      "previous_sha256": "069d3d12eaf6effd814d90b12fa6dd3213071d0542c945c8cd59c920afcd1d2f",
+      "reviewed_from_commit": "3649673fa00e9886ce74ccdb80e26d13061789b9"
     },
     {
       "path": "src/Procedures/ProcedureTypes.ts",
       "origin": "Procedure operator presentation and callback contracts",
       "sha256": "38b16594f84285b07edd8f1205e4dbd9772b68e27b4a6e8d73d591c2891bccbe"
+    },
+    {
+      "path": "src/Procedures/SopContent.ts",
+      "origin": "Normalized SOP v1 structured editing model",
+      "sha256": "511818e07514457698d587ed57acb3ee3391fef14d05d0a3493fbda3f6eaccf6"
+    },
+    {
+      "path": "src/Procedures/SopContentEditor.tsx",
+      "origin": "Structured SOP fields and full JSON editor",
+      "sha256": "37e31cc8d8eccb6806d2ab044d5915e327b3a63612a75f66d3979332212fe5f1"
     }
   ]
 }

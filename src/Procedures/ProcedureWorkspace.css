@@ -38,6 +38,7 @@
   cursor: pointer;
 }
 .procedure-workspace button:hover:not(:disabled) { background: #eff4fc; border-color: #5275a9; }
+.procedure-workspace button[aria-pressed="true"] { background: #e9f1fc; border-color: #5275a9; }
 .procedure-workspace button:disabled { opacity: .52; cursor: default; }
 .procedure-workspace :is(button, input, textarea, a, summary):focus-visible { outline: 3px solid #2457a4; outline-offset: 2px; }
 .procedure-workspace [type="submit"], .procedure-review .procedure-actions button:first-child { background: #244c88; color: #fff; border-color: #244c88; }
@@ -76,6 +77,13 @@
 .procedure-catalog button[aria-current="true"] { background: #e9f1fc; border-color: #5275a9; }
 .procedure-catalog span, .procedure-attachments code { display: block; font-size: 12px; overflow-wrap: anywhere; }
 .procedure-attachments li { border-bottom: 1px solid var(--procedure-border); padding: 6px 0; }
+.procedure-sop > .procedure-actions { margin-bottom: 12px; }
+.procedure-ordered ol, .procedure-history { margin: 8px 0 12px; padding-left: 24px; }
+.procedure-ordered li + li, .procedure-history li + li { margin-top: 12px; }
+.procedure-ordered li > .procedure-actions { margin-top: 5px; }
+.procedure-ordered button, .procedure-history button { min-height: 36px; }
+.procedure-history code { display: block; font-size: 12px; margin-top: 4px; }
+.procedure-history button[aria-current="true"] { background: #e9f1fc; border-color: #5275a9; }
 .procedure-panel legend + label, .procedure-panel legend + .procedure-fields { margin-top: 4px; }
 .procedure-panel fieldset > button, .procedure-panel fieldset > .procedure-actions { margin-top: 10px; }
 @media (max-width: 740px) {

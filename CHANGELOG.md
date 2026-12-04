@@ -6,6 +6,8 @@
 - Pin the current Case review and package entry source hashes — keep the source provenance check aligned with the reviewed producer files.
 
 ### Added
+- Add structured SOP fields, exact revision history and retained file downloads — make Procedure source authoring and inspection usable before publication.
+- Offer an explicit retry of the original reviewed Procedure command — recover an interrupted authority issue using the retained review ID.
 - Add the Procedures workspace and Hub navigation entry — let operators author or import governed SOPs and review their exact reconciliation and publication evidence.
 - Show the Runtime run version in a sealed reauthorization review — let operators confirm the exact previous-run observation before applying.
 - Add explicit reauthorization and abandonment reviews for retained Case replacement intents — bind each decision to the observed intent version and keep discarding a local review separate from the Service command.
