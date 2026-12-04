@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Show explicit Case planning retirement and result recovery — operators can resolve an interrupted retirement through the owner while retaining the original review and its own command identity.
 - Offer explicit retirement for an absent stale Case planning command — keep the original evidence without allowing replay on a later Case version.
 - Check the selected Wallet profile for the exact SOP ID before source review — the operator can resolve missing owner approval before uploading originals.
 - Show the exact SOP and executable recorded in the original Case review — keep restored review evidence tied to its own pins.
