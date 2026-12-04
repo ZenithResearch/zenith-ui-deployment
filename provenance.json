@@ -112,9 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "d93b698c3c453c83e9afe8ed6fff9ed4cf52e8fd8136f20736ebb58b5a863bfb",
-      "previous_sha256": "307ceca32bf07ac04527632b3ad4f1204fc65a9085b34f636c9c0042dfd2e3b5",
-      "reviewed_from_commit": "fc73fcc115a057e78edf5ac16f37d9a8217393b3"
+      "sha256": "f004d63e269e63ef7d2aed7b1f05ba8e136e73d10232b24e456472e781bf09ca",
+      "previous_sha256": "d93b698c3c453c83e9afe8ed6fff9ed4cf52e8fd8136f20736ebb58b5a863bfb",
+      "reviewed_from_commit": "78aa93b128635efabd48fd735c603f3c1606ecc5"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -324,6 +324,11 @@
       "path": "src/Procedures/SopSchemaEditor.tsx",
       "origin": "Structured SOP input and outcome object schema editing",
       "sha256": "081e2ce213888372a72092fb82d5b16971c3881bda8da0fe441b9ebc9bdf8ea3"
+    },
+    {
+      "path": "src/Cases/ResponseSchemaSetup.tsx",
+      "sha256": "09ff2d56dc18d43df4912996ec8a627bf8b40748d3872e9ebb0f3c7ce8326a26",
+      "origin": "Owner-reviewed response schema definition and activation presentation"
     }
   ]
 }

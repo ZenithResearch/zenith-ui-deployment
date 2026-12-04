@@ -120,3 +120,6 @@ export type {
 } from "./Procedures/ProcedureTypes.js";
 
 export { CaseProcedurePlanning } from "./Cases/CaseProcedurePlanning.tsx";
+
+export { ResponseSchemaSetup } from "./Cases/ResponseSchemaSetup.js";
+export type { ResponseSchemaReview, ResponseSchemaSelection } from "./Cases/ResponseSchemaSetup.js";

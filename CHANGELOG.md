@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Review instance response schemas from structured fields — operators can inspect and select a revision while preserving definitions for outstanding replies.
+
 ### Fixed
 - Resolve uncertain retirement after a Case advances — operators can close both stale commands using current owner evidence and distinguish that outcome from a confirmed retirement.
 
