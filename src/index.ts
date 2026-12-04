@@ -123,6 +123,8 @@ export { CaseProcedurePlanning } from "./Cases/CaseProcedurePlanning.tsx";
 export { CasePlanningEvidencePicker } from "./Cases/CasePlanningEvidencePicker.js";
 export { CaseRecipientDirectoryReview } from "./Cases/CaseRecipientDirectoryReview.js";
 export type { RecipientDirectoryDraft } from "./Cases/CaseRecipientDirectoryReview.js";
+export { CaseRoleEvidenceReview } from "./Cases/CaseRoleEvidenceReview.js";
+export type { CaseRoleEvidenceDraft, CaseRoleEvidenceOptions } from "./Cases/CaseRoleEvidenceReview.js";
 export type {
   CaseAuthoredRoleEvidence, CasePlanningEvidencePage, CasePlanningEvidencePickerProps, CasePlanningEvidenceRef,
   CaseRecipientDirectory, CaseRoleAdmission,
