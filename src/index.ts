@@ -120,6 +120,11 @@ export type {
 } from "./Procedures/ProcedureTypes.js";
 
 export { CaseProcedurePlanning } from "./Cases/CaseProcedurePlanning.tsx";
+export { CasePlanningEvidencePicker } from "./Cases/CasePlanningEvidencePicker.js";
+export type {
+  CaseAuthoredRoleEvidence, CasePlanningEvidencePage, CasePlanningEvidencePickerProps, CasePlanningEvidenceRef,
+  CaseRecipientDirectory, CaseRoleAdmission,
+} from "./Cases/CasePlanningEvidencePicker.js";
 
 export { ResponseSchemaSetup } from "./Cases/ResponseSchemaSetup.js";
 export type { ResponseSchemaReview, ResponseSchemaSelection } from "./Cases/ResponseSchemaSetup.js";

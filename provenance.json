@@ -112,9 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "f004d63e269e63ef7d2aed7b1f05ba8e136e73d10232b24e456472e781bf09ca",
-      "previous_sha256": "d93b698c3c453c83e9afe8ed6fff9ed4cf52e8fd8136f20736ebb58b5a863bfb",
-      "reviewed_from_commit": "78aa93b128635efabd48fd735c603f3c1606ecc5"
+      "sha256": "a351cc9e0f823054bdb7fde1fe95d11d582f1d516d8316df5ccad003fde54b23",
+      "previous_sha256": "f004d63e269e63ef7d2aed7b1f05ba8e136e73d10232b24e456472e781bf09ca",
+      "reviewed_from_commit": "791382e37690680926bcf22aec2baad542805e27"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -329,6 +329,11 @@
       "path": "src/Cases/ResponseSchemaSetup.tsx",
       "sha256": "09ff2d56dc18d43df4912996ec8a627bf8b40748d3872e9ebb0f3c7ce8326a26",
       "origin": "Owner-reviewed response schema definition and activation presentation"
+    },
+    {
+      "path": "src/Cases/CasePlanningEvidencePicker.tsx",
+      "sha256": "0e1ca0dcbab9ecc56cb5760509def409511130adf8f763a53fc58bcfdd1e9e85",
+      "origin": "Controlled Case recipient directory and authored role evidence selection"
     }
   ]
 }
