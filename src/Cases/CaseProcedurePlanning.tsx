@@ -17,10 +17,13 @@ export type PlanningReview = {
   expiresAt: number;
   procedure: PlanningProcedure;
   original: {requestId: string; commandDigest: string};
+  caseRef?: {canonical_id: string; object_revision: number};
+  requestRef?: {canonical_id: string; object_revision: number};
   manifestLabel?: string;
   resultHref?: string;
   handlingGraph?: {
-    nodes: {id: string; label: string; kind: string; instructions?: string}[];
+    nodes: {id: string; label: string; kind: string; instructions?: string;
+      responsibility?: {role_id?: string; entity?: {iri: string}} | null}[];
     edges: {id: string; from: string; to: string; kind: string}[];
   };
   runtimeSupport?: {node_id: string; step_id: string}[];
@@ -76,7 +79,10 @@ export function CaseProcedurePlanning({procedure, manifests, selectedManifest, r
       {review.handlingGraph && <>
         <h5>Complete handling plan</h5>
         <ul>{review.handlingGraph.nodes.map(node => <li key={node.id}>
-          <strong>{node.label || node.id}</strong> · {node.kind}{node.instructions && <p>{node.instructions}</p>}
+          <strong>{node.label || node.id}</strong> · {node.kind}
+          {node.responsibility?.role_id && <span> · {node.responsibility.role_id}</span>}
+          {node.responsibility?.entity?.iri && <div>{node.responsibility.entity.iri}</div>}
+          {node.instructions && <p>{node.instructions}</p>}
         </li>)}</ul>
         {review.handlingGraph.edges.length > 0 && <ul aria-label="Handling relationships">
           {review.handlingGraph.edges.map(edge => <li key={edge.id}>{edge.from} · {edge.kind.replaceAll("_", " ")} · {edge.to}</li>)}
@@ -89,7 +95,10 @@ export function CaseProcedurePlanning({procedure, manifests, selectedManifest, r
           <ul>{review.executableSteps.filter(step => !review.runtimeSupport?.some(pair => pair.step_id === step.id))
             .map(step => <li key={step.id}>{step.label || step.id}</li>)}</ul></details>}
       </>}
-      <details><summary>Original command evidence</summary><dl><dt>Request ID</dt><dd>{review.original.requestId}</dd>
+      <details><summary>Original command evidence</summary><dl>
+        {review.caseRef && <><dt>Case</dt><dd>{review.caseRef.canonical_id} · Revision {review.caseRef.object_revision}</dd></>}
+        {review.requestRef && <><dt>Source Request</dt><dd>{review.requestRef.canonical_id} · Revision {review.requestRef.object_revision}</dd></>}
+        <dt>Command ID</dt><dd>{review.original.requestId}</dd>
         <dt>Command digest</dt><dd>{review.original.commandDigest}</dd></dl></details>
       {review.state === "prepared" && <div className="zn-cases__toolbar">
         <button type="button" disabled={busy || review.expiresAt <= Date.now()} onClick={() => onReview("apply", review.reviewId)}>
