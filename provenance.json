@@ -112,7 +112,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "a351cc9e0f823054bdb7fde1fe95d11d582f1d516d8316df5ccad003fde54b23",
+      "sha256": "2a310356fa3a3f2ff3700031eea13ad6220e827ace35d7336a3c9b6bc1061dbd",
       "previous_sha256": "f004d63e269e63ef7d2aed7b1f05ba8e136e73d10232b24e456472e781bf09ca",
       "reviewed_from_commit": "791382e37690680926bcf22aec2baad542805e27"
     },
@@ -334,6 +334,10 @@
       "path": "src/Cases/CasePlanningEvidencePicker.tsx",
       "sha256": "0e1ca0dcbab9ecc56cb5760509def409511130adf8f763a53fc58bcfdd1e9e85",
       "origin": "Controlled Case recipient directory and authored role evidence selection"
+    },
+    {
+      "path": "src/Cases/CaseRecipientDirectoryReview.tsx",
+      "sha256": "e3cfedda806654cff25662bf3991b3fb37a607ca0cae300ccc9fa3bd02e28bc7"
     }
   ]
 }

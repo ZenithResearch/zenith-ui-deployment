@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Review and recover an authored Case recipient directory with entity and role details.
 - Choose retained Case recipient directories and role evidence by exact revision — keep current owner admission separate from evidence selection.
 - Review instance response schemas from structured fields — operators can inspect and select a revision while preserving definitions for outstanding replies.
 
