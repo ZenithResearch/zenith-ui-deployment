@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Show the exact SOP and executable recorded in the original Case review — keep restored review evidence tied to its own pins.
 - Show all executable steps and dependencies in the Case review — preserve Runtime topology alongside the explicit support map.
 - Show exact Case and Request revisions, handling roles and Runtime coverage in proposal review — preserve the distinction between business handling and supported execution.
 - Browse exact executable publications, preview retained text and compare source revisions — each view retains its selected SOP revision and owner evidence.
