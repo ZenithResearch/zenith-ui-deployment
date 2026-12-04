@@ -112,9 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "6b1451d520a7aa8a43b25a4a6973c270bf644aaf40684fc4d58c9ca531bdb819",
-      "previous_sha256": "2847801d020649ea7624116bddf7e3f711f749663402b6e04b702e26caa2c15b",
-      "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088"
+      "sha256": "d7c5b2ecc62fafe30f986f90f95048b4355263b263f16af5d7692be3ee3ddb14",
+      "previous_sha256": "6b1451d520a7aa8a43b25a4a6973c270bf644aaf40684fc4d58c9ca531bdb819",
+      "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -274,7 +274,9 @@
     {
       "path": "src/Cases/CaseReplacementReview.tsx",
       "origin": "Controlled replacement policy and retained effect settlement presentation",
-      "sha256": "6e66649dbf56f24d5edfb1f10f5e9531ebdaee94b7b1b0489f776771cd7ce1c3"
+      "sha256": "14c39d3d809260a577723281d83d0e77876353578d256f4fc647e0d15923b43d",
+      "previous_sha256": "6e66649dbf56f24d5edfb1f10f5e9531ebdaee94b7b1b0489f776771cd7ce1c3",
+      "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
     }
   ]
 }
