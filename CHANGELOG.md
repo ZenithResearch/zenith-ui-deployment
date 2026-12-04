@@ -3,6 +3,27 @@
 ## [Unreleased]
 
 ### Fixed
+- Pin the current Case review and package entry source hashes — keep the source provenance check aligned with the reviewed producer files.
+
+### Added
+- Show the Runtime run version in a sealed reauthorization review — let operators confirm the exact previous-run observation before applying.
+- Add explicit reauthorization and abandonment reviews for retained Case replacement intents — bind each decision to the observed intent version and keep discarding a local review separate from the Service command.
+- Label replacement confirmation as a separate conditional decision — bind explicit Apply to the reviewed replacement instead of an initial release.
+- Present separate Case replacement dispositions and retained settlement observations — preserve the identity and current state of the previous release, plan and run.
+- Show the reason, expiry and command digest of the prepared release review — keep preparing, applying and discarding explicit actions.
+- Add a paged generated-proposal chooser to Case plan inspection — open the exact retained proposal and identify current release candidates.
+- Add a shared initial-release review for retained Case proposals — give operators the exact proposal and original-command evidence before requesting a reviewed decision or result recovery.
+- Add complete typed CasePlan content inspection with explicit chunk-read controls and paged compact sections — retained plan values and reference metadata must stay accessible without rendering partial reads or content from another Case, plan or authority scope.
+- Distinguish Service-retained executable evidence from live Runtime observations and allow exact map selection — saved graph ownership and current execution availability must not be conflated or replaced by a fabricated Artifact reference.
+- Add host-controlled Case sections, activity continuation and complete selected-node content — graph summaries must retain access to full instructions, review requirements and exact references without mixing another scope.
+- Add declared handling-plan and Runtime graph inspection with exact reference metadata and paged accessible nodes — operators need complete retained content and independent execution, delivery and review evidence without inferring a workflow or granting authority.
+
+
+### Added
+- Add a compact, source-scoped Cases directory and expandable read-only inspector — operators can inspect an unplanned Case independently of execution while access and dataset changes prevent cross-source hydration.
+
+
+### Fixed
 - Keep Case reviews in an optional field with separate apply and cancel actions — cached receipt-only clients must continue to render the existing intake-review contract.
 
 ### Fixed

@@ -21,3 +21,11 @@ await copyFile('src/Requests/RequestCard.css','dist/Requests/RequestCard.css');
 await copyFile('src/YourHub/SetupDependencies.css','dist/YourHub/SetupDependencies.css');
 
 await copyFile('src/Help/HubUserManual.css','dist/Help/HubUserManual.css');
+
+await copyFile('src/Cases/CasesWorkbench.css','dist/Cases/CasesWorkbench.css');
+
+await copyFile('src/Cases/CaseGraphInspector.css','dist/Cases/CaseGraphInspector.css');
+
+await copyFile('src/Cases/CasePlanContent.css','dist/Cases/CasePlanContent.css');
+
+await copyFile('src/Cases/CaseInitialReleaseReview.css','dist/Cases/CaseInitialReleaseReview.css');

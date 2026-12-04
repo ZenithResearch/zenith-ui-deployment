@@ -112,7 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "6140bfc94ac448f28579059f26dd0ccff47ccda6d5be9382259a80e43de20919"
+      "sha256": "d7c5b2ecc62fafe30f986f90f95048b4355263b263f16af5d7692be3ee3ddb14",
+      "previous_sha256": "6b1451d520a7aa8a43b25a4a6973c270bf644aaf40684fc4d58c9ca531bdb819",
+      "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -157,9 +159,9 @@
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "8ca370f0e783d6e9396d3ff3c0fd3eb048726220191eb75bf8671a4c81f702f1",
+      "sha256": "e90ae73719a85566c31f34196bd608bfe40bd3d21328e0fbceac7a577443b9f9",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
-      "previous_sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86"
+      "previous_sha256": "8ca370f0e783d6e9396d3ff3c0fd3eb048726220191eb75bf8671a4c81f702f1"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
@@ -207,6 +209,74 @@
       "sha256": "a8f48cef525d2bac7c2eb182b84ae8fd45c62a3fe266ec5cb0e12572d7ce82f9",
       "previous_sha256": "859a1d3800a565623ce41c1434fbd43458017774e6653209b5f5bd9e4a0d5b54",
       "reviewed_from_commit": "0ea3feaea11218a4466759424f418ca37212d19f"
+    },
+    {
+      "path": "src/Cases/CasesTypes.ts",
+      "origin": "Source-scoped read-only Cases model and defensive presentation guards",
+      "sha256": "3de160320ae0528f7969db66071e360a12bbe25ccbb445a79fed463a54dc58bf"
+    },
+    {
+      "path": "src/Cases/CasesWorkbench.tsx",
+      "origin": "Compact controlled Cases directory and no-plan inspector",
+      "sha256": "4b71d84992aecd0022e85be60fccec3a4a2ac5bbe254aae13fc4c7c9ee49f886"
+    },
+    {
+      "path": "src/Cases/CasesWorkbench.css",
+      "origin": "Compact Cases inspection using existing Zenith presentation tokens",
+      "sha256": "e790e06824cebdf756c1893307deac361cc1fd0c5cc56e15bbe04ecda3b69f3c"
+    },
+    {
+      "path": "src/Cases/CaseGraphTypes.ts",
+      "origin": "Pure declared Case graph, exact reference and independent observation contracts",
+      "sha256": "e5d8e0c67d14fd0a54dc5caccf41f294ddfd90a6b9cdcf57e0967d045f71026f"
+    },
+    {
+      "path": "src/Cases/CaseGraphInspector.tsx",
+      "origin": "Read-only declared handling and Runtime graph with accessible paged node inspection",
+      "sha256": "8c9d44a72a859b313998fb512c1e92fe4ac9ee83e859d5d33a3e278a1c4afdbe",
+      "previous_sha256": "c6ec5dd14362468a22f9857492d5a1913f071ca807bf0e33a7d08e6de798ede8",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CaseGraphInspector.css",
+      "origin": "Compact declared graph and inspector styles using Zenith tokens",
+      "sha256": "a89098bd00f6855fee1b6054d8c0d54bb8ccbe45b271da673b6bd6d4db3cb5d0"
+    },
+    {
+      "path": "src/Cases/CasePlanContent.tsx",
+      "origin": "Scope-bound retained CasePlan content and shared typed proposal disclosure",
+      "sha256": "afd824448de1ba6afab1aeb6dfeef5cda65636f9a4dea3118a1aa1a4179bcf7e",
+      "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088",
+      "previous_sha256": "9617f32be8919342d9a0e2bf733e77e45fa659edfadd6d1a1ff7a528c8710414"
+    },
+    {
+      "path": "src/Cases/CasePlanContentTypes.ts",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "526b3e23128bf56291b23f1e606d6a71237aeee47bf9fae865e7326fdaa25295",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CasePlanContent.css",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "c81b4395ff8dae01a455b593cb767bd880a9220d1a821f3531a91128fc813c42",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CaseInitialReleaseReview.tsx",
+      "origin": "Controlled proposal inspection and initial release or original-result review intents",
+      "sha256": "ec47a64a24e184abf78ffa6bdded8d1469d97ea18193b56eccf26f743e758764"
+    },
+    {
+      "path": "src/Cases/CaseInitialReleaseReview.css",
+      "origin": "Case proposal review styles using the existing Zenith presentation tokens",
+      "sha256": "5a02605721ae275994f5bf4319ba2cce8e764a8723bf12ebfd4cf4b8e0a4106a"
+    },
+    {
+      "path": "src/Cases/CaseReplacementReview.tsx",
+      "origin": "Controlled replacement policy and retained effect settlement presentation",
+      "sha256": "14c39d3d809260a577723281d83d0e77876353578d256f4fc647e0d15923b43d",
+      "previous_sha256": "6e66649dbf56f24d5edfb1f10f5e9531ebdaee94b7b1b0489f776771cd7ce1c3",
+      "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
     }
   ]
 }
