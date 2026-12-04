@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Offer explicit retirement for an absent stale Case planning command — keep the original evidence without allowing replay on a later Case version.
 - Check the selected Wallet profile for the exact SOP ID before source review — the operator can resolve missing owner approval before uploading originals.
 - Show the exact SOP and executable recorded in the original Case review — keep restored review evidence tied to its own pins.
 - Show all executable steps and dependencies in the Case review — preserve Runtime topology alongside the explicit support map.
