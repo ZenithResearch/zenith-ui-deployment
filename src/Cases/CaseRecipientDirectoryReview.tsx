@@ -12,8 +12,9 @@ export type RecipientDirectoryDraft = {
   source_refs: [];
 };
 type DirectoryReview = {reviewId: string; state: "prepared" | "applying" | "unknown" | "absent" | "complete" | "declined" | "retired";
-  content: RecipientDirectoryDraft; caseVersion: number; retiredAtCaseVersion?: number; artifactRef?: {object_revision: number}};
-type DirectoryReviewAction = "apply" | "decline" | "recover" | "retry" | "retire-absent";
+  content: RecipientDirectoryDraft; caseVersion: number; artifactRef?: {object_revision: number};
+  directoryFence?: "retained_directory_identity" | "advanced_case_version"};
+type DirectoryReviewAction = "apply" | "decline" | "recover" | "retry";
 const recipientTypes = {"zn:Entity": "Entity", "zn:Person": "Person", "zn:Agent": "Agent"};
 const makeRow = (key: number): Entry => ({key, iri: "", type: "zn:Entity", role: ""});
 const identifier = "[a-z0-9][a-z0-9._\\-]{0,127}";
@@ -29,6 +30,7 @@ export function CaseRecipientDirectoryReview({review, active, disabled, caseVers
   const [error, setError] = useState("");
   const [nextKey, setNextKey] = useState(1);
   const [previousReview, setPreviousReview] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
 
   function update(entry: Entry, change: Partial<Pick<Entry, "iri" | "type" | "role">>) {
     setEntries(rows => rows.map(row => row.key === entry.key ? {...row, ...change} : row));
@@ -50,6 +52,15 @@ export function CaseRecipientDirectoryReview({review, active, disabled, caseVers
       routes: [], source_refs: []});
   }
 
+  function edit(original: DirectoryReview) {
+    setDirectoryId(original.content.directory_id);
+    setEntries(original.content.entities.map((recipient, key) => ({...recipient, key,
+      role: original.content.roles.find(role => role.entities.some(entity => entity.iri === recipient.iri))?.role_id ?? ""})));
+    setNextKey(original.content.entities.length);
+    setFormOpen(true);
+    onReview("decline", original.reviewId);
+  }
+
   if (review && review.reviewId !== previousReview && review.state !== "declined" && review.state !== "retired") {
     const showOriginal = ["applying", "unknown", "absent"].includes(review.state);
     return <section aria-labelledby={heading} className="zenith-case-recipient-directory">
@@ -61,10 +72,10 @@ export function CaseRecipientDirectoryReview({review, active, disabled, caseVers
       </div>)}</dl> : null}
       {review.state === "prepared" ? <div>
         <button type="button" onClick={() => onReview("apply", review.reviewId)} disabled={disabled || !active}>Record recipient directory</button>{" "}
-        <button type="button" onClick={() => onReview("decline", review.reviewId)} disabled={disabled}>Back to edit</button>
+        <button type="button" onClick={() => edit(review)} disabled={disabled}>Back to edit</button>
       </div> : null}
       {review.state === "complete" && active ? <button type="button" disabled={disabled} onClick={() => {
-        setDirectoryId(""); setEntries([makeRow(0)]); setNextKey(1); setPreviousReview(review.reviewId);
+        setDirectoryId(""); setEntries([makeRow(0)]); setNextKey(1); setPreviousReview(review.reviewId); setFormOpen(true);
       }}>Create another directory</button> : null}
       {showOriginal ? <div>
         {review.state === "absent" ? <p role="status">The owner has no result for this review yet.</p> :
@@ -72,14 +83,15 @@ export function CaseRecipientDirectoryReview({review, active, disabled, caseVers
         <button type="button" onClick={() => onReview("recover", review.reviewId)} disabled={disabled}>Check original directory result</button>{" "}
         {review.state === "absent" && active && caseVersion === review.caseVersion ?
           <button type="button" onClick={() => onReview("retry", review.reviewId)} disabled={disabled}>Retry this review</button> : null}
-        {review.state === "absent" && caseVersion > review.caseVersion ?
-          <button type="button" onClick={() => onReview("retire-absent", review.reviewId)} disabled={disabled}>Close outdated review</button> : null}
       </div> : null}
     </section>;
   }
   if (!active) return null;
-  return <details className="zenith-case-recipient-directory">
+  return <details className="zenith-case-recipient-directory" open={formOpen} onToggle={event => setFormOpen(event.currentTarget.open)}>
     <summary>Create a recipient directory</summary>
+    {review?.state === "retired" ? <p role="status">{review.directoryFence === "retained_directory_identity"
+      ? "The owner confirmed this review did not record a directory. That directory ID is already in use."
+      : "The owner confirmed this review did not record a directory before the Case changed."}</p> : null}
     <form onSubmit={prepare}>
       <p>Add the people and agents available to this Case. Route selection remains a separate owner setup.</p>
       <label>Directory ID <input required pattern={identifier} maxLength={128} value={directoryId}
