@@ -110,6 +110,10 @@ test('abandonment is a separate sealed decision and discarding its local review 
   assert.equal(replacement.CaseReplacementIntentConfirmation({...props,review:{...review,intentVersion:2}}),null);
   const sealed=flatten(replacement.CaseReplacementIntentConfirmation({...props,review}));
   assert.ok(sealed.includes(owner.original.commandDigest));
+  const reauthorized=flatten(replacement.CaseReplacementIntentConfirmation({...props,action:'reauthorize',
+    review:{...review,action:'reauthorize',oldRunVersion:17}}));
+  assert.ok(reauthorized.includes('Previous run version'));
+  assert.ok(reauthorized.includes(17));
   sealed.find(node=>node.props?.children==='Discard local review').props.onClick();
   assert.deepEqual(calls,['abandon','prepare','discard']);
   sealed.find(node=>node.props?.children==='Abandon replacement intent').props.onClick();

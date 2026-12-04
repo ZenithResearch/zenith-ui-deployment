@@ -8,6 +8,7 @@ export type ReplacementDisposition = "after_terminal"|"cancel_then_replace"|"ret
 export type ReplacementIntentDecision = "reauthorize"|"abandon";
 export type CaseReplacementIntentReview = {
   action:ReplacementIntentDecision;intentId:string;intentVersion:number;reason:string;expiresAt:number;
+  oldRunVersion?:number|null;
   original:{requestId:string;commandDigest:string};
 };
 export type CaseReplacementModel = {
@@ -93,6 +94,9 @@ export function CaseReplacementIntentConfirmation({action,intentId,intentVersion
     <dl className="zn-case-release__facts">
       <dt>Replacement intent</dt><dd>{intentId} · version {intentVersion}</dd>
       {review&&<>
+        {action==="reauthorize"&&<>
+          <dt>Previous run version</dt><dd>{review.oldRunVersion??"No admitted run observed"}</dd>
+        </>}
         <dt>Review expires</dt><dd><time dateTime={new Date(review.expiresAt).toISOString()}>{new Date(review.expiresAt).toLocaleString()}</time></dd>
         <dt>Original command</dt><dd><code>{review.original.requestId}</code></dd>
         <dt>Command digest</dt><dd><code>{review.original.commandDigest}</code></dd>

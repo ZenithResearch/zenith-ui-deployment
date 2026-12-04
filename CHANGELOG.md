@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Show the Runtime run version in a sealed reauthorization review — let operators confirm the exact previous-run observation before applying.
 - Add explicit reauthorization and abandonment reviews for retained Case replacement intents — bind each decision to the observed intent version and keep discarding a local review separate from the Service command.
 - Label replacement confirmation as a separate conditional decision — bind explicit Apply to the reviewed replacement instead of an initial release.
 - Present separate Case replacement dispositions and retained settlement observations — preserve the identity and current state of the previous release, plan and run.
