@@ -91,6 +91,31 @@ test('replacement inspection exposes unresolved effects without treating a cance
   assert.equal(replacement.CaseReplacementReview({model,scope,caseId:'foreign'}),null);
 });
 
+test('abandonment is a separate sealed decision and discarding its local review only discards',()=>{
+  const source=readFileSync(new URL('../src/Cases/CaseReplacementReview.tsx',import.meta.url),'utf8');
+  const replacement={};
+  vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,
+    {exports:replacement,require(name){if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:Symbol.for('fragment')};return name.endsWith('.css')?{}:graph;}});
+  const calls=[];
+  const actions=flatten(replacement.CaseReplacementIntentActions({actions:['reauthorize','abandon'],busy:false,onReview:action=>calls.push(action)}));
+  actions.find(node=>node.props?.children==='Review abandonment').props.onClick();
+  const props={action:'abandon',intentId:'intent-a',intentVersion:3,reason:'Retain the original plan',busy:false,
+    onReasonChange:()=>{},onPrepare:()=>calls.push('prepare'),onApply:()=>calls.push('apply'),onDiscard:()=>calls.push('discard')};
+  const draft=flatten(replacement.CaseReplacementIntentConfirmation({...props,review:null}));
+  assert.ok(draft.includes('intent-a'));
+  assert.ok(draft.includes(3));
+  assert.equal(draft.some(node=>node.props?.children==='Abandon replacement intent'),false);
+  draft.find(node=>node.props?.children==='Prepare review').props.onClick();
+  const review={action:'abandon',intentId:props.intentId,intentVersion:3,reason:props.reason,expiresAt:1900000000000,original:owner.original};
+  assert.equal(replacement.CaseReplacementIntentConfirmation({...props,review:{...review,intentVersion:2}}),null);
+  const sealed=flatten(replacement.CaseReplacementIntentConfirmation({...props,review}));
+  assert.ok(sealed.includes(owner.original.commandDigest));
+  sealed.find(node=>node.props?.children==='Discard local review').props.onClick();
+  assert.deepEqual(calls,['abandon','prepare','discard']);
+  sealed.find(node=>node.props?.children==='Abandon replacement intent').props.onClick();
+  assert.deepEqual(calls,['abandon','prepare','discard','apply']);
+});
+
 test('retained proposer content and exact snapshots render without invoking an intent',()=>{
   const view=render(),document=view.nodes.find(node=>node.type==='proposal-document');
   assert.equal(document.props.content,view.props.model.proposal.content);

@@ -108,5 +108,5 @@ export * from "./Cases/CasePlanContentTypes.ts";
 
 export {CaseGeneratedProposals,CaseInitialReleaseReview,CaseReleaseConfirmation} from "./Cases/CaseInitialReleaseReview.tsx";
 export type {CaseGeneratedProposal,CaseInitialReleaseModel,CaseInitialReleaseRecoveryIntent,CaseInitialReleaseReviewIntent,CaseInitialReleaseReviewProps,CasePreparedRelease} from "./Cases/CaseInitialReleaseReview.tsx";
-export {CaseReplacementReview} from "./Cases/CaseReplacementReview.tsx";
-export type {CaseReplacementModel,ReplacementDisposition} from "./Cases/CaseReplacementReview.tsx";
+export {CaseReplacementReview,CaseReplacementIntentActions,CaseReplacementIntentConfirmation} from "./Cases/CaseReplacementReview.tsx";
+export type {CaseReplacementModel,CaseReplacementIntentReview,ReplacementDisposition,ReplacementIntentDecision} from "./Cases/CaseReplacementReview.tsx";
