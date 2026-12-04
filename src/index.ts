@@ -113,7 +113,7 @@ export type {CaseReplacementModel,CaseReplacementIntentReview,ReplacementDisposi
 
 export { ProcedureWorkspace } from "./Procedures/ProcedureWorkspace.js";
 export type {
-  ProcedureAuthor, ProcedureAttachmentDraft, ProcedureFileRef, ProcedureInstruction, ProcedureJSON,
-  ProcedureOrigin, ProcedurePublication, ProcedureReceipt, ProcedureReview, ProcedureSource,
+  ProcedureAuthor, ProcedureAttachmentDraft, ProcedureDisplayMetadata, ProcedureFileRef, ProcedureInstruction, ProcedureJSON,
+  ProcedureOrigin, ProcedurePendingCommand, ProcedurePublication, ProcedureReceipt, ProcedureReview, ProcedureSource,
   ProcedureSourceSummary, ProcedureStore, ProcedureWriteOperation,
 } from "./Procedures/ProcedureTypes.js";
