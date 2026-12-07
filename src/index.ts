@@ -132,3 +132,6 @@ export type {
 
 export { ResponseSchemaSetup } from "./Cases/ResponseSchemaSetup.js";
 export type { ResponseSchemaReview, ResponseSchemaSelection } from "./Cases/ResponseSchemaSetup.js";
+
+export {HubDashboard,HubDestination} from "./MainHub/HubDashboard.js";
+export type {DashboardItem,DashboardSection} from "./MainHub/HubDashboard.js";

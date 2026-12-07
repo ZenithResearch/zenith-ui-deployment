@@ -32,3 +32,5 @@ await copyFile('src/Cases/CaseGraphInspector.css','dist/Cases/CaseGraphInspector
 await copyFile('src/Cases/CasePlanContent.css','dist/Cases/CasePlanContent.css');
 
 await copyFile('src/Cases/CaseInitialReleaseReview.css','dist/Cases/CaseInitialReleaseReview.css');
+
+await copyFile('src/MainHub/HubDashboard.css','dist/MainHub/HubDashboard.css');

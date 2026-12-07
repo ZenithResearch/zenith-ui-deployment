@@ -33,7 +33,8 @@
     "./case-graph.css": "./dist/Cases/CaseGraphInspector.css",
     "./case-content.css": "./dist/Cases/CasePlanContent.css",
     "./case-release.css": "./dist/Cases/CaseInitialReleaseReview.css",
-    "./procedures.css": "./dist/Procedures/ProcedureWorkspace.css"
+    "./procedures.css": "./dist/Procedures/ProcedureWorkspace.css",
+    "./dashboard.css": "./dist/MainHub/HubDashboard.css"
   },
   "sideEffects": [
     "**/*.css"
@@ -47,7 +48,8 @@
     "test:matrix-chat": "node --test tests/matrix-spaces.test.mjs",
     "test:requests": "node --test tests/request-presentation.test.mjs tests/hub-manual.test.mjs tests/case-model.test.mjs",
     "test:procedures": "node --test tests/sop-content.test.mjs",
-    "test:cases": "node --test tests/cases-inspection.test.mjs tests/cases-render.test.mjs tests/case-graph.test.mjs tests/case-graph-render.test.mjs tests/case-plan-content.test.mjs tests/case-initial-release-review.test.mjs tests/case-planning-evidence-picker.test.mjs"
+    "test:cases": "node --test tests/cases-inspection.test.mjs tests/cases-render.test.mjs tests/case-graph.test.mjs tests/case-graph-render.test.mjs tests/case-plan-content.test.mjs tests/case-initial-release-review.test.mjs tests/case-planning-evidence-picker.test.mjs",
+    "test:navigation": "node --test tests/hub-navigation.test.mjs"
   },
   "peerDependencies": {
     "react": "^19.2.4"

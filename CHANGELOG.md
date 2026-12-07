@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Added
+- Add a shared Dashboard sidebar with grouped Operations and a keyboard-accessible phone Menu — keep every work destination reachable without splitting desktop and mobile navigation.
+- Present recent Requests and open Cases independently — make partial owner-read failures visible without inventing empty work or granting access.
+- Offer Open Hub independently of Hermes setup — operators can reach work while optional agent configuration is unavailable.
 - Review Case Procedure role evidence using the owner’s eligible step and adapter choices.
 - Review and recover an authored Case recipient directory with entity and role details.
 - Choose retained Case recipient directories and role evidence by exact revision — keep current owner admission separate from evidence selection.

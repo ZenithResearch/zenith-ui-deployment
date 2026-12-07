@@ -205,3 +205,7 @@ owner fixture `handling-graph-owner.v1.json`; its source hash and extraction
 pointer are retained in the test fixture. They compare every original leaf and
 type, exercise large collection pagination, literal injection-looking strings,
 scalar roots, explicit chunk callbacks and scope/authority/plan replacement.
+
+### Dashboard and shared navigation
+
+`HubSidebar` groups the existing operational routes and keeps Settings (including Hermes profiles) at the bottom. The phone Menu uses the same links, traps focus while open, closes on Escape and returns focus to Menu. `HubDashboard` accepts separate validated display sections for Requests and Cases; it never fetches, grants access or changes an owner record. A source label describes Case coverage. `HubDestination` can show an honest unready surface without fabricating records. The optional `onOpenHub` on `HermesSetupLanding` adds independent work entry; existing consumers retain their original setup behavior.

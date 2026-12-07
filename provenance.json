@@ -25,12 +25,12 @@
     },
     {
       "path": "src/HubSetup/HubSetup.tsx",
-      "sha256": "1923de3a7119be18d8b42ec280878ae0d4da179c41c378f278510f205df751a5",
+      "sha256": "da56719e54ca09dce18cdf73d73f6a30225d3f907877fa3bdf36ffcf0b6358e5",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
       "path": "src/HubSetup/HubSetup.css",
-      "sha256": "6a9ee7358079454db7e0b9ab0c1dce200d43afd8ce76e15f11e3176b6a69673b",
+      "sha256": "774b9e47e2ed88bc80fe7b172a2d749057bc0babbda3b0c4664f3e29c0541ac8",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -112,7 +112,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "d59802fe7776c66406e1352080d1870cc0fed387df3b74d67814c64682f90e4a",
+      "sha256": "69775f52e72b360f525098ed979ddf476b99ae98a8aa37c54342e4ddbad8d8e6",
       "previous_sha256": "f004d63e269e63ef7d2aed7b1f05ba8e136e73d10232b24e456472e781bf09ca",
       "reviewed_from_commit": "791382e37690680926bcf22aec2baad542805e27"
     },
@@ -159,14 +159,14 @@
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "47819a9e0f383caf34a6de1cfb8924c5a627e577ecdf3ebe182e47043944c249",
+      "sha256": "860fb06f3f647cd8d53f099c4183dd6820a72818547b936f0b5c247ee3a189dd",
       "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32",
       "previous_sha256": "1ce6d64b5604dadf7e2759723d92e5e754dcc7c7bc5b321ad9e68723b25f2575"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "7fd861f1761bd10e0b1833aad69735003ab70440a080e99dcaaa5205ab2740fd",
+      "sha256": "cad9cee3b4f4abf4c056ec9d7a8cd922eff5f9712e2f7bc7953211318bb1390f",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
       "previous_sha256": "fd88c3258c3815ed9c8888782b5508fb251b70366b124f6e1e56e759cbc02997"
     },
@@ -342,6 +342,16 @@
     {
       "path": "src/Cases/CaseRoleEvidenceReview.tsx",
       "sha256": "52b98129d5c03476f83bf93f90521f158c1e67bf0d97fb5afcc0fac2f9b5101c"
+    },
+    {
+      "path": "src/MainHub/HubDashboard.tsx",
+      "sha256": "b95b2d0ab57b0ffe2443fe15e5463f70daf57b9f44baf47bcbfc1abb83130b9b",
+      "origin": "read-only Dashboard and honest destination availability presentation"
+    },
+    {
+      "path": "src/MainHub/HubDashboard.css",
+      "sha256": "6e7c8cbaaa8f4d2a750cec681a5760063adb19836cde3dce292ad5387fb0af2c",
+      "origin": "light Dashboard panels over the existing cloud scene"
     }
   ]
 }
