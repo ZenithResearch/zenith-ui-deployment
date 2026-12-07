@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Center the Settings and refresh icons, enlarge the refresh target, and stack the app inspector by available panel width — keep configuration readable beside the shared sidebar on medium screens.
+
 ### Added
 - Add a shared Dashboard sidebar with grouped Operations and a keyboard-accessible phone Menu — keep every work destination reachable without splitting desktop and mobile navigation.
 - Present recent Requests and open Cases independently — make partial owner-read failures visible without inventing empty work or granting access.

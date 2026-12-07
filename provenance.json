@@ -145,21 +145,21 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "471b64a1c0a27320371e0d4c7daa29fe0da88ce60709fbf0abc74dd47e49b823",
+      "sha256": "94e4a68020c157eefc524f420f7346e47c5c06d2f849948a31ebd235536f1bdb",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
       "previous_sha256": "7b82f9ce95842988ce397a0467fa0dc4ac86e8872e5696cf90c915db0ce631c4"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "1c7bce85fd42666a1920d961c871c5a901439972ee86322dd8989cc2c6af62dd",
+      "sha256": "3b9565f7e14981afd83336784ba37a54a0e27492136a7f354b55ae09bd4c7a10",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
       "previous_sha256": "7d0f053905bead959498c8c62697f24c70b6e4d65ec7e98065798ac7fc09fb77"
     },
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "860fb06f3f647cd8d53f099c4183dd6820a72818547b936f0b5c247ee3a189dd",
+      "sha256": "561db9163c5faa3d81c8a790795574bffa08ae373381d639c8d2ee8559b76a58",
       "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32",
       "previous_sha256": "1ce6d64b5604dadf7e2759723d92e5e754dcc7c7bc5b321ad9e68723b25f2575"
     },
