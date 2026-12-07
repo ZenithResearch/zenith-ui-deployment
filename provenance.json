@@ -25,7 +25,7 @@
     },
     {
       "path": "src/HubSetup/HubSetup.tsx",
-      "sha256": "da56719e54ca09dce18cdf73d73f6a30225d3f907877fa3bdf36ffcf0b6358e5",
+      "sha256": "573453275d3f40e0d88f1a1d1543b67f553365cf5d14ab5a0a9629c44f273588",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -48,7 +48,7 @@
     {
       "path": "src/HubSetup/HermesWelcome.tsx",
       "origin": "Welcome-screen Hermes installation and model onboarding",
-      "sha256": "1b920f5607128a80b39930ac4a6e98aa5e01129668d81eaab58458f4241239cd",
+      "sha256": "c05610f7bf64afc8bbddffdb1c7eff327954a057e341bb0f80748177965f2345",
       "previous_sha256": "de138b9440d84fcfff75589f091cb1358a37b8c0242f28dc2621ba02b26ec3ca",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
@@ -92,7 +92,7 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "c6e646cd419fc705b1e9ab6fc545362285db709d6918db431835e274714a6546",
+      "sha256": "2ee10110c74b539c6cae2f18e7af36c896522debeae2e326718231f1e0883506",
       "previous_sha256": "cb660ecb32f3db321bed3971266c26b8052ba7749bdef3f4498019f56fd7d9d9",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af"
     },
@@ -145,7 +145,7 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "94e4a68020c157eefc524f420f7346e47c5c06d2f849948a31ebd235536f1bdb",
+      "sha256": "ab9c197f97690ce3d13ddf37218f57409dde9c33d0114ab4370a6ac4f021e58c",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
       "previous_sha256": "7b82f9ce95842988ce397a0467fa0dc4ac86e8872e5696cf90c915db0ce631c4"
     },

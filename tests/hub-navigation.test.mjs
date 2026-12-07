@@ -10,7 +10,7 @@ function load(file){const out={};const compiled=ts.transpileModule(fs.readFileSy
  if(name.endsWith('HubNavigation.tsx'))return {HubNavigationLink:props=>jsx('a',props)};
  if(name.endsWith('YourHub.tsx'))return {ResourceCanvas:({children})=>children};
  if(name.endsWith('ZenithCloudScene.tsx'))return {ZenithCloudScene:()=>jsx('div',{'data-clouds':true})};
- if(name.endsWith('reply-timing.ts')||name.endsWith('HermesModeDial.tsx')||name.endsWith('.css'))return {};
+ if(name.endsWith('reply-timing.ts')||name.endsWith('HermesModeDial.tsx')||name.endsWith('ProviderSignInPanel.tsx')||name.endsWith('.css'))return {};
  throw Error(name);
  }});return out;}
 function flat(n){if(n==null||typeof n==='boolean')return [];if(Array.isArray(n))return n.flatMap(flat);if(typeof n!=='object')return [n];if(typeof n.type==='function')return flat(n.type(n.props));return [n,...flat(n.props.children)];}
@@ -34,4 +34,24 @@ test('Dashboard keeps a successful Requests panel while Cases is unavailable and
 });
 test('work entry is enabled even while optional Hermes is checking',()=>{
  let opens=0;const nodes=flat(welcome.HermesSetupLanding({state:'checking',continueDisabled:true,onContinue:()=>{},onOpenHub:()=>opens++}));const open=nodes.find(n=>n.type==='button'&&n.props.children==='Open Hub');assert.ok(open);assert.notEqual(open.props.disabled,true);open.props.onClick();assert.equal(opens,1);assert.ok(nodes.some(n=>n.props?.['data-clouds']));
+});
+test('Configure Hermes is independent of Requests preparation while its own operation can lock it',()=>{
+ let opened=0;const props={state:'configure',continueDisabled:true,onContinue:()=>assert.fail('Must not enter Requests'),onConfigure:()=>opened++,onOpenHub:()=>{}};
+ const button=flat(welcome.HermesSetupLanding(props)).find(n=>n.type==='button'&&n.props.children==='Configure Hermes');
+ assert.notEqual(button.props.disabled,true);button.props.onClick({currentTarget:{}});assert.equal(opened,1);
+ const locked=flat(welcome.HermesSetupLanding({...props,configurationBusy:true})).find(n=>n.type==='button'&&n.props.children==='Configure Hermes');assert.equal(locked.props.disabled,true);
+});
+test('saved Hermes summary exposes the host supplied connection action without starting it on render',()=>{
+ const component=load('HubSetup/HermesWelcome.tsx');let starts=0;
+ const nodes=flat(component.HermesConfigurationSummary({connection:'Stopped',provider:'Existing',model:'Saved',onDone:()=>{},connectionAction:{label:'Start Hermes',onClick:()=>starts++}}));
+ assert.equal(starts,0);const start=nodes.find(n=>n.type==='button'&&n.props.children==='Start Hermes');assert.ok(start);start.props.onClick();assert.equal(starts,1);
+ assert.doesNotMatch(nodes.filter(n=>typeof n==='string').join(' '),/No additional setup is required/);
+});
+test('Settings refresh preserves navigation while an active mutation locks selection',()=>{
+ const component=load('YourHub/ConfigurationOverview.tsx'),apps=[{id:'hermes',label:'Hermes',description:'Agent',entries:[{key:'one',kind:'instance',identity:'one',checks:[{id:'health',label:'Health',value:'Checking',detail:'Retained',tone:'neutral'}]}]}];
+ const props={apps,selectedKey:'one',onSelect:()=>{},onRefresh:()=>{},onTaskChange:()=>{},refreshing:true,busy:true};
+ const nodes=flat(component.ConfigurationOverview(props));assert.notEqual(nodes.find(n=>n.type==='select').props.disabled,true);
+ assert.notEqual(nodes.find(n=>n.type==='button'&&n.props['aria-controls']).props.disabled,true);
+ assert.equal(nodes.find(n=>n.type==='button'&&n.props['aria-label']==='Refresh apps and services').props.disabled,true);
+ const locked=flat(component.ConfigurationOverview({...props,selectionLocked:true}));assert.equal(locked.find(n=>n.type==='select').props.disabled,true);
 });

@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Fixed
+- Keep Settings selection and Configure Hermes usable during unrelated refreshes, and expose a host-bound connection action — saved model setup must not strand a stopped connection or lock read-only navigation.
+
+### Fixed
 - Center the Settings and refresh icons, enlarge the refresh target, and stack the app inspector by available panel width — keep configuration readable beside the shared sidebar on medium screens.
 
 ### Added
