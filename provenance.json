@@ -25,12 +25,12 @@
     },
     {
       "path": "src/HubSetup/HubSetup.tsx",
-      "sha256": "1923de3a7119be18d8b42ec280878ae0d4da179c41c378f278510f205df751a5",
+      "sha256": "573453275d3f40e0d88f1a1d1543b67f553365cf5d14ab5a0a9629c44f273588",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
       "path": "src/HubSetup/HubSetup.css",
-      "sha256": "6a9ee7358079454db7e0b9ab0c1dce200d43afd8ce76e15f11e3176b6a69673b",
+      "sha256": "774b9e47e2ed88bc80fe7b172a2d749057bc0babbda3b0c4664f3e29c0541ac8",
       "origin": "guided component selection, reviewed plans and local guide presentation"
     },
     {
@@ -48,7 +48,7 @@
     {
       "path": "src/HubSetup/HermesWelcome.tsx",
       "origin": "Welcome-screen Hermes installation and model onboarding",
-      "sha256": "1b920f5607128a80b39930ac4a6e98aa5e01129668d81eaab58458f4241239cd",
+      "sha256": "c05610f7bf64afc8bbddffdb1c7eff327954a057e341bb0f80748177965f2345",
       "previous_sha256": "de138b9440d84fcfff75589f091cb1358a37b8c0242f28dc2621ba02b26ec3ca",
       "reviewed_from_commit": "00e52ebb9160e10ea11ba6fc9998bcdd424654a3"
     },
@@ -92,7 +92,7 @@
     {
       "path": "src/YourHub/YourHub.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "c6e646cd419fc705b1e9ab6fc545362285db709d6918db431835e274714a6546",
+      "sha256": "2ee10110c74b539c6cae2f18e7af36c896522debeae2e326718231f1e0883506",
       "previous_sha256": "cb660ecb32f3db321bed3971266c26b8052ba7749bdef3f4498019f56fd7d9d9",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af"
     },
@@ -112,7 +112,9 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "6140bfc94ac448f28579059f26dd0ccff47ccda6d5be9382259a80e43de20919"
+      "sha256": "69775f52e72b360f525098ed979ddf476b99ae98a8aa37c54342e4ddbad8d8e6",
+      "previous_sha256": "f004d63e269e63ef7d2aed7b1f05ba8e136e73d10232b24e456472e781bf09ca",
+      "reviewed_from_commit": "791382e37690680926bcf22aec2baad542805e27"
     },
     {
       "path": "src/MatrixChat/matrix-spaces.ts",
@@ -143,37 +145,37 @@
     {
       "path": "src/YourHub/ConfigurationOverview.tsx",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "471b64a1c0a27320371e0d4c7daa29fe0da88ce60709fbf0abc74dd47e49b823",
+      "sha256": "ab9c197f97690ce3d13ddf37218f57409dde9c33d0114ab4370a6ac4f021e58c",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
       "previous_sha256": "7b82f9ce95842988ce397a0467fa0dc4ac86e8872e5696cf90c915db0ce631c4"
     },
     {
       "path": "src/YourHub/ConfigurationOverview.css",
       "origin": "Compact task-oriented configuration overview and identity-scoped check inspector",
-      "sha256": "1c7bce85fd42666a1920d961c871c5a901439972ee86322dd8989cc2c6af62dd",
+      "sha256": "3b9565f7e14981afd83336784ba37a54a0e27492136a7f354b55ae09bd4c7a10",
       "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
       "previous_sha256": "7d0f053905bead959498c8c62697f24c70b6e4d65ec7e98065798ac7fc09fb77"
     },
     {
       "path": "src/MainHub/HubSidebar.tsx",
       "origin": "Hub sidebar with Zenith symbol geometry from ZenithResearch/zenith-landing at 469db6218ab9868a7b7a39dbfdfce961df448f0c, src/components/landing/LogoSVG.tsx",
-      "sha256": "8ca370f0e783d6e9396d3ff3c0fd3eb048726220191eb75bf8671a4c81f702f1",
-      "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
-      "previous_sha256": "b41e96433bc1c36f561b5502da51334e55b8516c75c5ba21750c6ceb6a15ab86"
+      "sha256": "561db9163c5faa3d81c8a790795574bffa08ae373381d639c8d2ee8559b76a58",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32",
+      "previous_sha256": "1ce6d64b5604dadf7e2759723d92e5e754dcc7c7bc5b321ad9e68723b25f2575"
     },
     {
       "path": "src/MainHub/HubSidebar.css",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "7fd861f1761bd10e0b1833aad69735003ab70440a080e99dcaaa5205ab2740fd",
+      "sha256": "cad9cee3b4f4abf4c056ec9d7a8cd922eff5f9712e2f7bc7953211318bb1390f",
       "reviewed_from_commit": "351ef60de40ac793eebc7e577802da06599043af",
       "previous_sha256": "fd88c3258c3815ed9c8888782b5508fb251b70366b124f6e1e56e759cbc02997"
     },
     {
       "path": "src/Requests/RequestsWorkbench.tsx",
       "origin": "Compact evidence-specific app configuration overview and inspector",
-      "sha256": "d248718ba8bcab12f02b4bf9e14d95a5400a3f48c9fd81d034ae55e2ecce7c2b",
-      "reviewed_from_commit": "4af675d177153d56e19c26dd354f8ca058a9cc28",
-      "previous_sha256": "d7e549dcebaefa1a8c368501938f4f943b42b106e0a9096004368b745d23c9b8"
+      "sha256": "25baedeada38950eb24aaa691f922990fffe98acc5e71a40f3821d4f4067155e",
+      "reviewed_from_commit": "e175e16d9e6796bcf90fcd930fad82b94b905ea4",
+      "previous_sha256": "173626165c5f142e0de5ef53acdc7b6b0814fe5f23873404102431febe6e5449"
     },
     {
       "path": "src/Help/hub-manual.ts",
@@ -181,6 +183,175 @@
       "sha256": "67a31b08cc0116d094b01503c54e03981508eddc5619f796739505d4d699d0ca",
       "reviewed_from_commit": "c0ebd7c9e935f98a60f8d7bcff264c4814008d30",
       "previous_sha256": "fd5957c2d6116d34ef8da02a8257cec0a089183bd7a2f0a012c8d089539b4fc3"
+    },
+    {
+      "path": "src/Requests/RequestsWorkbench.css",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "832a5ca9a39f48b44467a41c306fb28c879d56caf0b2c256286377ccafeb71a0"
+    },
+    {
+      "path": "src/Requests/RequestsTypes.ts",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "1f1fa1ff2635b0bcaa428068b1d48d710dc61e612d5dbdb4461fb2b3b8eb51b7",
+      "previous_sha256": "709ca3050808dc6d8b6e5a60d2d1f4375c97ab1f31faacb4a9e499c06ba1237c",
+      "reviewed_from_commit": "e175e16d9e6796bcf90fcd930fad82b94b905ea4"
+    },
+    {
+      "path": "src/Requests/RequestsSetup.tsx",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "5d455d70e8b697535217b03a6c0d0585911840a630dfdd2bdd975acfda9dd5fa",
+      "previous_sha256": "b3b605d76e477832503fb614b4fdbcb4ea99f92381644a0fccc0c739a7b980ff",
+      "reviewed_from_commit": "e175e16d9e6796bcf90fcd930fad82b94b905ea4"
+    },
+    {
+      "path": "src/Requests/RequestCaseAction.tsx",
+      "origin": "Reviewed Request-to-Case controls over the canonical Service lifecycle",
+      "sha256": "a8f48cef525d2bac7c2eb182b84ae8fd45c62a3fe266ec5cb0e12572d7ce82f9",
+      "previous_sha256": "859a1d3800a565623ce41c1434fbd43458017774e6653209b5f5bd9e4a0d5b54",
+      "reviewed_from_commit": "0ea3feaea11218a4466759424f418ca37212d19f"
+    },
+    {
+      "path": "src/Cases/CasesTypes.ts",
+      "origin": "Source-scoped read-only Cases model and defensive presentation guards",
+      "sha256": "3de160320ae0528f7969db66071e360a12bbe25ccbb445a79fed463a54dc58bf"
+    },
+    {
+      "path": "src/Cases/CasesWorkbench.tsx",
+      "origin": "Compact controlled Cases directory and no-plan inspector",
+      "sha256": "4b71d84992aecd0022e85be60fccec3a4a2ac5bbe254aae13fc4c7c9ee49f886"
+    },
+    {
+      "path": "src/Cases/CasesWorkbench.css",
+      "origin": "Compact Cases inspection using existing Zenith presentation tokens",
+      "sha256": "e790e06824cebdf756c1893307deac361cc1fd0c5cc56e15bbe04ecda3b69f3c"
+    },
+    {
+      "path": "src/Cases/CaseGraphTypes.ts",
+      "origin": "Pure declared Case graph, exact reference and independent observation contracts",
+      "sha256": "e5d8e0c67d14fd0a54dc5caccf41f294ddfd90a6b9cdcf57e0967d045f71026f"
+    },
+    {
+      "path": "src/Cases/CaseGraphInspector.tsx",
+      "origin": "Read-only declared handling and Runtime graph with accessible paged node inspection",
+      "sha256": "8c9d44a72a859b313998fb512c1e92fe4ac9ee83e859d5d33a3e278a1c4afdbe",
+      "previous_sha256": "c6ec5dd14362468a22f9857492d5a1913f071ca807bf0e33a7d08e6de798ede8",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CaseGraphInspector.css",
+      "origin": "Compact declared graph and inspector styles using Zenith tokens",
+      "sha256": "a89098bd00f6855fee1b6054d8c0d54bb8ccbe45b271da673b6bd6d4db3cb5d0"
+    },
+    {
+      "path": "src/Cases/CasePlanContent.tsx",
+      "origin": "Scope-bound retained CasePlan content and shared typed proposal disclosure",
+      "sha256": "afd824448de1ba6afab1aeb6dfeef5cda65636f9a4dea3118a1aa1a4179bcf7e",
+      "reviewed_from_commit": "2fb995552a9c0141c42376fd0dc81e46e72f3088",
+      "previous_sha256": "9617f32be8919342d9a0e2bf733e77e45fa659edfadd6d1a1ff7a528c8710414"
+    },
+    {
+      "path": "src/Cases/CasePlanContentTypes.ts",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "526b3e23128bf56291b23f1e606d6a71237aeee47bf9fae865e7326fdaa25295",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CasePlanContent.css",
+      "origin": "Scope-bound complete retained CasePlan typed content, compact paged inspection and explicit read continuation",
+      "sha256": "c81b4395ff8dae01a455b593cb767bd880a9220d1a821f3531a91128fc813c42",
+      "reviewed_from_commit": "ebc77c0256f4964dc5191833f390d534cef4cf91"
+    },
+    {
+      "path": "src/Cases/CaseInitialReleaseReview.tsx",
+      "origin": "Controlled proposal inspection and initial release or original-result review intents",
+      "sha256": "ec47a64a24e184abf78ffa6bdded8d1469d97ea18193b56eccf26f743e758764"
+    },
+    {
+      "path": "src/Cases/CaseInitialReleaseReview.css",
+      "origin": "Case proposal review styles using the existing Zenith presentation tokens",
+      "sha256": "5a02605721ae275994f5bf4319ba2cce8e764a8723bf12ebfd4cf4b8e0a4106a"
+    },
+    {
+      "path": "src/Cases/CaseReplacementReview.tsx",
+      "origin": "Controlled replacement policy and retained effect settlement presentation",
+      "sha256": "14c39d3d809260a577723281d83d0e77876353578d256f4fc647e0d15923b43d",
+      "previous_sha256": "6e66649dbf56f24d5edfb1f10f5e9531ebdaee94b7b1b0489f776771cd7ce1c3",
+      "reviewed_from_commit": "4369d4f2642c46acdc2936d09cbe2d54a73669fd"
+    },
+    {
+      "path": "src/Cases/CaseProcedurePlanning.tsx",
+      "origin": "Reviewed Case planning and original command evidence",
+      "sha256": "6422891bde5de10267126d363e3374a41cb422446a32d31b30d145dc70e1e834",
+      "previous_sha256": "ec7a23b152c43b70d7e35227066f4d4dbbf9ca5ccd7cc16a53a622d83866cfff",
+      "reviewed_from_commit": "d9128ed9f3297623858220322eeb230b65f68532"
+    },
+    {
+      "path": "src/Procedures/ProcedureWorkspace.tsx",
+      "origin": "Controlled Procedure source authoring, retained evidence and exact review controls",
+      "sha256": "9bcecfd047e72bee87b4a415f722e59f1317ac9c7f8611fd4f42f61cb461ec56",
+      "previous_sha256": "d9a5308820ad73e9490bca837ab31eb1bdf2822a5921b49e82da673a9a56ddad",
+      "reviewed_from_commit": "fc73fcc115a057e78edf5ac16f37d9a8217393b3"
+    },
+    {
+      "path": "src/Procedures/ProcedureWorkspace.css",
+      "origin": "Procedure operator workspace presentation",
+      "sha256": "4067b5eb5f9d33695ebb9aaab84a414e64a7e4c0c8ed7b6e2073dcd5c873775f",
+      "previous_sha256": "11cbe3d139fbb15419a330564c4ce5b24217bdbb1e4d1e6a7f01cbd5f7024067",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
+    },
+    {
+      "path": "src/Procedures/ProcedureTypes.ts",
+      "origin": "Procedure operator presentation and callback contracts",
+      "sha256": "2b1c7333493fc6f3d667646714136235b6ed8129c300624d40d34a5e2a196335",
+      "previous_sha256": "4f7248860004a4453b99d11e05697daa27e4561120a7f45e114519c86dad25c1",
+      "reviewed_from_commit": "fc73fcc115a057e78edf5ac16f37d9a8217393b3"
+    },
+    {
+      "path": "src/Procedures/SopContent.ts",
+      "origin": "Normalized SOP v1 structured editing model",
+      "sha256": "01f01b1561810650555a45c089bf17080f48fe4d1bad3e902e26ab6f4c2b8752",
+      "previous_sha256": "04ec409285870ab8c346b331a852a8a0c68aa380b947865f90258e2595942800",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
+    },
+    {
+      "path": "src/Procedures/SopContentEditor.tsx",
+      "origin": "Structured SOP fields and full JSON editor",
+      "sha256": "de474107774974e17817643bf123fc69fe502e4bb316b90d71124323338de31f",
+      "previous_sha256": "f4addbdd59fb7610e15453c68a437efef17ec3646d5c1b8eb8ba96cfd3c4b645",
+      "reviewed_from_commit": "ce00bc15e4b0cfa32b1d164046dc6b89d5050d32"
+    },
+    {
+      "path": "src/Procedures/SopSchemaEditor.tsx",
+      "origin": "Structured SOP input and outcome object schema editing",
+      "sha256": "081e2ce213888372a72092fb82d5b16971c3881bda8da0fe441b9ebc9bdf8ea3"
+    },
+    {
+      "path": "src/Cases/ResponseSchemaSetup.tsx",
+      "sha256": "09ff2d56dc18d43df4912996ec8a627bf8b40748d3872e9ebb0f3c7ce8326a26",
+      "origin": "Owner-reviewed response schema definition and activation presentation"
+    },
+    {
+      "path": "src/Cases/CasePlanningEvidencePicker.tsx",
+      "sha256": "0e1ca0dcbab9ecc56cb5760509def409511130adf8f763a53fc58bcfdd1e9e85",
+      "origin": "Controlled Case recipient directory and authored role evidence selection"
+    },
+    {
+      "path": "src/Cases/CaseRecipientDirectoryReview.tsx",
+      "sha256": "7160f903262657349c4510c37cea6f58c1bdb05fbccb4648059646b2d06ec18b"
+    },
+    {
+      "path": "src/Cases/CaseRoleEvidenceReview.tsx",
+      "sha256": "52b98129d5c03476f83bf93f90521f158c1e67bf0d97fb5afcc0fac2f9b5101c"
+    },
+    {
+      "path": "src/MainHub/HubDashboard.tsx",
+      "sha256": "b95b2d0ab57b0ffe2443fe15e5463f70daf57b9f44baf47bcbfc1abb83130b9b",
+      "origin": "read-only Dashboard and honest destination availability presentation"
+    },
+    {
+      "path": "src/MainHub/HubDashboard.css",
+      "sha256": "6e7c8cbaaa8f4d2a750cec681a5760063adb19836cde3dce292ad5387fb0af2c",
+      "origin": "light Dashboard panels over the existing cloud scene"
     }
   ]
 }

@@ -2,6 +2,74 @@
 
 ## [Unreleased]
 
+### Fixed
+- Keep Settings selection and Configure Hermes usable during unrelated refreshes, and expose a host-bound connection action — saved model setup must not strand a stopped connection or lock read-only navigation.
+
+### Fixed
+- Center the Settings and refresh icons, enlarge the refresh target, and stack the app inspector by available panel width — keep configuration readable beside the shared sidebar on medium screens.
+
+### Added
+- Add a shared Dashboard sidebar with grouped Operations and a keyboard-accessible phone Menu — keep every work destination reachable without splitting desktop and mobile navigation.
+- Present recent Requests and open Cases independently — make partial owner-read failures visible without inventing empty work or granting access.
+- Offer Open Hub independently of Hermes setup — operators can reach work while optional agent configuration is unavailable.
+- Review Case Procedure role evidence using the owner’s eligible step and adapter choices.
+- Review and recover an authored Case recipient directory with entity and role details.
+- Choose retained Case recipient directories and role evidence by exact revision — keep current owner admission separate from evidence selection.
+- Review instance response schemas from structured fields — operators can inspect and select a revision while preserving definitions for outstanding replies.
+
+### Fixed
+- Resolve uncertain retirement after a Case advances — operators can close both stale commands using current owner evidence and distinguish that outcome from a confirmed retirement.
+
+### Added
+- Show explicit Case planning retirement and result recovery — operators can resolve an interrupted retirement through the owner while retaining the original review and its own command identity.
+- Offer explicit retirement for an absent stale Case planning command — keep the original evidence without allowing replay on a later Case version.
+- Check the selected Wallet profile for the exact SOP ID before source review — the operator can resolve missing owner approval before uploading originals.
+- Show the exact SOP and executable recorded in the original Case review — keep restored review evidence tied to its own pins.
+- Show all executable steps and dependencies in the Case review — preserve Runtime topology alongside the explicit support map.
+- Show exact Case and Request revisions, handling roles and Runtime coverage in proposal review — preserve the distinction between business handling and supported execution.
+- Browse exact executable publications, preview retained text and compare source revisions — each view retains its selected SOP revision and owner evidence.
+- Add the reviewed Case Procedure planning controls — show complete handling and exact executable support before recording a proposal.
+- Show SOP titles, reviewed original-file replacement and explicit pending actions — owners can keep source history and distinguish checking a result from continuing Apply.
+- Edit common input and outcome schema fields from SOPs with field-linked errors — operators can review structured object schemas while preserving advanced JSON.
+
+### Fixed
+- Copy the Configuration Overview and Process Example styles into the build — both components are public package exports and need their styles when consumers import the package.
+- Use source-resolvable imports inside the Procedure workspace — Hub can bundle the shared TypeScript while the UI package still emits JavaScript imports.
+- Pin the current Case review and package entry source hashes — keep the source provenance check aligned with the reviewed producer files.
+
+### Added
+- Add structured SOP fields, exact revision history and retained file downloads — make Procedure source authoring and inspection usable before publication.
+- Offer an explicit retry of the original reviewed Procedure command — recover an interrupted authority issue using the retained review ID.
+- Add the Procedures workspace and Hub navigation entry — let operators author or import governed SOPs and review their exact reconciliation and publication evidence.
+- Show the Runtime run version in a sealed reauthorization review — let operators confirm the exact previous-run observation before applying.
+- Add explicit reauthorization and abandonment reviews for retained Case replacement intents — bind each decision to the observed intent version and keep discarding a local review separate from the Service command.
+- Label replacement confirmation as a separate conditional decision — bind explicit Apply to the reviewed replacement instead of an initial release.
+- Present separate Case replacement dispositions and retained settlement observations — preserve the identity and current state of the previous release, plan and run.
+- Show the reason, expiry and command digest of the prepared release review — keep preparing, applying and discarding explicit actions.
+- Add a paged generated-proposal chooser to Case plan inspection — open the exact retained proposal and identify current release candidates.
+- Add a shared initial-release review for retained Case proposals — give operators the exact proposal and original-command evidence before requesting a reviewed decision or result recovery.
+- Add complete typed CasePlan content inspection with explicit chunk-read controls and paged compact sections — retained plan values and reference metadata must stay accessible without rendering partial reads or content from another Case, plan or authority scope.
+- Distinguish Service-retained executable evidence from live Runtime observations and allow exact map selection — saved graph ownership and current execution availability must not be conflated or replaced by a fabricated Artifact reference.
+- Add host-controlled Case sections, activity continuation and complete selected-node content — graph summaries must retain access to full instructions, review requirements and exact references without mixing another scope.
+- Add declared handling-plan and Runtime graph inspection with exact reference metadata and paged accessible nodes — operators need complete retained content and independent execution, delivery and review evidence without inferring a workflow or granting authority.
+
+
+### Added
+- Add a compact, source-scoped Cases directory and expandable read-only inspector — operators can inspect an unplanned Case independently of execution while access and dataset changes prevent cross-source hydration.
+
+
+### Fixed
+- Keep Case reviews in an optional field with separate apply and cancel actions — cached receipt-only clients must continue to render the existing intake-review contract.
+
+### Fixed
+- Show uncertain Case conversion in the request list — an older intake-state observation must not conceal a later interrupted lifecycle decision.
+
+### Fixed
+- Hide conversion on unbound legacy receipts and reject incomplete Case metadata — old saved views must not imply a usable Case action or a stored Case revision.
+
+### Added
+- Add reviewed Request-to-Case controls and immutable creation receipt display — operators need to establish a Case without a company SOP, Runtime or Frank, while uncertain outcomes retain their original intent.
+
 ### Changed
 - Keep grouped configuration checks compact while retaining detailed observations in evidence — model, account and room facts must stay inspectable without expanding the primary panel.
 - Align Settings with the compact overview and check inspector design — separate task use from software, saved setup and health, and show one next action without hiding evidence or instance controls.
